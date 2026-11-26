@@ -1,0 +1,69 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{draggonlab}[2026/08/07 v0.1.0 DRAGGON Lab scientific defaults]
+
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PackageError{draggonlab}
+    {The native DRAGGON style requires Tectonic/XeTeX or LuaTeX}
+    {Use Tectonic for lab documents or the publisher's supported profile.}
+\fi
+
+\RequirePackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
+\RequirePackage{unicode-math}
+% Microtypographic expansion is useful for prose documents but Beamer does
+% not benefit from it and emits class-patching warnings on older bundles.
+\makeatletter
+\@ifclassloaded{beamer}{}{\RequirePackage{microtype}}
+\makeatother
+\RequirePackage{mathtools}
+\RequirePackage{siunitx}
+\sisetup{detect-all,per-mode=symbol}
+
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{csquotes}
+\RequirePackage{listings}
+
+% EVA-01-inspired DRAGGON palette. Purple and biological green remain the
+% structural pair; orange is a sparse mechanical/warning accent. The neutral
+% paper background is intentionally retained for scientific readability.
+\definecolor{DRAGGONPaper}{HTML}{F8FAFC}
+\definecolor{DRAGGONInk}{HTML}{201D30}
+\definecolor{DRAGGONMuted}{HTML}{554987}
+\definecolor{DRAGGONViolet}{HTML}{995CD0}
+\definecolor{DRAGGONDeepViolet}{HTML}{554987}
+\definecolor{DRAGGONBullet}{HTML}{5549B7}
+\definecolor{DRAGGONGreen}{HTML}{8EDF5F}
+\definecolor{DRAGGONOrange}{HTML}{EC7744}
+% Compatibility alias for existing figures and decks that used the old
+% secondary-accent name.
+\colorlet{DRAGGONCyan}{DRAGGONOrange}
+\AtBeginDocument{\color{DRAGGONInk}}
+
+% Projects may override these commands in metadata.tex.
+\providecommand{\DRAGGONLabName}{DRAGGON Lab}
+\providecommand{\DRAGGONLabURL}{https://example.org/draggon-lab}
+\providecommand{\DRAGGONCodeURL}{https://example.org/repository}
+\providecommand{\DRAGGONDataURL}{https://example.org/data}
+
+% Semantic scientific notation.
+\newcommand{\vect}[1]{\symbf{#1}}
+\newcommand{\mat}[1]{\symbf{#1}}
+\newcommand{\diff}{\mathop{}\!\mathrm{d}}
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  frame=single
+}
+
+\endinput

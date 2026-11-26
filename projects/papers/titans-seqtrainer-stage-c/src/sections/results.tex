@@ -1,0 +1,246 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{C16 learned a modest held-out signal}
+
+C16 processed 5,000,060 valid bases and completed at 8,839 optimizer steps.
+Held-out performance was 1.9828 BPB across 38,926 bases and eight streams,
+0.0172 BPB below the uniform four-base reference. The two reported GC bins
+were close at 1.9789 and 1.9837 BPB. This establishes finite, non-random
+predictive learning under the evaluated tokenizer and split. It is a small
+margin on a validation slice containing only one accession and ANI99 clade;
+it does not establish broad \textit{E. coli} generalization
+\parencite{c16article2026,c16run2026}.
+
+\subsection{The fast memory was active in all four C16 blocks}
+
+After one adaptive write, the predefined association objective improved by
+9.600\%, 11.312\%, 10.723\%, and 10.205\% in blocks 1--4. Delayed aligned versus
+shuffled margins remained positive but small, 0.00147--0.00174. These results
+verify write-and-retrieve behavior under the controlled probe; without a
+matched frozen- or no-memory training control, they do not establish a BPB
+benefit from adaptive memory \parencite{c16memory2026}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figure_5_memory_probe.png}
+  \caption{Controlled C16 neural-memory probe. Every block reduced the
+  predefined association loss after an adaptive write.}
+  \label{fig:memory-probe}
+\end{figure}
+
+\subsection{Decoder restrictions dominated C16 generation}
+
+Hard top-$k$ truncation caused marked collapse. The
+$T=0.8,k=128,p=0.99$ policy had low aligned diversity and poor composition.
+Removing top-$k$ progressively restored diversity and reduced mismatch. The
+unrestricted $T=0.8$, no-$k$, $p=1.0$ policy ranked first descriptively:
+aligned diversity was $0.988\times$ reference, GC absolute error was 0.0470,
+three-mer JSD was 0.0192, and six-mer JSD was 0.3261
+\parencite{c16decoding2026}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figure_3_topk_ablation.png}
+  \caption{C16 decoding ablation. Restrictive top-$k$ sampling suppressed
+  diversity; unrestricted policies approached reference diversity and reduced
+  six-mer divergence.}
+  \label{fig:topk-ablation}
+\end{figure}
+
+\subsection{Local coding-like evidence did not become genome organization}
+
+Under the descriptively preferred decoder, generated sequence preserved
+near-reference nucleotide entropy and pairwise diversity. Prodigal produced
+the same median gene-call rate per 10 kb as in matched reference fragments,
+showing enough local sequence cues to trigger a prokaryotic gene model.
+However, the organization of those cues remained deficient
+\parencite{c16generation2026,c16article2026}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Reference versus unrestricted C16 decoding
+  ($T=0.8$, no top-$k$, $p=1.0$).}
+  \label{tab:c16-generation}
+  \small
+  \begin{tabularx}{\textwidth}{@{}XrrX@{}}
+    \toprule
+    Metric & Reference & Generated & Interpretation \\
+    \midrule
+    GC fraction & 0.5142 & 0.4671 & AT-biased \\
+    Entropy (bits) & 1.9877 & 1.9955 & near maximal \\
+    Aligned diversity & 0.9219 & 0.9111 & $0.988\times$ reference \\
+    Longest ORF (bp) & 864 & 372 & deficient long structure \\
+    Gene calls / 10 kb & 8.138 & 8.138 & matched small-sample median \\
+    Coding density & 0.494 & 0.330 & under-organized \\
+    Median gene length (bp) & 504 & 345 & shorter calls \\
+    Median intergenic distance (bp) & 72 & 506 & $7.03\times$ longer \\
+    Six-mer JSD & 0 & 0.3261 & strong high-order mismatch \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figure_4_biological_calibration.png}
+  \caption{Biological calibration of unrestricted C16 decoding. A matched
+  gene-call rate coexisted with low GC, short predicted genes, reduced coding
+  density, and excessive intergenic spacing.}
+  \label{fig:biological-calibration}
+\end{figure}
+
+These outputs support local coding-like statistical evidence, not an explicit
+``gene representation.'' Prodigal evaluated decoded DNA rather than hidden or
+memory state. No result establishes promoters, expression, protein function,
+genome coherence, viability, or safety.
+
+\subsection{C16 PCA was diagnostic, not taxonomic evidence}
+
+Memory PCA used 206 segments from eight streams but only accession
+\code{GCA\_000249155.2}. PC1 and PC2 explained 39.1\% and 17.4\% of variance.
+PC1 correlated weakly with GC fraction ($r=0.079$) and more strongly with
+normalized stream position ($r=0.683$), suggesting that the dominant exported
+trajectory tracked progression or state drift. Embedding PCA used eight
+stream means from the same accession; with no between-species or between-ANI
+variation, it cannot establish taxonomy \parencite{c16article2026}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figure_7_pca_diagnostics.png}
+  \caption{C16 PCA diagnostics. All observations derive from one accession;
+  separation cannot be interpreted as taxonomic representation.}
+  \label{fig:pca}
+\end{figure}
+
+\subsection{C19 continues to improve on its training panel}
+
+At 23:01 MDT on 8 August 2026 (05:01 UTC on 9 August), the deduplicated C19
+history contained 36,979 finite optimizer-step records and 21,299,904 processed
+bases. This is 81.72\% of the fixed 26,062,903-base E25 panel. The latest
+500-step mean was 1.92380 training BPB, 0.09560 below the first 500-step mean;
+the best 500-step window was 1.92125 and ended at step 36,809, close to the
+current boundary. Late base-window medians decreased from 1.95393 at 14--16
+million bases to 1.93355 at 20--21.30 million bases. These trends support
+continued learning of non-uniform training-panel structure, but ordered
+whole-replicon exposure can confound learning with data-order and composition
+effects. They are not held-out generalization evidence
+\parencite{c19cumulative2026}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{c19_learning_dynamics.png}
+  \caption{C19 cumulative learning and optimization dynamics through
+  21,299,904 processed bases. Rolling training BPB improves near the current
+  frontier while exact next-six-mer accuracy rises. BPB and accuracy are
+  training telemetry, not held-out results.}
+  \label{fig:c19-learning}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Like-for-like C16 and C19 study status at the cumulative boundary.}
+  \label{tab:progression}
+  \small
+  \begin{tabularx}{\textwidth}{@{}lXX@{}}
+    \toprule
+    Axis & C16 completed foundation & C19 active extension \\
+    \midrule
+    Architecture & 4 blocks, $d=128$, 4 heads & 12 blocks, $d=256$, 8 heads \\
+    Slow parameters & 2,518,144 & 24,787,200 \\
+    Fast weights per stream & 527,872 & 6,312,960 \\
+    Exposure target/status & 5,000,060; complete & 26,062,903; 21,299,904 processed \\
+    Held-out status & narrow validation complete & corrected context smoke rerun pending \\
+    Memory-probe status & immediate/delayed probe complete & full 12-block panel pending \\
+    Generation status & exploratory diagnostics complete & smoke complete; matched gate pending \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{C19 memory is active but includes rare severe finite excursions}
+
+Recent memory activity increased rather than remaining static. From the 6
+August boundary to the latest 500-step window, mean retrieval norm increased
+10.9\%, memory-update norm 59.9\%, surprise norm 70.0\%, and raw
+memory-gradient RMS 49.1\%. The mean forget gate $\alpha$ increased to
+0.002159 and the mean write gate $\theta$ to 0.002037, while retention
+$\eta$ decreased slightly to 0.87907. Under a constant-$\alpha$ approximation,
+the implied forgetting half-life shortened to roughly 321 inner writes. This
+supports active, increasingly plastic fast memory; it does not show that memory
+caused the loss trend \parencite{c19cumulative2026}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{c19_memory_dynamics.png}
+  \caption{C19 cumulative neural-memory dynamics. Retrieval, drift, writes,
+  surprise, and learned gates remain finite and active. The isolated spikes
+  require separate numerical-robustness interpretation.}
+  \label{fig:c19-memory}
+\end{figure}
+
+The cumulative history contains genuine finite transients. At step 29,207,
+raw memory-gradient RMS reached 45.58, update norm 2,010.72, and surprise norm
+119.23. At step 29,613, the outer gradient norm before global clipping reached
+15,006.91. The trajectory recovered and later attained its best rolling loss,
+so the events were not persistent runaway. However, the optional memory-gradient
+and surprise limits were configured as \code{null}; consequently, zero recorded
+interventions are expected and do not constitute a passed safety test.
+
+\subsection{C19 generation contains genetic cues but not calibrated genomic structure}
+
+The step-26,250 smoke generated all 12 requested continuations from four
+prompts, produced finite metrics without ambiguous bases, exposed active memory
+telemetry, and completed Prodigal. The generated output therefore contains
+local sequence patterns that a prokaryotic gene caller recognizes. At
+$T=0.8$, median predicted-gene length was 526.5 bases versus 507 in the
+reference; gene-call density ranged from 9.77 to 13.02 per 10 kb versus 8.14 in
+reference sequence \parencite{c19generation2026,c19cumulative2026}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Standalone C19 generation-smoke calibration. Reference values use
+  the matched held-out fragments within the C19 smoke.}
+  \label{tab:c19-generation}
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Group & 6-mer JSD & Diversity/ref. & GC error & Coding density & Genes/10 kb \\
+    \midrule
+    $T=0.6$ & 0.4599 & 0.451 & 0.1077 & 0.933 & 13.02 \\
+    $T=0.8$ & 0.4413 & 0.503 & 0.0884 & 0.920 & 13.02 \\
+    $T=1.0$ & 0.4322 & 0.451 & 0.0814 & 0.926 & 9.77 \\
+    Reference & 0 & 1.000 & 0 & 0.643 & 8.14 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The same evidence rejects a stronger genomic-organization interpretation.
+Generated GC fraction was 0.580--0.606 versus 0.498 in reference, aligned
+six-mer diversity reached only 45--50\% of reference, and Prodigal assigned
+92.0--93.3\% of generated bases to coding sequence versus 64.3\% in reference.
+This is a narrow, GC-rich, over-called coding regime, not mature genome
+organization. Prodigal calls and heuristic ORFs do not establish transcription,
+protein function, viability, fitness, or safety. Moreover, C16 and C19 used
+different prompt lengths, continuation lengths, seeds, and temperature grids;
+their smoke results cannot establish C19 improvement.
+
+\subsection{C19 held-out context evidence remains pending}
+
+The immutable step-32,000 checkpoint represents 18,432,000 processed bases and
+has recorded SHA-256
+\code{1446212e18933a35a44e4393bae10ae27224c0f471cf9c29a19d12478a4cbf4f}.
+Its first context-anomaly/needle smoke stopped before inference while constructing
+cross-ANI cases. The cause was an evaluator bookkeeping and search defect; the
+selector now tests the full requested length/start grid before accepting a pair.
+No AUPRC, fixed-FPR, recovery, or needle-recall result was produced, and the
+corrected checkpoint-indexed smoke remains to be rerun. The failure is neither
+positive nor negative evidence about C19 memory or anomaly detection
+\parencite{c19eval2026,c19cumulative2026}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figure_6_evidence_ladder.png}
+  \caption{Evidence ladder inherited from C16. C19 now adds sustained training
+  learning, active-memory telemetry, and a finite but miscalibrated generation
+  smoke; it has not crossed the comparative held-out or matched-control gates.}
+  \label{fig:evidence-ladder}
+\end{figure}

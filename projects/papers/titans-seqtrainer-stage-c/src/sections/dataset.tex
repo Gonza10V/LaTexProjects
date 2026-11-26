@@ -1,0 +1,51 @@
+\section{Dataset construction and ordered streams}
+\label{sec:dataset}
+
+\subsection{Parent corpus and scope}
+
+The parent resource, \code{bacteria\_titan\_v1\_ecoli\_related\_15gbp}, was
+designed as a nominal 15-Gbp bacterial corpus built from NCBI assemblies with
+GTDB R220 metadata \parencite{gtdbr220}. Selection expanded from
+\textit{E. coli} to other \textit{Escherichia}, Enterobacteriaceae, and
+Enterobacterales with nominal base budgets of 35\%, 15\%, 30\%, and 20\%,
+respectively. Assemblies required estimated completeness of at least 90\%,
+contamination no greater than 5\%, and genome size between 0.5 and 12 Mbp.
+Thus the parent design was \textit{E. coli}-centered, not
+\textit{E. coli}-only.
+
+\subsection{Leakage-controlled group splits}
+
+Stage C derived ordered streams from the frozen parent accession manifest and
+cached NCBI FASTA archives. Assembly accessions were canonicalized before
+splitting. Within \textit{E. coli}, pairwise average nucleotide identity
+(ANI), estimated with skani \parencite{shaw2023skani}, was converted into
+deterministic 99\%-ANI single-linkage groups. Outside \textit{E. coli}, GTDB
+species clusters supplied the grouping. Complete groups, rather than token
+windows, were assigned to train, validation, and test in approximate 90:5:5
+proportions, weighted by manifest genome size and stratified by sampling
+scope. The declared split prevents the same accession or grouping unit from
+crossing partitions.
+
+Each contig or replicon became an independent ordered memory stream. Sequence
+was normalized to uppercase DNA and encoded into non-overlapping six-mers.
+Token IDs and represented-base lengths were written to checksummed,
+memory-mapped shards. Causal segments of 32 tokens were created lazily and
+never crossed contig boundaries. Independent streams retained independent
+fast-memory, surprise, and convolution-history state.
+
+\subsection{What C16 and C19 actually consume}
+
+C16 followed a deterministic seed-shuffled stream-to-completion scheduler and
+stopped after 5,000,060 valid target bases. This is approximately 0.033\% of
+the parent's nominal 15-Gbp design target, and its exact trajectory lacks a
+taxon-by-taxon exposure export. It cannot be assumed to be a uniformly
+balanced miniature of the parent corpus. Generation prompts were held-out
+\textit{E. coli} sequences excluded from fitting by the group split
+\parencite{c16article2026,c16run2026}.
+
+C19 narrows training to a broad complete-replicon \textit{E. coli} E25 panel
+containing 26,062,903 target bases,
+uses stateful rotation rather than exhausting one bounded stream, and reserves
+other \textit{Escherichia} for evaluation-only outgroups. The panel is
+accession balanced and ANI99 separated; completion of the panel, rather than a
+live loss threshold, is the training gate \parencite{stagecprotocol2026}.

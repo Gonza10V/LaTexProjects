@@ -1,0 +1,66 @@
+% Canonical DRAGGON paper entry point.
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[english]{babel}
+\usepackage{draggonlab}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\graphicspath{{../figures/generated/}}
+\usepackage[
+  colorlinks=true,
+  linkcolor=DRAGGONDeepViolet,
+  citecolor=DRAGGONViolet,
+  urlcolor=DRAGGONDeepViolet
+]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage[
+  backend=biber,
+  style=numeric-comp,
+  sorting=none,
+  giveninits=true,
+  maxbibnames=99
+]{biblatex}
+\addbibresource{bib/references.bib}
+
+\input{metadata}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  \input{sections/abstract}
+\end{abstract}
+
+\noindent\textbf{Keywords:} reproducibility; scientific computing; LaTeX
+
+\input{sections/introduction}
+\input{sections/mathematical-concepts}
+\input{sections/results}
+\input{sections/methods}
+\input{sections/discussion}
+\input{sections/conclusions}
+
+\section*{Data and code availability}
+
+Replace these placeholders with persistent identifiers for the
+\href{\DRAGGONDataURL}{data} and \href{\DRAGGONCodeURL}{code}. State access
+restrictions explicitly.
+
+\section*{Author contributions}
+
+Describe contributions using the taxonomy required by the target journal.
+
+\section*{Competing interests}
+
+The authors declare no competing interests. Replace as appropriate.
+
+\section*{Acknowledgments}
+
+List funding, facilities, and contributions that do not meet authorship
+criteria.
+
+\printbibliography
+
+\end{document}

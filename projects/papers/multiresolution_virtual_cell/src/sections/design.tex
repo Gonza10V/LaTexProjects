@@ -1,0 +1,20 @@
+\section{Design principles for a mechanistically grounded virtual cell}
+
+\subsection{Separate evidence types and estimands}
+
+Curated mechanistic relations, observed perturbation effects, and gene-to-program memberships answer different questions. A curated edge states that evidence supports an activating or inhibitory relation. An empirical total-effect vector reports what changed after perturbation in a measured context, including direct, indirect, compensatory, and assay-specific effects. A program map defines how a gene-level response is summarized into a functional coordinate. P0 never treats one as a substitute for another.
+
+\subsection{Separate effect prediction from emission}
+
+The effect model predicts $\delta x$ or a fixed functional projection. A downstream emission model would construct single-cell profiles consistent with that effect and target-context controls. These stages may later be trained jointly, but they require separate diagnostics. P0 evaluates functional-program effects and does not model single-cell heterogeneity.
+
+\subsection{Constrain learned mechanism}
+
+Curated edge signs are immutable. Context may alter relationship strength through a positive gate but may not reverse activation into inhibition. A single shared multilayer perceptron processes evidence and context features for every edge. Excluding trainable gene and edge identities prevents memorization from masquerading as context-conditioned mechanism.
+
+\subsection{Add capacity only after falsifiable tests}
+
+P0 asks whether scalar signed activity flow is useful at all. If it fails against empirical transfer, the first interpretation is not that an unrestricted network is needed. Coverage strata and randomized graph controls should distinguish missing edges, uninformative signs, inadequate scalar dynamics, and a weak context gate. Failure of M0 or M1 is evidence about the proposed abstraction.
+
+\keybox{DraggonPurple}{\textbf{Central experimental claim.} P0 does not assert that the signed graph is the true causal network. It tests whether a restricted causal-prior mechanism adds reproducible held-out information beyond matched empirical transfer.}
+

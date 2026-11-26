@@ -1,0 +1,194 @@
+\ifdefined\HANDOUT
+  \documentclass[aspectratio=169,11pt,handout]{beamer}
+\else
+  \documentclass[aspectratio=169,11pt]{beamer}
+\fi
+\input{common/preamble}
+\renewcommand{\MainSlideTotal}{18}
+\workshoptitle{Practical 2: Toggle switch and Brusselator}{20 November 2026 --- Gonzalo Vidal and Vaishnu}
+\begin{document}
+\input{common/opening}
+\workshopagenda
+  {Construct a toggle-switch phase portrait}
+  {Recover coexisting equilibrium branches}
+  {Diagnose the Brusselator stability boundary}
+  {Separate branch evidence from retained dynamics}
+  {Match variables, parameters, axes, and protocols}
+  {Report residual and eigenvalue evidence}
+  {Write only claims supported by the diagnostic}
+
+\begin{frame}{One workflow answers three distinct questions}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.58\textwidth}
+      \begin{tikzpicture}[node distance=4mm,every node/.style={align=center,font=\small}]
+        \node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!9] (exist) {existence\\$\|\vect f(\vect x^*)\|$};
+        \node[draw=DRAGGONGreen!80!black,rounded corners,fill=DRAGGONGreen!13,right=of exist] (stable) {local stability\\$\max\operatorname{Re}\lambda(J)$};
+        \node[draw=DRAGGONOrange,rounded corners,fill=DRAGGONOrange!13,right=of stable] (dynamic) {realised dynamics\\retained trajectory};
+        \draw[-stealth,thick] (exist)--(stable); \draw[-stealth,thick] (stable)--(dynamic);
+      \end{tikzpicture}
+    \column{0.37\textwidth}
+      \begin{alertblock}{Comparison axis}
+        Do not replace a residual with a time trace, or an eigenvalue with a
+        qualitative stability label.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Mutual repression can support two expression states}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.53\textwidth}
+      \[\dot u=\frac{\alpha_1}{1+v^\beta}-u,\qquad
+        \dot v=\frac{\alpha_2}{1+u^\gamma}-v.\]
+      \begin{block}{Worked condition}
+        $\alpha_1=\alpha_2=5$, $\beta=\gamma=4$; states $u,v$ are scaled
+        repressor concentrations.
+      \end{block}
+    \column{0.42\textwidth}
+      \includegraphics[width=\textwidth]{toggle-step-grid.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Step 1: normalize direction, not biological speed}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.60\textwidth}\includegraphics[width=\textwidth]{toggle-step-quiver.pdf}
+    \column{0.35\textwidth}
+      \begin{block}{Read an arrow}
+        Its direction gives the signs and relative components of $(\dot u,\dot v)$.
+        Normalization suppresses magnitude to make direction visible.
+      \end{block}
+      \studenttask{Find one region where both repressors decrease.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Step 2: nullclines expose stationary candidates}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.60\textwidth}\includegraphics[width=\textwidth]{toggle-step-nullclines.pdf}
+    \column{0.35\textwidth}
+      \[u=\frac{5}{1+v^4},\qquad v=\frac{5}{1+u^4}.\]
+      \begin{alertblock}{Predict}
+        How many intersections are visible, and which symmetry relates them?
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Step 3: three roots need residual and stability evidence}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.60\textwidth}\includegraphics[width=\textwidth]{toggle-step-equilibria.pdf}
+    \column{0.35\textwidth}
+      \begin{block}{Validated result}
+        Grid-seeded root finding recovers two stable equilibria and one saddle;
+        each accepted root has $\|\vect f\|_\infty<10^{-8}$.
+      \end{block}
+      \studenttask{Explain why three guesses are not necessarily three roots.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Step 4: matched initial conditions reveal two basins}
+  \centering
+  \includegraphics[height=0.72\textheight]{toggle-basins.pdf}
+  \vspace{-0.3em}
+
+  \small Same model, $t\in[0,20]$, LSODA, and axes; only the stated initial
+  condition changes. Trajectories approach either high-$u$ or high-$v$ state.
+\end{frame}
+
+\begin{frame}[fragile]{Continuation needs distinct, validated seeds}
+\begin{lstlisting}
+seeds = {"high u": [4.9, .02],
+         "intermediate": [1.5, 1.5],
+         "high v": [.02, 4.9]}
+for seed in seeds.values():
+    validate(seed, alpha_1=5)
+    for direction in ("down to 1", "up to 8"):
+        result = correct_from_previous_root(direction)
+        accept_only_if_matched_and_residual_below(1e-8)
+        leave_gap_after_failure()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Expected toggle result: branches plus numerical evidence}
+  \centering
+  \includegraphics[height=0.74\textheight]{toggle-continuation.pdf}
+  \vspace{-0.3em}
+
+  \small Matched axis: equilibrium $u^*$ versus $\alpha_1\in[1,8]$ at fixed
+  $\alpha_2=5$, $\beta=\gamma=4$. Solid/dashed segments encode local stability;
+  the lower panel reports the corresponding residuals.
+\end{frame}
+
+\begin{frame}{The Brusselator has an equilibrium for every $b$}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.50\textwidth}
+      \[\dot x=a-(b+1)x+x^2y,\qquad \dot y=bx-x^2y.\]
+      With $a=1$, both equations vanish at
+      \[(x^*,y^*)=(1,b).\]
+    \column{0.45\textwidth}
+      \begin{block}{Matched experiment}
+        Compare $b=1.5$ and $b=2.5$ from $[1.2,2.0]$, using LSODA,
+        $t\in[0,80]$, the same sampling, and common axes.
+      \end{block}
+      \studenttask{Predict whether equilibrium existence must change at $b=2$.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phase portraits compare phase geometry with phase geometry}
+  \centering
+  \includegraphics[width=0.88\textwidth]{brusselator-phase-portraits.pdf}
+  \begin{block}{Descriptive comparison}
+    The marked equilibrium exists in both panels; the matched trajectory
+    approaches it at $b=1.5$ and does not approach it at $b=2.5$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Retain the same interval before comparing oscillations}
+  \centering
+  \includegraphics[height=0.73\textheight]{brusselator-timeseries.pdf}
+  \vspace{-0.3em}
+
+  \small The upper row shows the full $t\in[0,80]$ trajectory; the lower row
+  uses the same retained interval $t\in[30,80]$ for both $b$ values.
+\end{frame}
+
+\begin{frame}{Existence and local stability are different constructs}
+  \centering
+  \includegraphics[height=0.74\textheight]{brusselator-continuation.pdf}
+  \vspace{-0.3em}
+
+  \small The analytic branch $y^*=b$ continues through $b=2$; the maximum
+  real Jacobian eigenvalue crosses zero there. The boundary changes local
+  stability, not equilibrium existence.
+\end{frame}
+
+\begin{frame}{Notebook walkthrough: evidence before prose}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.56\textwidth}
+      \studenttask{Construct the toggle plot; continue all three seeds with
+      residuals; continue the Brusselator equilibrium; run the matched
+      $b=1.5/2.5$ simulations; then write one supported conclusion.}
+    \column{0.39\textwidth}
+      \begin{enumerate}
+        \item existence: root residual;
+        \item local stability: $\max\operatorname{Re}\lambda$;
+        \item sustained oscillation: retained series.
+      \end{enumerate}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Coursework 2 boundary and defensible claim}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{exampleblock}{Supported}
+        At the analytic equilibrium $(1,b)$, the maximum real eigenvalue
+        crosses zero at $b=2$; under the matched protocol, the retained
+        $b=2.5$ trajectory shows sustained oscillation.
+      \end{exampleblock}
+    \column{0.48\textwidth}
+      \begin{alertblock}{Boundary}
+        These synthetic examples demonstrate diagnostics. They do not analyse
+        assessed data, supplied papers, or any Coursework 2 task.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\input{common/closing}
+\end{document}

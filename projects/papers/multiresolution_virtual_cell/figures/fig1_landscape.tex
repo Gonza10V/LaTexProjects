@@ -1,0 +1,18 @@
+\begin{tikzpicture}[node distance=5mm and 7mm,scale=.84,transform shape]
+\node[drnode,text width=28mm] (q) {Context-OOD\\CRISPRi response};
+\node[dremp,text width=26mm,above right=4mm and 13mm of q] (emp) {Empirical transfer\\statistical and hybrid lessons};
+\node[drmech,text width=26mm,right=13mm of q] (graph) {Graph priors\\unseen targets};
+\node[drnode,text width=26mm,below right=4mm and 13mm of q] (ctx) {Cellular context\\first-class input};
+\node[drnode,text width=28mm,right=15mm of emp] (target) {Multimodal target\\representations};
+\node[drfuture,text width=28mm,right=15mm of ctx] (gen) {Distributional generation\\downstream emission};
+\node[drprog,text width=39mm,right=15mm of graph] (sep) {Proposed separation\\mechanism $\mid$ total effects\\programs $\mid$ context $\mid$ emission};
+\draw[drarrowteal] (q) -- (emp);
+\draw[drarrow] (q) -- (graph);
+\draw[drarrow] (q) -- (ctx);
+\draw[drarrow] (emp) -- (target);
+\draw[drarrow] (target) -- (sep);
+\draw[drarrow] (graph) -- (sep);
+\draw[drarrow] (ctx) -- (sep);
+\draw[drdash] (gen) -- (sep);
+\end{tikzpicture}
+

@@ -1,0 +1,112 @@
+\usepackage[english]{babel}
+\usetheme{DRAGGON}
+\DRAGGONSetSlideMargin{9mm}
+\graphicspath{{../figures/generated/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\definecolor{BristolRed}{HTML}{B01C2E}
+% GG Circuit's light Monaco theme: fluorophore-inspired syntax on warm bone.
+\definecolor{GGCodeBackground}{HTML}{FDFCF9}
+\definecolor{GGCodeForeground}{HTML}{1A1714}
+\definecolor{GGCodeComment}{HTML}{8A8377}
+\definecolor{GGCodeKeyword}{HTML}{0F7D38}
+\definecolor{GGCodeNumber}{HTML}{9A6B1F}
+\definecolor{GGCodeOperator}{HTML}{128A3E}
+\definecolor{GGCodeString}{HTML}{B3327F}
+\setbeamercolor{example text}{fg=BristolRed}
+\newcommand{\coursecode}{SEMTM0009}
+\newcommand{\workshoptitle}[2]{%
+  \title[#1]{#1}
+  \subtitle{#2}
+  \author[Gonzalo Vidal]{Gonzalo Vidal}
+  \institute{University of Bristol}
+  \date{Mathematical Modelling in Biology, Medicine and Public Health}
+}
+\newcommand{\pythoninline}[1]{\lstinline[basicstyle=\ttfamily\small]!#1!}
+\newcommand{\workshopagenda}[7]{%
+  \begin{frame}{Agenda}
+    \begin{enumerate}
+      \item #1
+      \item #2
+      \item #3
+      \item #4
+    \end{enumerate}
+    \begin{block}{Expected learning}
+      \begin{itemize}
+        \item #5
+        \item #6
+        \item #7
+      \end{itemize}
+    \end{block}
+  \end{frame}
+}
+\newcommand{\studenttask}[1]{%
+  \begin{alertblock}{Try this}
+    #1
+  \end{alertblock}
+}
+\providecommand{\MainSlideTotal}{20}
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.8ex,dp=1.2ex,
+    leftskip=\DRAGGONSlideMargin,rightskip=\DRAGGONSlideMargin]{footline}
+    \usebeamerfont{footline}%
+    \insertshorttitle\hfill University of Bristol\hfill
+    \insertframenumber\,/\,\MainSlideTotal
+  \end{beamercolorbox}%
+}
+\newcommand{\DRAGGONBeginExtras}[1]{%
+  \setbeamertemplate{footline}{%
+    \leavevmode
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.8ex,dp=1.2ex,
+      leftskip=\DRAGGONSlideMargin,rightskip=\DRAGGONSlideMargin]{footline}
+      \usebeamerfont{footline}\insertshorttitle\hfill
+      University of Bristol\hfill Extra\enspace\textbullet\enspace #1
+    \end{beamercolorbox}%
+  }%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[DRAGGONDeepViolet]
+        (current page.south west) rectangle (current page.north east);
+      \fill[DRAGGONGreen]
+        (current page.south west) rectangle ([xshift=5pt]current page.north west);
+    \end{tikzpicture}
+    \centering\color{white}\LARGE\bfseries Extra material\par
+    \vspace{0.7em}\large #1
+  \end{frame}%
+}
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize\color{GGCodeForeground},
+  backgroundcolor=\color{GGCodeBackground},
+  keywordstyle=\color{GGCodeKeyword}\bfseries,
+  commentstyle=\color{GGCodeComment}\itshape,
+  stringstyle=\color{GGCodeString},
+  emph={FloatArray,Parameters,RHS,FHNParameters,ToggleParameters,SIRParameters,SEIRParameters,LorenzParameters,RepressilatorParameters},
+  emphstyle=\color{DRAGGONDeepViolet},
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{GGCodeComment!45},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  literate=*
+    {0}{{{\color{GGCodeNumber}0}}}1
+    {1}{{{\color{GGCodeNumber}1}}}1
+    {2}{{{\color{GGCodeNumber}2}}}1
+    {3}{{{\color{GGCodeNumber}3}}}1
+    {4}{{{\color{GGCodeNumber}4}}}1
+    {5}{{{\color{GGCodeNumber}5}}}1
+    {6}{{{\color{GGCodeNumber}6}}}1
+    {7}{{{\color{GGCodeNumber}7}}}1
+    {8}{{{\color{GGCodeNumber}8}}}1
+    {9}{{{\color{GGCodeNumber}9}}}1
+    {+}{{{\color{GGCodeOperator}+}}}1
+    {-}{{{\color{GGCodeOperator}-}}}1
+    {*}{{{\color{GGCodeOperator}*}}}1
+    {/}{{{\color{GGCodeOperator}/}}}1
+    {=}{{{\color{GGCodeOperator}=}}}1
+    {<}{{{\color{GGCodeOperator}<}}}1
+    {>}{{{\color{GGCodeOperator}>}}}1
+}

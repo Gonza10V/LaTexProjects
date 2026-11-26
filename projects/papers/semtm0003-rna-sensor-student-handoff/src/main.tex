@@ -1,0 +1,90 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=15mm]{geometry}
+\usepackage[british]{babel}
+\usepackage{draggonlab}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=DRAGGONDeepViolet,urlcolor=DRAGGONDeepViolet]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=*,nosep}
+\setlist[enumerate]{leftmargin=*,nosep}
+\newcommand{\projecttitle}{Sequence-to-Signal}
+\newcommand{\badge}[1]{\tikz[baseline=(n.base)]\node[fill=DRAGGONDeepViolet!12,text=DRAGGONDeepViolet,rounded corners=2pt,inner xsep=4pt,inner ysep=1pt,font=\scriptsize\bfseries](n){#1};}
+\newcommand{\optional}{\badge{OPTIONAL}}
+\newcommand{\conditional}{\badge{CONDITIONAL}}
+
+\begin{document}
+\thispagestyle{empty}
+{\color{DRAGGONDeepViolet}\Large\bfseries \projecttitle}\hfill\badge{Course project overview}\\[-2pt]
+{\small Bristol and Oxford EngBio CDT}
+
+\vspace{3pt}
+\colorbox{DRAGGONGreen!22}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Research question.} How do recognition-site position, promoter strength and fluorescent reporter affect the response of a synthetic RNA sensor to one selected target RNA?}}
+
+\section*{From sequence to fluorescence}
+Choose, with your professor, a \textbf{documented, non-infectious viral sequence}. Potato virus Y (PVY) is one possible example; the final target and the experimental subset may adapt to the student group. The approved source material is a \textbf{125--500 bp DNA segment}. Its corresponding RNA transcript is described in \textbf{nucleotides (nt)}: DNA base pairs and RNA nucleotides are related, but are not interchangeable labels.
+
+A toehold switch is an engineered RNA gate. In the absence of its matching target RNA, the switch folds so that translation is suppressed. A matching recognition sequence can bind, open the gate and allow the cell to make a fluorescent reporter. This is a proposed sensing mechanism to test, not a guarantee that every design will work.
+
+\begin{center}
+\includegraphics[width=0.80\linewidth]{../figures/generated/toehold-switch-mechanism-auslander-fussenegger-2014.png}\\[-1pt]
+{\small\color{DRAGGONMuted}Mechanism of an RNA toehold switch. Reproduced from Ausl\"ander and Fussenegger, \emph{Nature} 516, 333--334 (2014), Fig.~1; \href{https://doi.org/10.1038/516333a}{doi:10.1038/516333a}.}
+\end{center}
+
+\textbf{Reading the mechanism.} In the OFF state, the switch hairpin sequesters the ribosome-binding site (RBS) and translation start region. A cognate trigger RNA first binds the exposed toehold, then drives strand displacement that opens the hairpin. The RBS becomes accessible and the ribosome can translate the reporter: an idealised mechanism whose performance must be measured with controls.
+
+\section*{Planned design matrix: 18 constructs}
+Each construct combines \textbf{one of three recognition sites} in one target RNA, \textbf{one of three promoter strengths}, and \textbf{one reporter}. The planned matrix is $3\times3\times2=\mathbf{18}$ constructs. Site labels are hypotheses about RNA context, not performance claims.
+
+\begin{center}\small
+\begin{tabularx}{0.96\linewidth}{@{}>{\raggedright\bfseries\arraybackslash}p{27mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Axis & Levels & Matched question & Hold constant when comparing \\
+\midrule
+Recognition site & Site 1, Site 2, Site 3 & Does position in the same target RNA matter? & Promoter and reporter \\
+Promoter strength & Low, medium, high & Does sensor expression level matter? & Site and reporter \\
+Reporter & sfGFP, mScarlet & How does the readout change? & Site and promoter \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vfill
+{\footnotesize\color{DRAGGONMuted}Scientific boundary: this project investigates intracellular sensing of synthetic RNA. It does \textbf{not} establish detection in infected plants or field samples.}
+\newpage
+\thispagestyle{empty}
+{\color{DRAGGONDeepViolet}\Large\bfseries \projecttitle}
+
+\section*{Design--Build--Test--Learn plan}
+\small
+\begin{enumerate}[label=\textcolor{DRAGGONDeepViolet}{\bfseries\arabic*.},itemsep=5pt]
+\item \textbf{Design: formulate a falsifiable site-context hypothesis.} Establish target provenance, assess conservation and plausible non-target matches, then tile candidate windows across the selected RNA. Compare accessibility and interaction predictions using appropriate tools (for example, RNAplfold, IntaRNA, NUPACK or VISTA) and record what each tool does \emph{not} establish. Choose three sites that answer a comparative question, define the complete construct architecture and junction logic, and pre-specify the comparisons and decision criteria.
+\item \textbf{Build: produce a traceable, prioritised library.} Plan the 18-member matrix, but stage construction and testing around sequence-verified material rather than intended designs. Maintain a versioned design record, assembly map and provenance for every construct; examine full-plasmid or appropriate junction evidence before treating a clone as assay-ready. Establish an interpretable reference circuit and measurement workflow before spending capacity on the full matrix.
+\item \textbf{Test: use matched experiments and an explicit screen decision.} Compare site, promoter and reporter only with the other factors held constant, with independent replication and fluorescence measured alongside growth over a suitable time course. Following verification, decide with supervisors whether capacity supports the full 18-construct screen. If not, prioritise a mechanistic subset: three sites at one promoter with both reporters. Direct RNA sequencing is \conditional and limited to a confirmed, selected-sample plan; cell-free porting is \optional.
+\item \textbf{Learn: characterise the target-RNA dose response.} Measure matched reporter responses across quantified target-RNA levels and fit an activation Hill function, $R(T)=R_0+(R_{\max}-R_0)T^n/(K_{1/2}^n+T^n)$. Report baseline ($R_0$), maximum response ($R_{\max}$), half-maximal target-RNA level ($K_{1/2}$; sensitivity), dynamic range, Hill coefficient ($n$) and uncertainty; test the fit against an independent replicate or held-out dose. If target RNA cannot be quantified directly, name the calibrated proxy and call the result an \emph{apparent} dose-response: inducer dose is not sensor sensitivity. Report failed hypotheses and evidence gaps before proposing the next iteration.
+\end{enumerate}
+
+\section*{Scientific and engineering expectations}
+\small
+Work as scientists: ask answerable questions; use positive, negative and relevant background controls; distinguish biological from technical replication; state sample counts; pre-specify and record exclusions and analysis decisions; and report uncertainty, limitations and claims only as far as the evidence permits. Where course facilities support it, use automation proportionately for planning, worklists, measurement, quality control and analysis.
+
+Make measurements comparable beyond one run. Use standard units and calibration where applicable; otherwise label fluorescence as arbitrary units and do not treat it as protein concentration. Record reference material, instrument settings, units and uncertainty. Give each design a versioned, SBOL-compatible identity where applicable, retain immutable raw data and metadata, and use experimental metadata as the practical link among designs, samples, conditions, assays, raw-data locations, QC and model/analysis versions. Hand off reusable repositories, data and analysis in a standards-enabled FAIR, reproducible form \textsuperscript{[9]}, following the DRAGGON Lab emphasis on standards, metadata, automation and data-to-model DBTL workflows \href{https://draggonlab.org/}{(DRAGGON Lab)}.
+
+\section*{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=6mm,itemsep=1pt]
+\item Green AA et al. Toehold switches: de-novo-designed regulators of gene expression. \emph{Cell}. 2014;159:925--939. \href{https://doi.org/10.1016/j.cell.2014.10.002}{DOI}; \href{https://pubmed.ncbi.nlm.nih.gov/25417166/}{PubMed: 25417166}.
+\item Heo T et al. Detection of pks island mRNAs using toehold sensors in \emph{Escherichia coli}. \emph{Life}. 2021;11:1280. \href{https://doi.org/10.3390/life11111280}{DOI}.
+\item Arce A et al. Decentralizing cell-free RNA sensing with the use of low-cost cell extracts. \emph{Front Bioeng Biotechnol}. 2021;9:727584. \href{https://doi.org/10.3389/fbioe.2021.727584}{DOI}; \href{https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2021.727584/full}{Frontiers article}.
+\item Robson JM, Green AA. Toehold-VISTA: a machine learning approach to decipher programmable RNA sensor--target interactions. \emph{Nucleic Acids Res}. 2026;54:gkag097. \href{https://doi.org/10.1093/nar/gkag097}{DOI}.
+\item Guo Z et al. Protocol for generating native and unmodified bacterial RNA for nanopore direct RNA sequencing. \emph{STAR Protoc}. 2026;7:104279. \href{https://doi.org/10.1016/j.xpro.2025.104279}{DOI}.
+\item Tan L et al. Analysis of bacterial transcriptome and epitranscriptome using nanopore direct RNA sequencing. \emph{Nucleic Acids Res}. 2024;52:8746--8762. \href{https://doi.org/10.1093/nar/gkae601}{DOI}.
+\item Iverson SV, Haddock TL, Beal J, Densmore DM. CIDAR MoClo: improved MoClo assembly standard and new \emph{E. coli} part library. \emph{ACS Synth Biol}. 2016;5:99--103. \href{https://doi.org/10.1021/acssynbio.5b00124}{DOI}.
+\item Greco FV et al. Characterization of recombinase-based genetic parts and circuits using nanopore sequencing. \emph{Nat Commun}. 2026. \href{https://doi.org/10.1038/s41467-026-77605-x}{DOI}.
+\item Vitalis C et al. \emph{ACS Synth Biol}. 2026;15:1--8. \href{https://doi.org/10.1021/acssynbio.5c00813}{DOI}.
+\end{enumerate}
+\normalsize
+\end{document}

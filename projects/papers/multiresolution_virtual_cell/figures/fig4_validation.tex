@@ -1,0 +1,25 @@
+\begin{tikzpicture}[node distance=6mm and 8mm,scale=.79,transform shape]
+\node[drnode,text width=31mm] (data) {Canonical contexts $\times$ targets $\times$ program families};
+\node[drmech,text width=34mm,right=of data] (outer) {Outer LOCO\\target-context perturbations inaccessible};
+\node[dremp,text width=34mm,right=of outer] (inner) {Inner context folds\\selection and calibration};
+\node[drprog,text width=27mm,below left=10mm and -2mm of inner] (d1) {D1: $\ge3$ contexts\\primary training};
+\node[drprog,text width=27mm,below=10mm of inner] (d2) {D2: 1--2 contexts\\evaluate, then augment};
+\node[drprog,text width=27mm,below right=10mm and -2mm of inner] (d3) {D3: target removed\\target zero-shot};
+\node[drmech,text width=31mm,below=13mm of d2] (mc) {MC0--MC3\\mechanistic coverage};
+\node[drfuture,text width=31mm,left=of mc] (ctrl) {Biological graph controls\\degree/sign matched};
+\node[dremp,text width=31mm,right=of mc] (boot) {Context$\rightarrow$target bootstrap\\3 seeds if promising};
+\node[drnode,text width=49mm,below=11mm of mc] (rule) {Advance only with a majority of contexts and\\$\ge2/3$ families or a prespecified strong D3 benefit};
+\draw[drarrow] (data) -- (outer);
+\draw[drarrowteal] (outer) -- (inner);
+\draw[drarrowgreen] (inner) -- (d1);
+\draw[drarrowgreen] (inner) -- (d2);
+\draw[drarrowgreen] (inner) -- (d3);
+\draw[drarrow] (d1) -- (mc);
+\draw[drarrow] (d2) -- (mc);
+\draw[drarrow] (d3) -- (mc);
+\draw[drdash] (ctrl) -- (mc);
+\draw[drarrowteal] (mc) -- (boot);
+\draw[drarrow] (mc) -- (rule);
+\draw[drarrowteal] (boot) -- (rule);
+\end{tikzpicture}
+

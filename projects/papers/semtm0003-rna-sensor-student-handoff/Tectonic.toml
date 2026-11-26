@@ -1,0 +1,11 @@
+[doc]
+name = "semtm0003-rna-sensor-student-handoff"
+bundle = "https://data1.fullyjustified.net/tlextras-2022.0r0.tar"
+extra_paths = ["../../../tex"]
+
+[[output]]
+name = "paper"
+type = "pdf"
+inputs = "main.tex"
+shell_escape = false
+synctex = true

@@ -1,0 +1,33 @@
+[
+  {
+    "file": "figures/generated/seqtrainer-workflow.png",
+    "source": "/Users/gonzalovidal/Downloads/featured_hu_7c18deeb8ce1a2c8.webp",
+    "source_sha256": "66920e5a41426f14671d88ddab2db722da9d79d61085c1f5ad01784df282d73d",
+    "sha256": "42903963df1ae90865b700c839fbc9e6d707d28a92e7e963418e044f284bc141",
+    "archived_original": "sources/images/seqtrainer-workflow.webp",
+    "modification": "Lossless RGB PNG conversion from presenter-supplied WebP; no crop or recolouring",
+    "received": "2026-11-11",
+    "license": "Presenter-supplied artwork; no additional license asserted"
+  },
+  {
+    "file": "figures/generated/kaplan2020-figure1.pdf",
+    "source": "https://arxiv.org/pdf/2001.08361",
+    "source_sha256": "a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+    "sha256": "b9f0ad72fef8a571cf4ab96ef0a0ccb1750a5d5978c942c058ebffa302e48a33",
+    "figure": 1,
+    "pdf_page": 3,
+    "crop_top_left_pdf_points": [
+      88,
+      68,
+      440,
+      136
+    ],
+    "page_height_points": 792,
+    "modification": "Vector crop; all three panels, axes, labels and fits retained; manuscript caption excluded",
+    "retrieved": "2026-11-11",
+    "citation": "Kaplan et al. (2020), doi:10.48550/arXiv.2001.08361",
+    "license": "arXiv non-exclusive distribution license; credited figure reproduced for scholarly presentation; no open reuse license asserted",
+    "license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "evidence_boundary": "Language-model scaling, not ATCG-FM results"
+  }
+]

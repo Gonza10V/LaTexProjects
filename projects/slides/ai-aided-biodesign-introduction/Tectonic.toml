@@ -1,0 +1,11 @@
+[doc]
+name = "draggon-slides"
+bundle = "https://data1.fullyjustified.net/tlextras-2022.0r0.tar"
+extra_paths = ["../../../tex"]
+
+[[output]]
+name = "slides"
+type = "pdf"
+inputs = "main.tex"
+shell_escape = false
+synctex = true

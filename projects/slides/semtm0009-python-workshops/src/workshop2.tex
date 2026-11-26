@@ -1,0 +1,318 @@
+\ifdefined\HANDOUT
+  \documentclass[aspectratio=169,11pt,handout]{beamer}
+\else
+  \documentclass[aspectratio=169,11pt]{beamer}
+\fi
+\input{common/preamble}
+\renewcommand{\MainSlideTotal}{20}
+\workshoptitle{Workshop 2: Stability and bifurcations}{From local calculations to parameter diagrams}
+\begin{document}
+\input{common/opening}
+\workshopagenda
+  {Equilibria and local stability}
+  {Cobweb plots for discrete-time dynamics}
+  {Bifurcation diagrams and parameter sweeps in Python}
+  {Continuation and the limits of simulation}
+  {Classify equilibria from local evidence}
+  {Construct and read bifurcation diagrams}
+  {Distinguish simulation, parameter sweeps, and continuation}
+
+\begin{frame}{Start from the objects added to a phase portrait}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \[
+      \vect f(\vect x^*;\mu)=\vect 0,
+      \qquad J_{ij}=\left.\frac{\partial f_i}{\partial x_j}\right|_{\vect x^*}.
+    \]
+    Equilibrium coordinates describe the stationary state; Jacobian eigenvalues
+    describe the response to a small local perturbation.
+    \column{0.47\textwidth}
+    \begin{itemize}
+      \item filled circle: stable;
+      \item open circle: unstable;
+      \item $\times$: saddle;
+      \item diamond: non-hyperbolic.
+    \end{itemize}
+  \end{columns}
+  \begin{alertblock}{New question}
+    How do the number, position, and stability of these states change as one
+    biologically meaningful parameter varies?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{A parameter becomes an axis in a bifurcation diagram}
+  For every fixed value of $\mu$, solve
+  \[
+    \vect f(\vect x^*;\mu)=\vect 0.
+  \]
+  Plot one equilibrium observable against the parameter:
+  \[
+    \mathcal B=\{(\mu,h(\vect x^*)):\vect f(\vect x^*;\mu)=\vect 0\}.
+  \]
+  \begin{block}{Read a vertical slice}
+    One vertical slice fixes one experimental condition and shows which
+    stationary states coexist. It is not a trajectory through time.
+  \end{block}
+\end{frame}
+
+\begin{frame}{A logistic map updates a population once per generation}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \[
+      x_{n+1}=F(x_n)=r x_n(1-x_n).
+    \]
+    \begin{itemize}
+      \item $x_n$: scaled population in generation $n$;
+      \item $r$: low-density growth parameter;
+      \item $1-x_n$: density limitation.
+    \end{itemize}
+    \column{0.47\textwidth}
+\begin{block}{Continuous versus discrete time}
+An ODE gives an instantaneous rate, $\dot x=f(x)$. A map gives the next state
+directly, $x_{n+1}=F(x_n)$.
+\end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A cobweb plot turns repeated updates into geometry}
+  Plot $y=F(x)$ and the identity line $y=x$, then repeat:
+  \begin{enumerate}
+    \item begin at $x_n$ on the horizontal axis;
+    \item move vertically to the model curve: $y=F(x_n)=x_{n+1}$;
+    \item move horizontally to $y=x$, copying $x_{n+1}$ onto the horizontal axis;
+    \item repeat from the new state.
+  \end{enumerate}
+  Fixed points occur where $F(x^*)=x^*$: intersections of the model curve and
+  identity line.
+\end{frame}
+
+\begin{frame}{Cobwebs reveal convergence, cycles, and irregular motion}
+  \centering
+  \includegraphics[width=0.96\textwidth]{logistic-cobwebs.pdf}
+
+  \small All panels use $x_0=0.2$, 45 updates, and the same axes; only $r$ changes.
+\end{frame}
+
+\begin{frame}{The slope classifies a fixed point of a one-dimensional map}
+  Let $x_n=x^*+\eta_n$. Linearisation gives
+  \[
+    \eta_{n+1}\approx F'(x^*)\eta_n.
+  \]
+  Therefore
+  \begin{align*}
+    |F'(x^*)|&<1 &&\Rightarrow \text{locally stable},\\
+    |F'(x^*)|&>1 &&\Rightarrow \text{locally unstable},\\
+    |F'(x^*)|&=1 &&\Rightarrow \text{linearisation inconclusive}.
+  \end{align*}
+  For the logistic map, $F'(x)=r(1-2x)$.
+\end{frame}
+
+\begin{frame}[fragile]{Translate the cobweb construction directly into code}
+\begin{lstlisting}
+def logistic(x: float, r: float) -> float:
+    return r*x*(1-x)
+
+x = 0.2
+for step in range(45):
+    x_next = logistic(x, r)
+    ax.plot([x, x], [x, x_next], color="orange")
+    ax.plot([x, x_next], [x_next, x_next], color="orange")
+    x = x_next
+\end{lstlisting}
+  The two plotted segments implement the vertical model update and horizontal
+  projection. The code is the geometry, not a separate recipe.
+\end{frame}
+
+\begin{frame}[fragile]{A bifurcation diagram records long-term states}
+\begin{lstlisting}
+for r in np.linspace(2.5, 4.0, 900):
+    x = 0.217
+    for _ in range(1000):       # discard transient
+        x = logistic(x, r)
+    for _ in range(400):        # retain asymptotic sample
+        x = logistic(x, r)
+        ax.plot(r, x, ".", ms=0.2)
+\end{lstlisting}
+  \begin{alertblock}{Sampling choice is part of the method}
+    State the initial condition, discarded transient, retained iterations, and
+    parameter spacing. A short transient can create a misleading diagram.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The logistic-map bifurcation diagram organises many cobwebs}
+  \centering
+  \includegraphics[width=0.85\textwidth]{logistic-bifurcation.pdf}
+
+  \small Each vertical slice records the retained long-term values at one $r$.
+  One point indicates a fixed point; several points indicate a cycle; a band of
+  points requires further diagnostics before calling the dynamics chaotic.
+\end{frame}
+
+\begin{frame}{Continuous-time bifurcations reorganise equilibria}
+  In $\dot{\vect x}=\vect f(\vect x;\mu)$, a local bifurcation occurs when an
+  equilibrium becomes non-hyperbolic.
+  \begin{itemize}
+    \item a real eigenvalue crossing zero can create, destroy, or exchange equilibria;
+    \item a complex-conjugate pair crossing the imaginary axis is a candidate Hopf point;
+    \item nearby phase portraits verify the change in dynamical structure.
+  \end{itemize}
+  A visual jump in a coarse simulation sweep is evidence to investigate, not a
+  located or classified bifurcation.
+\end{frame}
+
+\begin{frame}{Normal forms provide reference branch shapes}
+  \centering
+  \includegraphics[width=0.94\textwidth]{normal-form-branches.pdf}
+
+  \small Solid and dashed curves encode stable and unstable equilibria using the
+  same evidence type: the sign of the local eigenvalue.
+\end{frame}
+
+\begin{frame}[fragile]{Parameter stepping reuses the previous root}
+\begin{lstlisting}
+mu_values = np.linspace(mu_start, mu_end, 200)
+x_guess = first_equilibrium
+for mu in mu_values:
+    result = root(lambda x: rhs(0, x, pars | {"mu": mu}),
+                  x_guess)
+    if not result.success:
+        branch.append(np.nan)
+        continue
+    x_guess = result.x
+    eig = np.linalg.eigvals(numerical_jacobian(
+        rhs, x_guess, pars | {"mu": mu}))
+\end{lstlisting}
+  Record the root, residual, eigenvalues, classification and convergence status
+  at every parameter value.
+\end{frame}
+
+\begin{frame}{Line style must encode the same stability calculation}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \textbf{Stable branch}
+    \[
+      \max_i\operatorname{Re}(\lambda_i)<0
+    \]
+    Plot with a solid line.
+    \column{0.47\textwidth}
+    \textbf{Unstable branch}
+    \[
+      \max_i\operatorname{Re}(\lambda_i)>0
+    \]
+    Plot with a dashed line.
+  \end{columns}
+  \begin{alertblock}{Do not join failed calculations}
+    Insert a gap when the root solve fails or its residual exceeds tolerance.
+    A connecting line would invent unsupported branch information.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Nearby phase portraits explain a candidate transition}
+  \centering
+  \includegraphics[width=0.96\textwidth]{fhn-phase-portraits.pdf}
+
+  \small Matched comparison: the model, axes, initial states, solver settings,
+  and $\varepsilon=0.08$ are fixed; only applied stimulus $I$ changes.
+\end{frame}
+
+\begin{frame}{Simulation and bifurcation diagrams answer different questions}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Comparison axis & Time simulation & Bifurcation diagram \\
+    \midrule
+    Horizontal coordinate & time & model parameter \\
+    Initial condition & required & not a branch coordinate \\
+    Stable attractors & observed from selected starts & represented \\
+    Unstable equilibria & normally not observed asymptotically & represented if found \\
+    Main check & solver convergence and timestep tolerance & root residual, stability, and parameter resolution \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Workshop exercise: construct and verify a bifurcation diagram}
+  \studenttask{For the logistic map, reproduce cobwebs and the bifurcation
+  diagram over $2.5\le r\le4$. Predict fixed-point stability from $F'(x^*)$,
+  vary the discarded transient and parameter spacing, and explain which visible
+  transitions are supported by your calculations.}
+  \begin{block}{Extension}
+    Apply parameter stepping to a continuous-time model, plotting stable and
+    unstable equilibria with consistent line styles and gaps at failed roots.
+  \end{block}
+\end{frame}
+
+\input{common/closing}
+
+\DRAGGONBeginExtras{Continuation and periodic-orbit methods}
+
+\begin{frame}{Pseudo-arclength predicts along a turning branch}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.45\textwidth}
+    With $\vect z=(\vect x,\mu)$,
+    \[\begin{aligned}
+      \vect t_k&=\frac{\vect z_k-\vect z_{k-1}}
+      {\|\vect z_k-\vect z_{k-1}\|},\\
+      \vect z_p&=\vect z_k+\Delta s\vect t_k.
+    \end{aligned}\]
+    $\Delta s$ is distance in augmented state--parameter space, not a fixed
+    change in $\mu$.
+    \column{0.51\textwidth}
+    \includegraphics[width=\textwidth]{continuation-predict-correct.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{The corrector adds one transverse equation}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.50\textwidth}
+\begin{lstlisting}
+def augmented(z: FloatArray, tangent: FloatArray,
+              predictor: FloatArray) -> FloatArray:
+    state, mu = z[:-1], z[-1]
+    balance = rhs(0, state,
+                  pars | {"mu": mu})
+    transverse = np.dot(z-predictor,
+                        tangent)
+    return np.r_[balance, transverse]
+\end{lstlisting}
+    \column{0.46\textwidth}
+    \includegraphics[width=\textwidth]{continuation-diagnostics.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Continuation and simulation expose complementary objects}
+  \centering
+  \includegraphics[width=0.88\textwidth]{continuation-versus-simulation.pdf}
+
+  \small Continuation can represent unstable stationary solutions; time
+  integration follows one realised trajectory from each specified initial state.
+\end{frame}
+
+\begin{frame}{Shooting turns a periodic orbit into a root problem}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.45\textwidth}
+    Find $\vect x_0$ and $T>0$ such that
+    \[
+      \Phi_T(\vect x_0;\mu)-\vect x_0=\vect 0,
+    \]
+    plus a phase condition to remove arbitrary time shift. Closure alone has
+    infinitely many time-shifted representations of the same orbit.
+    \column{0.51\textwidth}
+    \includegraphics[width=\textwidth]{shooting-periodic-orbit.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Floquet multipliers classify a periodic orbit locally}
+  Along the orbit, evolve
+  \[
+    \dot M=J(\vect x(t))M,\qquad M(0)=I.
+  \]
+  Eigenvalues of $M(T)$ are Floquet multipliers. Remove the trivial multiplier
+  near 1; the orbit is locally attracting when all remaining multiplier
+  magnitudes are below 1.
+  \begin{alertblock}{Compare the same object}
+    Multiplier magnitude measures orbital stability. Time-series amplitude and
+    equilibrium eigenvalues answer different questions.
+  \end{alertblock}
+\end{frame}
+
+\end{document}

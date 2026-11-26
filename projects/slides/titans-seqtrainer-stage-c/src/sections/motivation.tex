@@ -1,0 +1,88 @@
+\section{Scientific question}
+
+\begin{frame}{Why genomic sequence modeling needs more than local plausibility}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Multiple scales}
+        \begin{itemize}
+          \item nucleotide composition
+          \item motifs and codons
+          \item genes and operon-like organization
+          \item replicon-scale context
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{The interpretive trap}
+        Plausible short-range DNA or low token loss does not establish coherent
+        genes, functional sequence, or benefit from an explicit memory.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vfill
+  Titans supplies an online neural memory whose fast weights change while a
+  sequence is processed. \hfill{\tiny \parencite{behrouz2025titans}}
+\end{frame}
+
+\begin{frame}{C16 asks a bounded feasibility question}
+  \begin{block}{Question}
+    After a small exact-memory run, do we observe stable learning, active
+    associative memory, and non-collapsed conditional generation---enough to
+    justify a broader controlled study?
+  \end{block}
+
+  \vspace{0.7em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{Evidence channels}
+      \begin{enumerate}
+        \item held-out likelihood
+        \item controlled memory probe
+        \item generation and sequence diagnostics
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Not tested}
+      \begin{itemize}
+        \item functional genes or viable genomes
+        \item matched no-memory superiority
+        \item broad taxonomy representation
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+  {\tiny C16 scientific article: \parencite{c16article2026}}
+\end{frame}
+
+\begin{frame}{C19 extends the same scientific axes}
+  \small
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}
+    >{\raggedright\arraybackslash}p{0.35\textwidth}
+    >{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+    \toprule
+    Axis & C16: completed foundation & C19: active extension \\
+    \midrule
+    Exposure
+      & bounded 5-million-base target; complete
+      & 25-million-base target; training active \\
+    Architecture
+      & 4 blocks, width 128
+      & 12 blocks, width 256 \\
+    Held-out evaluation
+      & narrow validation complete
+      & registered pipeline; corrected smoke rerun pending \\
+    Memory diagnostics
+      & controlled probe complete
+      & full 12-block panel pending \\
+    Generation diagnostics
+      & exploratory diagnostics complete
+      & smoke diagnostics complete; matched gate pending \\
+    \bottomrule
+  \end{tabular}
+
+  \vfill
+  ``E25'' means the approximately 25-million-base exposure stage. Active run
+  status is a qualifier, not a substitute for a comparable scientific value.
+  {\tiny \parencite{stagecprotocol2026,c19generation2026}}
+\end{frame}

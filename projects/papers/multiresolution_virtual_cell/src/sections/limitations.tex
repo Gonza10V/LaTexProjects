@@ -1,0 +1,12 @@
+\section{Limitations}
+
+Current causal databases are incomplete and biased toward well-studied proteins and processes. Causal evidence may be context-dependent even when a database supplies one sign. The positive gate cannot reverse an incorrect or context-reversing curated sign.
+
+Signed activity flow is not quantitative biochemical kinetics. It lacks concentrations, stoichiometry, compartments, binding equilibria, delays, and conservation laws. Bounded scalar states are computational variables, not measured molecular activities.
+
+Transcriptome-derived program scores are indirect proxies. PROGENy infers signaling footprints; CollecTRI infers TF activity; Reactome readouts summarize transcriptional response associated with curated processes. None is a direct measurement of biochemical pathway activity.
+
+P0 does not model single-cell heterogeneity or time and makes no equilibrium-convergence claim. It cannot establish full genotype-to-phenotype causality. Mechanistic coverage may be sparse despite a genome-wide gene universe; MC0--MC3 must accompany aggregate performance. Program maps may omit relevant genes or mix responses with different temporal meanings.
+
+Nested LOCO prevents direct leakage but does not remove every dataset shift, batch effect, guide-efficacy difference, or unmeasured covariate. Failure of M0 or M1 is scientifically informative rather than an excuse to add unrestricted capacity. Conversely, success would remain conditional on matched validation and would not prove that the graph captures the true causal network.
+

@@ -1,0 +1,24 @@
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Mathematical modelling of biological systems}
+  \centering
+  \begin{tikzpicture}[node distance=7mm and 6mm, every node/.style={align=center}]
+    \node[draw=DRAGGONGreen!80!black,rounded corners,fill=DRAGGONGreen!14,minimum width=18mm,minimum height=11mm] (biology) {Biology};
+    \node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!8,right=of biology,minimum width=27mm,minimum height=11mm] (model) {Mathematical\\model};
+    \node[draw=DRAGGONOrange,rounded corners,fill=DRAGGONOrange!12,right=of model,minimum width=29mm,minimum height=11mm] (analysis) {Computational\\simulation};
+    \node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!8,right=of analysis,minimum width=29mm,minimum height=11mm] (meaning) {Analysis and\\interpretation};
+    \draw[-stealth,thick] (biology)--(model);
+    \draw[-stealth,thick] (model)--(analysis);
+    \draw[-stealth,thick] (analysis)--(meaning);
+    \draw[-stealth,thick,bend left=24] (meaning) to node[above,font=\scriptsize]{context} (biology);
+  \end{tikzpicture}
+  \vspace{1em}
+
+  \begin{block}{The modelling process}
+    We abstract a biological system into a mathematical model, use computation
+    to simulate it under different conditions, and interpret the results in a
+    biological context.
+  \end{block}
+\end{frame}

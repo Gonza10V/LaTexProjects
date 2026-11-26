@@ -1,0 +1,193 @@
+% DRAGGON seminar system: reusable layouts, inherited lab palette and theme.
+
+% Short claim titles occupy exactly one line; long ones scale only as needed.
+\setbeamerfont{frametitle}{size=\fontsize{18}{21}\selectfont,series=\bfseries}
+\newsavebox{\claimtitlebox}
+\newcommand{\claimtitle}[1]{%
+  \sbox{\claimtitlebox}{\usebeamerfont{frametitle}#1}%
+  \ifdim\wd\claimtitlebox>\dimexpr\textwidth-10pt\relax
+    \resizebox{\dimexpr\textwidth-10pt\relax}{!}{\usebox{\claimtitlebox}}%
+  \else\usebox{\claimtitlebox}\fi}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=8mm,rightskip=8mm,sep=5pt]{frametitle}
+    \claimtitle{\insertframetitle}
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.6pt,dp=0pt,sep=0pt]{normal text}
+    \color{DRAGGONViolet}\rule{\dimexpr\paperwidth-8mm\relax}{.6pt}%
+    \color{DRAGGONGreen}\rule{8mm}{.6pt}%
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{\hspace{8mm}{\fontsize{7}{9}\selectfont Gonzalo Vidal\hfill DRAGGON Lab · University of Bristol\hfill\insertframenumber}\hspace{8mm}\vspace{2mm}}
+\renewcommand{\take}[1]{\vfill\par\noindent\begin{beamercolorbox}[sep=3pt,wd=\textwidth,rounded=true]{block body alerted}\raggedright\fontsize{9}{11}\selectfont\bfseries #1\end{beamercolorbox}\par\vspace{1.5mm}}
+\renewcommand{\sources}[1]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,text=DRAGGONMuted,font=\fontsize{6.5}{8}\selectfont] at ([xshift=8mm,yshift=7mm]current page.south west) {Sources: \sourcecite{#1}};\end{tikzpicture}}
+% SEMTM0009 block semantics: violet explanation, green insight, orange gate.
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\newcommand{\storyrow}[3][block]{%
+  \begingroup
+  \setbeamerfont{block title}{size=\fontsize{10.5}{12}\selectfont,series=\bfseries}%
+  \setbeamerfont{block body}{size=\fontsize{11}{13}\selectfont}%
+  \setbeamerfont{block title alerted}{size=\fontsize{10.5}{12}\selectfont,series=\bfseries}%
+  \setbeamerfont{block body alerted}{size=\fontsize{11}{13}\selectfont}%
+  \setbeamerfont{block title example}{size=\fontsize{10.5}{12}\selectfont,series=\bfseries}%
+  \setbeamerfont{block body example}{size=\fontsize{11}{13}\selectfont}%
+  \begin{#1}{#2}\raggedright #3\end{#1}\endgroup}
+\newcounter{seminarcard}
+\renewcommand{\card}[3]{%
+  \stepcounter{seminarcard}%
+  \ifnum\value{seminarcard}=1\def\cardtype{block}\fi
+  \ifnum\value{seminarcard}=2\def\cardtype{alertblock}\fi
+  \ifnum\value{seminarcard}=3\def\cardtype{exampleblock}\setcounter{seminarcard}{0}\fi
+  \begin{minipage}[t][3.4cm][t]{.315\textwidth}
+    \storyrow[\cardtype]{#1}{\begin{minipage}[t][2.0cm][t]{\linewidth}\raggedright #2\end{minipage}}
+  \end{minipage}#3}
+% Large figure panels preserve every pixel and the natural aspect ratio.
+\newcommand{\evidencefigure}[5]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.71\textwidth}\centering
+      \includegraphics[width=\linewidth,height=5.25cm,keepaspectratio]{../figures/generated/#1}\par
+      \vspace{1mm}{\fontsize{6.5}{8}\selectfont\color{DRAGGONMuted}#2\par}
+    \end{column}
+    \begin{column}{.265\textwidth}#3\end{column}
+  \end{columns}
+  \take{#4}\sources{#5}}
+% Wide plots use the whole slide width, with explanations below the axes.
+\newcommand{\wideevidence}[5]{%
+  \centering\includegraphics[width=\textwidth,height=4.35cm,keepaspectratio]{../figures/generated/#1}\par
+  \vspace{1mm}{\fontsize{6.5}{8}\selectfont\color{DRAGGONMuted}#2\par}
+  \vspace{1mm}\begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}#3\end{column}
+    \begin{column}{.49\textwidth}#4\end{column}
+  \end{columns}\par\vspace{6mm}\sources{#5}}
+\tikzset{concept/.style={draw=DRAGGONViolet!45,fill=DRAGGONViolet!8,
+  rounded corners=2mm,align=center,text=DRAGGONDeepViolet,
+  font=\fontsize{12}{15}\selectfont,minimum height=1.1cm},
+  link/.style={->,>=stealth,line width=1.3pt,DRAGGONViolet}}
+\newcommand{\figspace}[2]{\begin{tikzpicture}\node[draw=DRAGGONViolet,dashed,rounded corners=2mm,fill=white,text width=7.6cm,minimum height=3.5cm,align=center] {\color{DRAGGONDeepViolet}\Large #1\\[6mm]\small #2};\end{tikzpicture}}
+\newcommand{\dnaart}{\begin{tikzpicture}[x=.7cm,y=.7cm]\foreach \y in {0,.25,...,4}{\draw[white!30,line width=.6pt] ({.5*sin(180*\y)},\y)--({-.5*sin(180*\y)},\y);}\draw[DRAGGONGreen,line width=2.2pt,smooth,samples=80,domain=0:4] plot ({.5*sin(180*\x)},\x);\draw[white,line width=2.2pt,smooth,samples=80,domain=0:4] plot ({-.5*sin(180*\x)},\x);\end{tikzpicture}}
+\definecolor{FlagRed}{HTML}{C8102E}
+\definecolor{FlagBlue}{HTML}{012169}
+\newcommand{\flagborder}{\draw[DRAGGONDeepViolet,line width=.9pt] (0,0) circle (.35);}
+\newcommand{\chileflag}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \begin{scope}
+      \clip (0,0) circle (.35);
+      \fill[white] (-.35,-.35) rectangle (.35,.35);
+      \fill[FlagRed] (-.35,-.35) rectangle (.35,0);
+      \fill[FlagBlue] (-.35,0) rectangle (0,.35);
+      \fill[white] (-.17,.265)--(-.146,.196)--(-.073,.196)--
+        (-.132,.153)--(-.109,.082)--(-.17,.125)--
+        (-.231,.082)--(-.208,.153)--(-.267,.196)--(-.194,.196)--cycle;
+    \end{scope}
+    \flagborder
+  \end{scope}}
+\newcommand{\ukflag}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \begin{scope}
+      \clip (0,0) circle (.35);
+      \fill[FlagBlue] (-.35,-.35) rectangle (.35,.35);
+      \draw[white,line width=4pt] (-.42,-.42)--(.42,.42);
+      \draw[white,line width=4pt] (-.42,.42)--(.42,-.42);
+      \draw[FlagRed,line width=1.55pt] (-.42,-.42)--(.42,.42);
+      \draw[FlagRed,line width=1.55pt] (-.42,.42)--(.42,-.42);
+      \draw[white,line width=5.5pt] (-.42,0)--(.42,0);
+      \draw[white,line width=5.5pt] (0,-.42)--(0,.42);
+      \draw[FlagRed,line width=2.7pt] (-.42,0)--(.42,0);
+      \draw[FlagRed,line width=2.7pt] (0,-.42)--(0,.42);
+    \end{scope}
+    \flagborder
+  \end{scope}}
+\newcommand{\usflag}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \begin{scope}
+      \clip (0,0) circle (.35);
+      \fill[white] (-.35,-.35) rectangle (.35,.35);
+      \foreach \row in {0,2,...,12}
+        \fill[FlagRed] (-.35,{.35-(\row+1)*.7/13}) rectangle (.35,{.35-\row*.7/13});
+      \fill[FlagBlue] (-.35,-.027) rectangle (-.055,.35);
+      \foreach \col in {0,...,3}
+        \foreach \row in {0,...,3}
+          \fill[white] ({-.31+\col*.07},{.30-\row*.085}) circle (.007);
+    \end{scope}
+    \flagborder
+  \end{scope}}
+
+% APA strings are generated from verified DOI metadata; the pinned bundle
+% lacks biblatex-apa. Keep the existing biblatex/Biber environment unchanged.
+\DeclareFieldFormat{usera}{#1}
+\DeclareFieldFormat{userb}{#1}
+\DeclareBibliographyDriver{article}{\printfield{usera}\finentry}
+\DeclareBibliographyDriver{online}{\printfield{usera}\finentry}
+\DeclareBibliographyDriver{misc}{\printfield{usera}\finentry}
+\setbeamertemplate{bibliography item}{}
+\DeclareCiteCommand{\apashort}{}{\printfield{userb}}{\par\vspace{1pt}}{}
+\newsavebox{\referencebox}
+\newsavebox{\visualbox}
+\newsavebox{\contentbox}
+\newlength{\availablebody}
+\renewcommand{\sources}[1]{%
+ \begin{tikzpicture}[remember picture,overlay]
+ \node[anchor=south east,inner sep=0pt,text width=\textwidth,align=right,text=DRAGGONMuted,font=\fontsize{6.5}{7.5}\selectfont]
+ at ([xshift=-8mm,yshift=7mm]current page.south east) {\apashort{#1}};
+ \end{tikzpicture}}
+\newcommand{\fitvisual}[1]{\sbox{\visualbox}{#1}%
+ \ifdim\wd\visualbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\visualbox}}\else\usebox{\visualbox}\fi}
+\newcommand{\briefnote}[1]{\par\vspace{2mm}{\fontsize{9}{11}\selectfont\color{DRAGGONMuted}#1\par}}
+\newcommand{\researchlayout}[3]{%
+ \sbox{\referencebox}{\begin{minipage}{\textwidth}\raggedleft\fontsize{6.5}{7.5}\selectfont\apashort{#3}\end{minipage}}%
+ \setlength{\availablebody}{\dimexpr\paperheight-22mm-\ht\referencebox-\dp\referencebox\relax}%
+ \sbox{\contentbox}{\begin{minipage}{\textwidth}
+ \begin{columns}[c,onlytextwidth]
+ \begin{column}{.69\textwidth}\centering\fitvisual{#1}\end{column}
+ \begin{column}{.285\textwidth}#2\end{column}
+ \end{columns}\end{minipage}}%
+ \begin{tikzpicture}[remember picture,overlay]
+ \node[anchor=north west,inner sep=0pt] at ([xshift=8mm,yshift=-11mm]current page.north west) {%
+ \ifdim\dimexpr\ht\contentbox+\dp\contentbox\relax>\availablebody
+ \resizebox*{!}{\availablebody}{\usebox{\contentbox}}%
+ \else\usebox{\contentbox}\fi};
+ \end{tikzpicture}\sources{#3}}
+
+\DeclareCiteCommand{\apafullcite}{}{\printfield{usera}}{\par\vspace{3mm}}{}
+% Fit columns separately so dense citations never move the explanation column.
+\newsavebox{\explanationbox}
+\renewcommand{\researchlayout}[3]{%
+ \buildsourcebox{#3}%
+ \setlength{\availablebody}{\dimexpr\paperheight-22mm-\ht\referencebox-\dp\referencebox\relax}%
+ \sbox{\contentbox}{\begin{minipage}{.69\textwidth}\centering\fitvisual{#1}\end{minipage}}%
+ \sbox{\explanationbox}{\begin{minipage}{.285\textwidth}#2\end{minipage}}%
+ \begin{tikzpicture}[remember picture,overlay]
+ \node[anchor=north,inner sep=0pt] at ([xshift=\dimexpr8mm+.345\textwidth\relax,yshift=-12mm]current page.north west) {%
+ \ifdim\dimexpr\ht\contentbox+\dp\contentbox\relax>\availablebody
+ \resizebox*{!}{\availablebody}{\usebox{\contentbox}}\else\usebox{\contentbox}\fi};
+ \node[anchor=north east,inner sep=0pt] at ([xshift=-8mm,yshift=-12mm]current page.north east) {%
+ \ifdim\dimexpr\ht\explanationbox+\dp\explanationbox\relax>\availablebody
+ \resizebox*{!}{\availablebody}{\usebox{\explanationbox}}\else\usebox{\explanationbox}\fi};
+ \end{tikzpicture}\sources{#3}}
+
+% Use numeric pointers when the APA block would occupy more than three lines.
+\DeclareCiteCommand{\numbersources}{Sources:\space}{\hyperlink{apa-\thefield{entrykey}}{[\csname refnumber@\thefield{entrykey}\endcsname]}}{\addcomma\space}{}
+\newcommand{\buildsourcebox}[1]{%
+ \sbox{\referencebox}{\begin{minipage}{\textwidth}\raggedleft\fontsize{6.5}{7.5}\selectfont\apashort{#1}\end{minipage}}%
+ \ifdim\dimexpr\ht\referencebox+\dp\referencebox\relax>23pt
+ \typeout{APA compact sources: #1}%
+ \sbox{\referencebox}{\begin{minipage}{\textwidth}\raggedleft\fontsize{6.5}{7.5}\selectfont\numbersources{#1}\end{minipage}}\fi}
+\renewcommand{\sources}[1]{\buildsourcebox{#1}%
+ \begin{tikzpicture}[remember picture,overlay]
+ \node[anchor=south east,inner sep=0pt,text=DRAGGONMuted] at ([xshift=-8mm,yshift=7mm]current page.south east) {\usebox{\referencebox}};
+ \end{tikzpicture}}
+
+% Allow deliberately uncited presenter-owned slides without an empty citation.
+\let\populatedsourcebox\buildsourcebox
+\renewcommand{\buildsourcebox}[1]{\ifstrempty{#1}{\sbox{\referencebox}{}}{\populatedsourcebox{#1}}}
+\let\populatedsources\sources
+\renewcommand{\sources}[1]{\ifstrempty{#1}{}{\populatedsources{#1}}}
+
+% Screenshot slides use the body height released by removing captions.
+\newcommand{\screenshotslide}[3]{%
+\begin{frame}{#1}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north,inner sep=0pt] at ([yshift=-11mm]current page.north)
+ {\includegraphics[width=\textwidth,height=6.9cm,keepaspectratio]{../figures/generated/#2}};
+\end{tikzpicture}\sources{#3}
+\end{frame}}

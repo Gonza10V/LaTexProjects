@@ -1,0 +1,22 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[english]{babel}
+\usetheme{DRAGGON}
+\setsansfont{Arial}
+\usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=20,doi=true,url=true]{biblatex}
+\addbibresource{bib/references.bib}
+\renewcommand*{\bibfont}{\fontsize{6.5}{7.5}\selectfont}
+\setlength{\bibitemsep}{3pt}
+\input{metadata}
+\setbeamertemplate{section in toc}{}
+\AtBeginSection[]{}
+\setbeamerfont{frametitle}{size=\fontsize{18}{21}\selectfont,series=\bfseries}
+\setbeamertemplate{footline}{\hspace{8mm}\scriptsize Gonzalo Vidal\hfill DRAGGON Lab\hfill\insertframenumber\hspace{8mm}\vspace{2mm}}
+\newcommand{\card}[3]{\begin{minipage}[t][3.1cm][t]{.305\textwidth}\raggedright\color{DRAGGONDeepViolet}\rule{\linewidth}{2pt}\par\vspace{5pt}{\small\bfseries #1}\par\vspace{9pt}{\color{DRAGGONInk}\normalsize #2}\end{minipage}#3}
+\newcommand{\take}[1]{\vfill\begin{beamercolorbox}[sep=8pt,wd=\textwidth]{block body alerted}\small\bfseries #1\end{beamercolorbox}}
+\newcommand{\sources}[1]{\vspace{1pt}{\fontsize{6.5}{8}\selectfont\color{DRAGGONMuted}Sources: \sourcecite{#1}\par}}
+\DeclareCiteCommand{\sourcecite}{}{\iffieldundef{doi}{\iffieldundef{url}{\printfield{labelnumber}}{\href{\thefield{url}}{\printfield{labelnumber}}}}{\href{https://doi.org/\thefield{doi}}{\printfield{labelnumber}}}}{\multicitedelim}{}
+\input{presentation-style}
+\input{bib/apa-references}
+\begin{document}
+\input{sections/story}
+\end{document}

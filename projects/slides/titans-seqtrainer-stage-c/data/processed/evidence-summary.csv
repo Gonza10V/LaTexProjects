@@ -1,0 +1,3 @@
+run,evidence_state,blocks,d_model,heads,processed_bases,optimizer_steps,progress_fraction,bpb,bpb_context,bases_per_second
+c16,completed,4,128,4,5000060,8839,1.0,1.9827804555,held-out validation,169.8709
+c19,running,12,256,8,20199744,35069,0.7750381452,1.9041879177,live training segment,54.6128

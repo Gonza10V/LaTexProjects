@@ -1,0 +1,171 @@
+\section{Mathematical mental model}
+
+\begin{frame}{Two learning timescales are present}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Slow parameters $\omega$}
+        \begin{itemize}
+          \item learned by outer next-token loss
+          \item shared across examples
+          \item include embeddings, attention, gates, and meta-parameters
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Fast state $(\phi,S)$}
+        \begin{itemize}
+          \item rewritten while a stream is processed
+          \item independent for every stream and block
+          \item reset between genomes/replicons
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  \centering
+  \textbf{Mental model:} learned reading strategy + stream-local scratchpad.
+\end{frame}
+
+\begin{frame}{Queries read; keys and values define what is written}
+  \begin{align*}
+    q_{n,i}&=\operatorname{unit}\!\left(\mathcal C_Q(W_Qz_{n,i})\right),\\
+    k_{n,i}&=\operatorname{unit}\!\left(\mathcal C_K(W_Ky_{n,i})\right),\\
+    v_{n,i}&=\mathcal C_V(W_Vy_{n,i}).
+  \end{align*}
+  \begin{description}
+    \item[$q$] read query: what association is relevant now?
+    \item[$k,v$] write pair: which key should reconstruct which target?
+    \item[$W_Q,W_K,W_V$] learned projections; $\mathcal C$ is causal
+      width-four convolution with stream-local history.
+    \item[$\operatorname{unit}$] L2-normalizes queries and keys; values remain
+      unnormalized.
+  \end{description}
+  \vfill
+  \textbf{Rule evaluated:} perturbing future tokens must not change earlier
+  queries, retrievals, or logits.
+\end{frame}
+
+\begin{frame}{The memory is a residual nonlinear function}
+  \begin{equation*}
+    M_\phi(u)=u+\operatorname{LN}\!\left[
+      W_o\operatorname{GELU}(W_i u+b_i)+b_o\right].
+  \end{equation*}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{Terms}
+      \begin{itemize}
+        \item $u\in\mathbb R^d$: query or key
+        \item $W_i$: $d\rightarrow4d$ expansion
+        \item $W_o$: $4d\rightarrow d$ projection
+        \item $\phi$: weights, biases, and LN parameters
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Retrieval}
+      \begin{equation*}
+        h_{n,i}=M_{\phi_{n,0}}(q_{n,i})
+      \end{equation*}
+      All 32 positions read the same incoming segment snapshot.
+    \end{column}
+  \end{columns}
+  \vfill
+  \textbf{Rule evaluated:} residual-function and read-snapshot float64 oracles.
+\end{frame}
+
+\begin{frame}{Memory becomes causal attention context}
+  \begin{equation*}
+    L_n=[P;H_n;Z_n]\in\mathbb R^{(p+2C)\times d},
+    \qquad p=4,\ C=32.
+  \end{equation*}
+  \begin{description}
+    \item[$P$] persistent learned tokens.
+    \item[$H_n$] retrieved memory vectors for the current segment.
+    \item[$Z_n$] current block-input representations.
+    \item[\(\lbrack\,;\,\rbrack\)] row-wise concatenation.
+  \end{description}
+  \begin{alertblock}{Causal rule}
+    Position $i$ may attend to persistent context and retrieval/input prefixes
+    $1{:}i$, never to a future position $j>i$.
+  \end{alertblock}
+  \textbf{Mental model:} memory is extra causal context, not a database shared
+  between genomes.
+\end{frame}
+
+\begin{frame}{A key--value error becomes momentary surprise}
+  \begin{align*}
+    \ell_{n,i}(\phi)&=\frac12\left\|M_\phi(k_{n,i})-v_{n,i}\right\|_2^2,\\
+    g_{n,i,r}&=\nabla_{\phi_r}\ell_{n,i}(\phi_{n,i-1}).
+  \end{align*}
+  \begin{description}
+    \item[$\ell$] associative reconstruction error.
+    \item[$g_{n,i,r}$] gradient for fast tensor $r$: the direction of the
+      momentary write.
+    \item[$1/2$] implementation convention; same minimizer as the paper's
+      printed squared norm, half its gradient at fixed inputs.
+  \end{description}
+  \vfill
+  \textbf{Rule evaluated:} hand-computable loss reductions and direct
+  differentiation of every fast tensor.
+\end{frame}
+
+\begin{frame}{Retention, writing, and forgetting update fast state}
+  \begin{align*}
+    S_{n,i,r}&=\eta_{n,i,r}\odot S_{n,i-1,r}
+      -\theta_{n,i,r}\odot g_{n,i,r},\\
+    \phi_{n,i,r}&=(1-\alpha_{n,i,r})\odot\phi_{n,i-1,r}+S_{n,i,r}.
+  \end{align*}
+  \begin{description}
+    \item[$\eta$] how much previous surprise is retained.
+    \item[$\theta$] scale of the current gradient write.
+    \item[$\alpha$] fraction of old fast weight forgotten.
+    \item[$S$] retained plus momentary surprise momentum.
+  \end{description}
+  Initial gates: $\alpha=0.001$, $\eta=0.9$, $\theta=0.001$.
+  \vfill
+  \textbf{Rules evaluated:} recurrence, broadcasting, stream isolation, and
+  checkpoint-resume tests.
+\end{frame}
+
+\begin{frame}{The full write cycle}
+  \centering
+  \includegraphics[width=0.96\textwidth]{figure_2_memory_math.png}
+  \vfill
+  Retrieve from the incoming snapshot $\rightarrow$ attend causally
+  $\rightarrow$ calculate association gradients $\rightarrow$ commit one new
+  fast state.
+\end{frame}
+
+\begin{frame}{Bits per base measures held-out predictive information}
+  \begin{equation*}
+    \mathcal L_{\mathrm{LM}}=-\sum_{t\in\mathcal T}
+    \log p_\omega(a_t\mid a_{<t}),\qquad
+    \mathrm{BPB}=\frac{\mathcal L_{\mathrm{LM}}}{N_b\log2}.
+  \end{equation*}
+  \begin{description}
+    \item[$\mathcal T$] valid predicted-token positions.
+    \item[$p_\omega$] next-token probability from slow model parameters.
+    \item[$N_b$] valid nucleotide bases represented by those targets.
+    \item[BPB] binary information required per nucleotide; lower is better.
+  \end{description}
+  \begin{alertblock}{Interpretation rule}
+    Uniform independent A/C/G/T gives 2 BPB. Below 2 shows predictive signal
+    on the declared split---not functional DNA or causal memory benefit.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Generation quality requires distributional and structural checks}
+  \begin{equation*}
+    \pi_j(T)=\frac{\exp(r_j/T)}{\sum_{m\in\mathcal A}\exp(r_m/T)}
+  \end{equation*}
+  Temperature $T$, top-$k$, and nucleus threshold $p$ change the allowed
+  distribution; decoding is part of the experiment.
+
+  \vspace{0.6em}
+  \begin{equation*}
+    \operatorname{JSD}(P_q,Q_q)=\tfrac12\operatorname{KL}(P_q\Vert R_q)
+      +\tfrac12\operatorname{KL}(Q_q\Vert R_q),\quad
+    R_q=\tfrac12(P_q+Q_q).
+  \end{equation*}
+  JSD compares reference and generated $q$-mer distributions. Prodigal adds
+  coding-structure diagnostics, not a functional assay.
+\end{frame}

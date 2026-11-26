@@ -1,0 +1,90 @@
+[
+  {
+    "image_number": 1,
+    "file": "micro-colony.png",
+    "source": "/Users/gonzalovidal/Desktop/Screenshot 2026-08-16 at 12.33.24\u202fAM.png",
+    "title": "MicroSimulator: inspect a growing colony",
+    "caption": "Colony viewer; the screenshot retains the earlier CellModeller2 name.",
+    "citation": "micro"
+  },
+  {
+    "image_number": 2,
+    "file": "micro-device.jpeg",
+    "source": "/Users/gonzalovidal/Downloads/WhatsApp Image 2026-08-16 at 21.53.44.jpeg",
+    "title": "MicroSimulator: place cells in a device",
+    "caption": "Device geometry and colony view from the CellModeller 2 \u2192 MicroSimulator lineage.",
+    "citation": "micro"
+  },
+  {
+    "image_number": 3,
+    "file": "gg-circuit.png",
+    "source": "/Users/gonzalovidal/Desktop/Screenshot 2026-11-11 at 2.25.57\u202fPM.png",
+    "title": "GG Circuit: design a biological network",
+    "caption": "Connect species and operators; inspect the selected node and its parameters.",
+    "citation": "gg"
+  },
+  {
+    "image_number": 4,
+    "file": "gg-code.png",
+    "source": "/Users/gonzalovidal/Desktop/Screenshot 2026-11-11 at 2.26.23\u202fPM.png",
+    "title": "GG Circuit: inspect the generated Python",
+    "caption": "The code view connects the circuit representation to Python model definitions.",
+    "citation": "gg"
+  },
+  {
+    "image_number": 11,
+    "file": "gg-simulation.png",
+    "source": "/Users/gonzalovidal/Desktop/Screenshot 2026-11-11 at 2.26.47\u202fPM.png",
+    "title": "GG Circuit: configure a simulation",
+    "caption": "Choose simulation settings, dose points and the measurement interval.",
+    "citation": "gg"
+  },
+  {
+    "image_number": 10,
+    "file": "gg-reporter.png",
+    "source": "/Users/gonzalovidal/Desktop/Screenshot 2026-11-11 at 2.27.33\u202fPM.png",
+    "title": "GG Circuit: inspect reporter trajectories",
+    "caption": "The Measurements view displays time-series readings for the selected study.",
+    "citation": "gg"
+  },
+  {
+    "image_number": 9,
+    "file": "gg-oscillator.png",
+    "source": "/Users/gonzalovidal/Desktop/Screenshot 2026-11-11 at 2.27.40\u202fPM.png",
+    "title": "GG Circuit: inspect oscillatory trajectories",
+    "caption": "Browse multiple time-series channels in the Measurements view.",
+    "citation": "gg"
+  },
+  {
+    "image_number": 8,
+    "file": "gg-characterization.png",
+    "source": "/Users/gonzalovidal/Desktop/Screenshot 2026-11-11 at 2.27.59\u202fPM.png",
+    "title": "GG Circuit: characterize time-series data",
+    "caption": "Select an analysis and inspect the stored characterization rows.",
+    "citation": "gg"
+  },
+  {
+    "image_number": 7,
+    "file": "gg-data.png",
+    "source": "/Users/gonzalovidal/Desktop/Screenshot 2026-11-11 at 2.29.00\u202fPM.png",
+    "title": "GG Circuit: browse standardized biological data",
+    "caption": "Inspect imported graphs, SBOL objects, sequences and their classes.",
+    "citation": "gg"
+  },
+  {
+    "image_number": 6,
+    "file": "gg-python.png",
+    "source": "/Users/gonzalovidal/Desktop/Screenshot 2026-11-11 at 2.29.31\u202fPM.png",
+    "title": "GG Circuit: work in a Python session",
+    "caption": "Python workspace shown in its ready state; no executed output is displayed.",
+    "citation": "gg"
+  },
+  {
+    "image_number": 5,
+    "file": "gg-ai.png",
+    "source": "/Users/gonzalovidal/Desktop/Screenshot 2026-11-11 at 2.29.44\u202fPM.png",
+    "title": "GG Circuit: open the AI workspace",
+    "caption": "AI workspace shown before a conversation is started.",
+    "citation": "gg"
+  }
+]

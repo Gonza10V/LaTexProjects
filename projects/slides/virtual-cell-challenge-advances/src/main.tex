@@ -1,0 +1,33 @@
+% Canonical DRAGGON presentation entry point. Add `handout` for print output.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[english]{babel}
+\usetheme{DRAGGON}
+\graphicspath{{../figures/generated/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\input{metadata}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Agenda}
+  \begin{enumerate}
+    \item Challenge question, rules, and submission constraints
+    \item Validation and final-test datasets
+    \item Data expansion and teacher--student training
+    \item Implemented model families and research infrastructure
+    \item Evidence gates, Titans memory, and promising next experiments
+  \end{enumerate}
+\end{frame}
+
+\input{sections/motivation}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/conclusions}
+\input{sections/backup}
+
+\end{document}

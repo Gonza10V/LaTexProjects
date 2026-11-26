@@ -1,0 +1,80 @@
+\section{Notation}
+
+\begin{longtable}{P{0.16\linewidth}P{0.56\linewidth}P{0.20\linewidth}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Domain / dimension} \\
+\midrule
+$i,j$ & source and target gene indices & $1,\ldots,n$ \\
+$p$ & perturbation target gene & gene index \\
+$c$ & target cellular context & context label \\
+$s$ & source cellular context & context label \\
+$f$ & program family & PROGENy, CollecTRI, Reactome \\
+$m$ & program index within family & $1,\ldots,M_f$ \\
+$K$ & propagation depth & nonnegative integer \\
+$\kappa$ & CRISPRi strength & $[0,1]$ \\
+$\beta$ & mechanistic mixing coefficient & $[0,1]$ \\
+$\gamma$ & propagation gain & $\mathbb R_{\ge0}$ \\
+$\rho$ & empirical similarity temperature & $\mathbb R_{\ge0}$ \\
+$h^{(k)}$ & gene activity-flow state & $\mathbb R^n$ \\
+$s_{ij}$ & immutable curated edge sign & $\{-1,+1\}$ \\
+$m_{ij,c}$ & fixed evidence magnitude & $\mathbb R_{\ge0}$ \\
+$a_{ij,c}$ & learned positive gate & $(0,2)$ \\
+$P_c$ & incoming-normalized signed propagation matrix & $\mathbb R^{n\times n}$ \\
+$B_f$ & fixed gene-to-program map & $\mathbb R^{M_f\times n}$ \\
+$\lambda_f$ & positive family scale & $\mathbb R_{>0}$ \\
+$Q_{s,p}$ & hard source/perturbation QC indicator & $\{0,1\}$ \\
+$S(c,s)$ & frozen context similarity & scalar \\
+$\sigma_{s,p,m}^2$ & source measurement variance & $\mathbb R_{\ge0}$ \\
+$\tau_{p,m}^2$ & between-context heterogeneity & $\mathbb R_{\ge0}$ \\
+\bottomrule
+\end{longtable}
+
+\section{Mathematical derivations}
+
+Let $C_p=I-e_pe_p^\top$. The replacement clamp is
+\begin{equation}
+\mathcal C_{p,\kappa}(z)=C_pz+u_{p,\kappa}.
+\end{equation}
+Its target coordinate is always $-\kappa$, proving persistent intervention. With $0\le\beta,\kappa\le1$, $h^{(0)}\in[-1,1]^n$. If $h^{(k)}$ is in this hypercube, both $h^{(k)}$ and $\tanh(\gamma P_ch^{(k)})$ are bounded coordinatewise; their convex mixture remains bounded, and the clamp replaces one coordinate by a value in $[-1,0]$. Induction proves boundedness for every $k\le K$. This is not convergence.
+
+Because $a_{ij,c}=2\sigma(\cdot)>0$ and $m_{ij,c}\ge0$, every nonzero $w_{ij,c}=s_{ij}m_{ij,c}a_{ij,c}$ has sign $s_{ij}$. Zero gate logits give $a_{ij,c}=2\sigma(0)=1$. Because $\lambda_f=\exp(\ell_f)>0$, family calibration preserves the sign of every nonzero uncalibrated program coordinate.
+
+If $\kappa=0$, then $h^{(0)}=0$. The propagation, tanh, and zero clamp each map zero to zero, so $h^{(K)}=0$ by induction and the bias-free program response is zero.
+
+For the local linearization,
+\begin{align}
+h^{(k+1)} &\approx C_p[(1-\beta)I+\beta\gamma P_c]h^{(k)}+u\\
+&=A_ch^{(k)}+u.
+\end{align}
+Starting from $h^{(0)}=u$ and repeatedly substituting gives
+\begin{equation}
+h^{(K)}\approx A_c^Ku+\sum_{t=0}^{K-1}A_c^tu.
+\end{equation}
+
+For EMP-E2-R2, every unnormalized weight is nonnegative. If one eligible source exists, normalization produces $\pi_{s,p,c,m}\ge0$ with $\sum_s\pi_{s,p,c,m}=1$. The empirical estimate is therefore a convex combination. FUS-F0 is convex because $\eta\in[0,1]$ and its coefficients $\eta$ and $1-\eta$ are nonnegative and sum to one. Convexity is not an accuracy guarantee.
+
+\section{P0 experiment matrix}
+
+\begin{longtable}{@{}P{0.17\linewidth}P{0.24\linewidth}P{0.23\linewidth}P{0.24\linewidth}@{}}
+\toprule
+\textbf{Axis} & \textbf{Levels} & \textbf{Primary role} & \textbf{Held fixed} \\
+\midrule
+Data support & D1, D2, D3 & D1 training; D2 evaluation then augmentation; D3 target zero-shot & program scoring, outer folds, metrics \\
+Mechanistic coverage & MC0--MC3 & stratified interpretation & coverage rules frozen before outcomes \\
+Empirical ladder & E0, E1, E2-R2 & E2-R2 primary comparator & source outcomes and program axis \\
+Mechanistic evidence & M0a, M0b-0/1/2 & topology and resource evidence & architecture, propagation, readout \\
+Learned mechanism & M1, M2 & evidence gate then context gate & graph and capacity except added feature class \\
+Fusion & FUS-F0 & restricted complementarity & component predictions; scalar $\eta$ only \\
+Graph controls & endpoint and sign permutations & biological specificity & degree, sign count, eligibility, splits \\
+Uncertainty & context$\to$target bootstrap & sampling uncertainty & target program vector retained \\
+Optimization & three seeds & learned-model stability & data folds and hyperparameters \\
+\bottomrule
+\end{longtable}
+
+For every outer context, the results table must report matched values for EMP-E2-R2, each mechanistic model, randomized controls, and FUS-F0 on the same target set and program family. Unavailable cells are ``not yet evaluated,'' never an engineering status, parameter count, or unrelated proxy.
+
+\section{Repository and drafting provenance}
+
+The inspected \texttt{VirtualCellChallenge} checkout was based on commit \texttt{7c1c020b\allowbreak f7538e01\allowbreak9817f9d2\allowbreak52ea064a\allowbreak c12d93d5}. The exact local path is recorded in the accompanying repository-inspection note. The working tree was dirty. P0 dataset files were untracked and are working-tree evidence rather than evidence from that commit. The repository supports data/evaluation infrastructure and records the graph, flow, regulatory-state, context-set, and ensemble families as experimental. The P0 status document explicitly reports missing pinned program/graph resources and no full build.
+
+The three named deep-research Markdown reports (1, 2(1), and 3) were not found locally. No claims were imported from them. Citation metadata was verified from DOI records or the official Arc Institute retrospective before drafting. The claim--evidence ledger, mathematical audit, and editable figure sources accompany this manuscript.

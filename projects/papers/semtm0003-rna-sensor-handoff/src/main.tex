@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage[british]{babel}
+\usepackage{draggonlab}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=DRAGGONDeepViolet,urlcolor=DRAGGONDeepViolet,citecolor=DRAGGONViolet]{hyperref}
+\title{Sequence-to-Signal:\\A Four-Week Engineering Biology Project on Long-RNA Recognition}
+\author{Gonzalo Vidal\\University of Bristol}
+\date{SEMTM0003 --- Innovation in Engineering Biology, 2026/27\\Staff-review handoff, 12 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This handoff frames a Level~7 group project in which students design, verify and characterise RNA toehold switches directed at three distinct sites in one non-infectious, synthetic Potato virus Y (PVY)-derived transcript. A factorial design crosses target site, expected CIDAR promoter strength and fluorescent reporter, yielding 18 proposed sensors. DH5$\alpha$ is used for CIDAR MoClo assembly and living-cell RNA-to-protein dynamics, with 12--24-hour fluorescence and optical-density measurements. Cell-free reactions are an optional point-of-use translation study. Selected-sample Nanopore RNA read counts, fluorescence time series and a small dynamical model connect design with observed behaviour. A six-construct fallback preserves a scientific site-context comparison within the four-week teaching block. Assessment weights and limits carry forward from the 2025 brief pending approval of the 2026/27 text. No viral sequence, experimental outcome, sequencing access or supplier price is asserted by this document.
+\end{abstract}
+\small
+
+\section{Scientific question and contribution}
+Toehold switches are structured RNA regulators whose translation-initiation region becomes accessible after interaction with a cognate trigger RNA \cite{green,heo}. Complementarity is necessary but does not guarantee activation: both RNAs must encounter one another in a cellular context, and their structures, abundance and lifetime can influence output. PVY-directed toehold sensing has already been shown in cell-free extracts \cite{arce}. The educational research question is therefore how the location of a short recognition sequence inside a longer RNA changes apparent sensitivity and response timing, and how promoter and reporter choices modulate those measurements. Long-target design studies provide a rational basis for prioritising sites but do not remove the need for experimental testing \cite{robson}.
+
+Students will use one reviewed, non-infectious synthetic fragment of approximately 500--1,000 nucleotides. It will contain three spatially separated windows chosen to span a range of \emph{predicted} accessibility. The exact PVY source, accession, sequence and synthetic construct require documentation and biosafety review before procurement. No infectious virus, infectious full genome or infected plant sample is proposed. The living-cell target must be transcribed intracellularly; externally added RNA is reserved for optional cell-free extension. Matched intracellular short-trigger expression cassettes are additional controls, separate from the 18 sensor constructs.
+
+\section{Design and measurable comparisons}
+The target generator uses a separately inducible bacterial promoter. The sensor cassette uses a CIDAR J23116, J23106 or J23100 AB promoter, a complete toehold/RBS BC part, an sfGFP or mScarlet CD part and the B0015 DE terminator. Three promoters, three distinct target-site switches and two reporters give $3\times3\times2=18$ proposed constructs. The factors have different interpretations: site identity is a comparison of target context and switch sequence; promoter identity concerns reporter-transcript production; reporter identity changes optical output, maturation and the switch--coding-region interface. Site labels ``high'', ``intermediate'' and ``low'' are prior predictions, never observed performance labels.
+
+DH5$\alpha$ is the planned assembly and expression host, with lab-prepared competent cells. The IPTG/pLac trigger cassette requires evidence of LacI control in this stock and a compatible plasmid origin and marker; two original high-copy CIDAR destinations must not be assumed compatible. Check leak, burden and transcriptional interference. Order each complete toehold including its RBS using the kit\textquotesingle s BC fusion sites, then verify the final promoter--switch and switch--coding-region junctions for both reporters. Staff should prevalidate a reference circuit and an alternative trigger arrangement before procurement if needed \cite{iverson}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Matched questions and principal evidence. Comparisons with different protocols must be labelled descriptive.}
+\begin{tabularx}{\linewidth}{@{}p{25mm}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Axis & Question & Matched evidence \\
+\midrule
+Site & Does long-target position associate with activation? & A/B/C at fixed promoter and reporter; short and long cognate conditions; target RNA abundance. \\
+Promoter & Does reporter-transcript production change response? & Promoter variants at fixed site and reporter; reporter mRNA and fluorescence. \\
+Reporter & How does reporter choice affect observed dynamics? & sfGFP and mScarlet at fixed site/promoter; separate calibration and maturation model. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Four-week Design--Build--Test--Learn programme}
+\paragraph{Before January.} Staff should have a sequence-verified reference sensor with an interpretable ON/OFF response, a tested induction plan, and a procurement and safety package. Students retain responsibility for selecting and defending candidate sites, prioritising constructs and interpreting results. The October retreat and 19 November preparation session provide the first design discussions; December is the final design and procurement gate. Two days in the week commencing 11 January are reserved for inductions and risk assessments.
+
+\paragraph{Week 1: design and build.} Students review the literature, document target provenance and conservation, tile candidate windows, compare VISTA, RNAplfold, IntaRNA and NUPACK predictions, and define the complete part and junction sequences. They record hypotheses, controls, assembly maps and a project-management plan, then start modular assembly.
+
+\paragraph{Week 2: verify and decide.} Students screen clones and compare whole-plasmid sequence evidence with intended designs, especially promoter--switch and switch--reporter junctions. They validate the reference circuit and reader workflow. At the end of the week, the group and staff choose the full screen only if at least 12 of 18 constructs are sequence-verified and assay-ready, the reference behaves interpretably and capacity supports independent replication. Otherwise the priority is six constructs: three sites at one promoter with both reporters.
+
+\paragraph{Week 3: test.} An illustrative full screen has $18\times4\times3=216$ cultures for four inducer levels and three independent biological replicates \emph{before controls}. An additional 54 matched no-target cultures would bring it to 270 wells. At least four 96-well plates are needed once blanks and controls are included. Focus short-versus-long and non-cognate comparisons on a selected subset. Collect 12--24-hour fluorescence and optical-density time series. A committed, selected-sample Oxford Nanopore-compatible RNA pilot should yield normalised read counts for the long target and reporter transcript plus site-spanning and integrity evidence. A minimum illustrative plan uses one reference sensor, no/long target, two harvest times and three independent cultures: 12 libraries, separate from the 216-well screen. Bacterial library preparation, mapped depth, spike-ins and funding must be agreed with the partner before publication \cite{guo,tan}. The Bristol automation study supports a separate DNA clone-validation module, not bacterial RNA sequencing \cite{greco}.
+
+\paragraph{Week 4: learn and report.} Fit a model that includes inducer-dependent target production, RNA decay, reporter mRNA, phenomenological toehold activation, translation, maturation and growth dilution. Hold back a condition or construct for prediction rather than reporting only fit quality. Compare predictions with sparse relative RNA counts and fluorescence, state uncertainty, and attempt a justified second design iteration if feasible. A negative result is reportable when sequence identity, controls and measurement quality permit a reasoned interpretation.
+
+\section{Teaching, assessment and operational gates}
+The 2025 institutional brief assigns 50\% to an ACS \emph{Synthetic Biology}-style group article (four pages of main text plus up to six figures/display items and references; optional two-page Supporting Information plus up to six figures/display items and references), 30\% to a three-page group impact and commercialisation appendix, and 10\% each to one-page individual reflections on project management and on contribution/teamwork. The 2025 AI restriction permits only limited spelling and grammar correction of students' own writing. The approved 2026/27 version, dates and learning outcomes require unit-director confirmation. The Part Ib mark sheet prints a total out of 100 but its three category maxima add to 80; staff must resolve that discrepancy without silently changing the marking scheme.
+
+The impact appendix should distinguish four development stages: intracellular synthetic-RNA sensing, optional cell-free sensing of supplied RNA, a plant-sample diagnostic prototype, and point-of-use deployment. Only the first stage is the core experimental claim. Cell-free reactions have a material per-reaction cost and require a separate value and budget case. Translation requires variant coverage, sample preparation, analytical validation, user and cost analysis, intellectual-property review and environmental assessment. Prior PVY cell-free work precludes a first-detection claim \cite{arce}.
+
+The approximately \pounds7,500 annual consumables allowance is shared between Bristol projects. The RNA project needs an agreed share and quoted minimum, preferred and partner-supported sequencing tiers. Lab-prepared competent DH5$\alpha$ reduces strain-preparation purchases but does not remove validation or consumables costs. Before any work, staff must approve the actual GMM/synthetic-material risk assessment, inductions, COSHH and waste routes; arrange Life Sciences laboratory access, demonstrators and equipment; verify sequencing access; and document sample-to-design traceability. Nanopore counts are sampled, preparation-dependent relative RNA evidence, not absolute concentrations or live-cell trajectories; fluorescence alone cannot identify all molecular rate parameters. The staff plan and data templates accompany this paper.
+
+\section*{Handoff decision}
+The project is ready for staff review as a coherent assessment and teaching design. It is not ready for student publication or DNA ordering until the assessment, safety, DH5$\alpha$ reference, PVY sequence, MoClo junction, plasmid compatibility, facility and budget gates are signed off. The source and decision log records each dependency and the six-construct fallback.
+
+\begin{thebibliography}{12}\small
+\bibitem{green} Green AA et al. Toehold switches: de-novo-designed regulators of gene expression. \emph{Cell}. 2014;159:925--939. \href{https://doi.org/10.1016/j.cell.2014.10.002}{doi:10.1016/j.cell.2014.10.002}.
+\bibitem{heo} Heo T et al. Detection of pks island mRNAs using toehold sensors in \emph{Escherichia coli}. \emph{Life}. 2021;11:1280. \href{https://doi.org/10.3390/life11111280}{doi:10.3390/life11111280}.
+\bibitem{arce} Arce A et al. Decentralizing cell-free RNA sensing with the use of low-cost cell extracts. \emph{Front Bioeng Biotechnol}. 2021;9:727584. \href{https://doi.org/10.3389/fbioe.2021.727584}{doi:10.3389/fbioe.2021.727584}.
+\bibitem{robson} Robson JM, Green AA. Toehold-VISTA: a machine learning approach to decipher programmable RNA sensor--target interactions. \emph{Nucleic Acids Res}. 2026;54:gkag097. \href{https://doi.org/10.1093/nar/gkag097}{doi:10.1093/nar/gkag097}.
+\bibitem{guo} Guo Z et al. Protocol for generating native and unmodified bacterial RNA for nanopore direct RNA sequencing. \emph{STAR Protoc}. 2026;7:104279. \href{https://doi.org/10.1016/j.xpro.2025.104279}{doi:10.1016/j.xpro.2025.104279}.
+\bibitem{tan} Tan L et al. Analysis of bacterial transcriptome and epitranscriptome using nanopore direct RNA sequencing. \emph{Nucleic Acids Res}. 2024;52:8746--8762. \href{https://doi.org/10.1093/nar/gkae601}{doi:10.1093/nar/gkae601}.
+\bibitem{iverson} Iverson SV, Haddock TL, Beal J, Densmore DM. CIDAR MoClo: improved MoClo assembly standard and new \emph{E. coli} part library. \emph{ACS Synth Biol}. 2016;5:99--103. \href{https://doi.org/10.1021/acssynbio.5b00124}{doi:10.1021/acssynbio.5b00124}.
+\bibitem{greco} Greco FV et al. Characterization of recombinase-based genetic parts and circuits using nanopore sequencing. \emph{Nat Commun}. 2026. \href{https://doi.org/10.1038/s41467-026-77605-x}{doi:10.1038/s41467-026-77605-x}.
+\end{thebibliography}
+\end{document}

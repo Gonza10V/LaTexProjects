@@ -1,0 +1,135 @@
+\section{Dataset and model foundation}
+
+\begin{frame}{The parent corpus expands outward from \textit{E. coli}}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \begin{tikzpicture}[node distance=0.35cm]
+        \node[draw,rounded corners,fill=DRAGGONViolet!18,
+          minimum width=5.2cm,minimum height=0.65cm] (a) {
+          \textit{E. coli}: nominal 35\%};
+        \node[draw,rounded corners,below=of a,minimum width=5.2cm,
+          minimum height=0.65cm] (b) {other \textit{Escherichia}: 15\%};
+        \node[draw,rounded corners,below=of b,minimum width=5.2cm,
+          minimum height=0.65cm] (c) {Enterobacteriaceae: 30\%};
+        \node[draw,rounded corners,below=of c,minimum width=5.2cm,
+          minimum height=0.65cm] (d) {Enterobacterales: 20\%};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \textbf{Assembly filters}
+      \begin{itemize}
+        \item completeness $\geq90\%$
+        \item contamination $\leq5\%$
+        \item genome size 0.5--12 Mbp
+        \item representative/high-quality preference
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+  The nominal 15-Gbp parent is \textit{E. coli}-centered, not
+  \textit{E. coli}-only. {\tiny \parencite{gtdbr220,c16article2026}}
+\end{frame}
+
+\begin{frame}{Dataset creation protects accession and clade boundaries}
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.6cm,
+    box/.style={draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!7,
+      minimum width=2.55cm,minimum height=0.78cm,align=center,font=\small},
+    every path/.style={->,thick,draw=DRAGGONDeepViolet}
+  ]
+    \node[box] (manifest) {frozen accession\\manifest + FASTA};
+    \node[box,right=of manifest] (groups) {ANI99 groups\\or GTDB species};
+    \node[box,right=of groups] (split) {group-level\\90:5:5 split};
+    \node[box,below=0.9cm of split] (streams) {one ordered stream\\per contig/replicon};
+    \node[box,left=of streams] (tokens) {non-overlapping\\six-mer tokens};
+    \node[box,left=of tokens] (shards) {checksummed\\memory-mapped shards};
+    \draw (manifest) -- (groups);
+    \draw (groups) -- (split);
+    \draw (split) -- (streams);
+    \draw (streams) -- (tokens);
+    \draw (tokens) -- (shards);
+  \end{tikzpicture}
+
+  \vspace{1em}
+  \begin{alertblock}{Leakage contract}
+    The same accession or declared grouping unit cannot cross train,
+    validation, and test; 32-token segments never cross contig boundaries.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{C16 consumed a bounded trajectory, not the full corpus}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \centering
+      {\Huge\bfseries\color{DRAGGONViolet}5.00 M}\par
+      valid training bases
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      {\Huge\bfseries\color{DRAGGONViolet}0.033\%}\par
+      of nominal 15 Gbp
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      {\Huge\bfseries\color{DRAGGONViolet}32}\par
+      tokens per segment
+    \end{column}
+  \end{columns}
+
+  \vspace{1.2em}
+  \begin{alertblock}{Scope}
+    The exact C16 trajectory has no taxon-by-taxon exposure export and cannot
+    be treated as a balanced miniature of the parent corpus.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Memory as Context combines three sources of context}
+  \centering
+  \includegraphics[width=0.96\textwidth]{figure_1_model_architecture.png}
+  \vfill
+  {\tiny Original C16 package figure; the equation-level contract follows.}
+\end{frame}
+
+\begin{frame}{C16 versus C19: comparable scale and state}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.06}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}
+    >{\raggedright\arraybackslash}p{0.35\textwidth}
+    >{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+    \toprule
+    Axis & C16: completed study & C19: active extension \\
+    \midrule
+    Architecture
+      & 4 blocks; width 128; 4 heads
+      & 12 blocks; width 256; 8 heads \\
+    Slow trainable $\omega$
+      & 2,518,144
+      & 24,787,200 \\
+    Stream-local fast $\phi$
+      & 527,872 total; 131,968 per block
+      & 6,312,960 total; 526,080 per block \\
+    Numerical policy
+      & FP32 attention; FP32 exact memory
+      & BF16 attention; FP32 exact memory \\
+    Exposure target
+      & 5 million bases; complete
+      & 26.06 million bases; active (21.30 million processed) \\
+    Held-out status
+      & narrow validation complete
+      & registered pipeline; corrected smoke rerun pending \\
+    Generation status
+      & exploratory study complete
+      & 12-continuation smoke complete; matched full gate pending \\
+    Memory-probe status
+      & immediate and delayed results in 4/4 blocks
+      & full 12-block panel pending \\
+    \bottomrule
+  \end{tabular}
+
+  \vfill
+  \scriptsize
+  Fast weights $\phi$ adapt per stream; they are not extra shared slow
+  parameters. ``Pending'' means not yet evaluated.
+  {\tiny \parencite{c16article2026,stagecprotocol2026,c19generation2026,c19cumulative2026}}
+\end{frame}

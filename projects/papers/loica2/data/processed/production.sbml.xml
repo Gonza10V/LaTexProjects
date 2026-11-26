@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model id="l_6c6f77" name="low" substanceUnits="item" timeUnits="second" volumeUnits="litre" extentUnits="item">
+    <annotation>
+      <loica:model xmlns:loica="https://loica.org/schema/2" digest="ae8c703710e06f9e6111aba9f573d969cfb842d13105271ce77c4eb9c0bcef0d" schema="2.0"/>
+    </annotation>
+    <listOfUnitDefinitions>
+      <unitDefinition id="unit_5">
+        <listOfUnits>
+          <unit kind="second" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfCompartments>
+      <compartment id="l_73747261696e2f63656c6c" spatialDimensions="3" size="1e-15" units="litre" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="l_73747261696e2f63656c6c2f6d6f6c6563756c652f44" name="D" compartment="l_73747261696e2f63656c6c" initialAmount="1" substanceUnits="item" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false"/>
+      <species id="l_73747261696e2f63656c6c2f6d6f6c6563756c652f50" name="P" compartment="l_73747261696e2f63656c6c" initialAmount="10" substanceUnits="item" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false"/>
+      <species id="l_73747261696e2f63656c6c2f706f70756c6174696f6e" name="population" compartment="l_73747261696e2f63656c6c" initialAmount="1" substanceUnits="item" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="constant_0" value="5" units="unit_5" constant="true"/>
+      <parameter id="constant_1" value="0" units="item" constant="true"/>
+      <parameter id="constant_2" value="1" units="dimensionless" constant="true"/>
+      <parameter id="constant_3" value="0.1" units="unit_5" constant="true"/>
+      <parameter id="constant_4" value="0" units="item" constant="true"/>
+    </listOfParameters>
+    <listOfReactions>
+      <reaction id="l_73747261696e2f63656c6c2f442f65787072657373696f6e2f30" reversible="false">
+        <listOfProducts>
+          <speciesReference species="l_73747261696e2f63656c6c2f6d6f6c6563756c652f50" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="l_73747261696e2f63656c6c2f6d6f6c6563756c652f44"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> constant_0 </ci>
+              <piecewise>
+                <piece>
+                  <ci> l_73747261696e2f63656c6c2f6d6f6c6563756c652f44 </ci>
+                  <apply>
+                    <gt/>
+                    <ci> l_73747261696e2f63656c6c2f6d6f6c6563756c652f44 </ci>
+                    <ci> constant_1 </ci>
+                  </apply>
+                </piece>
+                <otherwise>
+                  <ci> constant_1 </ci>
+                </otherwise>
+              </piecewise>
+              <ci> constant_2 </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="l_73747261696e2f63656c6c2f502f5f5f6465677261646174696f6e2f30" reversible="false">
+        <listOfReactants>
+          <speciesReference species="l_73747261696e2f63656c6c2f6d6f6c6563756c652f50" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> constant_3 </ci>
+              <piecewise>
+                <piece>
+                  <ci> l_73747261696e2f63656c6c2f6d6f6c6563756c652f50 </ci>
+                  <apply>
+                    <gt/>
+                    <ci> l_73747261696e2f63656c6c2f6d6f6c6563756c652f50 </ci>
+                    <ci> constant_4 </ci>
+                  </apply>
+                </piece>
+                <otherwise>
+                  <ci> constant_4 </ci>
+                </otherwise>
+              </piecewise>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

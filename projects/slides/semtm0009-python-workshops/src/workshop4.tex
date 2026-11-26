@@ -1,0 +1,269 @@
+\ifdefined\HANDOUT
+  \documentclass[aspectratio=169,11pt,handout]{beamer}
+\else
+  \documentclass[aspectratio=169,11pt]{beamer}
+\fi
+\input{common/preamble}
+\renewcommand{\MainSlideTotal}{20}
+\workshoptitle{Workshop 4: Chaos and signal analysis}{Choosing diagnostics for complex dynamics}
+\begin{document}
+\input{common/opening}
+\workshopagenda
+  {Periodic, irregular, and chaotic dynamics}
+  {Lyapunov exponents and the Lorenz system}
+  {Three-dimensional trajectories and sensitive dependence}
+  {Peak detection and frequency analysis of repressilators}
+  {Distinguish periodic behaviour from evidence of chaos}
+  {Calculate and interpret a Lyapunov exponent}
+  {Analyse oscillatory signals using peaks and Fourier spectra}
+
+\begin{frame}{Choose a diagnostic that matches the dynamical question}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Question & Equilibria / bistability & Periodic oscillation & Possible chaos \\
+    \midrule
+    Time evidence & convergence from several starts & repeated peaks and period & sensitive, irregular trajectory \\
+    State-space evidence & fixed points and basins & closed attracting orbit & bounded non-periodic attractor \\
+    Quantitative test & eigenvalues / branches & peak intervals / spectrum & positive Lyapunov exponent \\
+    Missing evidence & not yet evaluated globally & no test of chaos & irregularity alone is insufficient \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Chaos combines bounded motion with sensitive dependence}
+  A deterministic system can be chaotic when nearby initial states separate
+  exponentially while trajectories remain in a bounded region.
+  \begin{block}{Two mechanisms}
+    Stretching amplifies small differences; folding keeps the motion bounded.
+    A complicated time series alone does not establish both mechanisms.
+  \end{block}
+  Numerical error also grows in a chaotic system, so long-term pointwise
+  prediction and reproducible statistical structure must be distinguished.
+\end{frame}
+
+\begin{frame}{Nearby logistic-map trajectories eventually separate}
+  \centering
+  \includegraphics[width=0.89\textwidth]{logistic-sensitive-trajectories.pdf}
+
+  \small Matched comparison: $r=3.9$, identical update rule and iteration count;
+  only the initial state changes from 0.2 to 0.200001.
+\end{frame}
+
+\begin{frame}{The Lyapunov exponent measures average stretching}
+  For $x_{n+1}=F(x_n)$, a small displacement approximately follows
+  \[
+    \delta x_{n+1}\approx F'(x_n)\delta x_n.
+  \]
+  Repeated application gives the long-run average
+  \[
+    \lambda\approx\frac{1}{N}\sum_{n=0}^{N-1}\log|F'(x_n)|.
+  \]
+  \begin{align*}
+    \lambda<0 &: \text{nearby states contract},\\
+    \lambda>0 &: \text{nearby states separate exponentially},\\
+    \lambda=0 &: \text{candidate transition requiring refinement}.
+  \end{align*}
+\end{frame}
+
+\begin{frame}[fragile]{Sayama Code 9.1 becomes a direct NumPy calculation}
+\begin{lstlisting}
+def logistic(x: float, r: float) -> float:
+    return r*x*(1-x)
+
+def lyapunov(r: float, x0: float = 0.217,
+             burn: int = 1000, keep: int = 400) -> float:
+    x = x0
+    for _ in range(burn):
+        x = logistic(x, r)
+    logs = []
+    for _ in range(keep):
+        x = logistic(x, r)
+        logs.append(np.log(abs(r*(1-2*x))))
+    return np.mean(logs)
+\end{lstlisting}
+  Discard the same transient convention used for the bifurcation diagram and
+  test that increasing \texttt{burn} and \texttt{keep} does not change the conclusion.
+\end{frame}
+
+\begin{frame}{Compare bifurcation and Lyapunov evidence at the same parameters}
+  \centering
+  \includegraphics[height=0.70\textheight]{logistic-bifurcation-lyapunov.pdf}
+
+  \small Both panels use the same logistic map, $r$ grid, initial condition,
+  discarded transient and retained iterations. Positive $\lambda$ supports
+  sensitive dependence; periodic windows remain visible inside the irregular regime.
+\end{frame}
+
+\begin{frame}{The Lorenz equations produce continuous-time chaos}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{align*}
+      \dot x&=\sigma(y-x),\\
+      \dot y&=x(\rho-z)-y,\\
+      \dot z&=xy-\beta z.
+    \end{align*}
+    \column{0.46\textwidth}
+    \begin{description}
+      \item[$\sigma$] coupling between $x$ and $y$;
+      \item[$\rho$] forcing parameter;
+      \item[$\beta$] damping of $z$.
+    \end{description}
+  \end{columns}
+  The model was developed as a simplified description of atmospheric convection;
+  here it is a reference system for computational diagnostics.
+\end{frame}
+
+\begin{frame}[fragile]{Translate the Lorenz equations without hiding state order}
+\begin{lstlisting}
+def lorenz(t: float, state: FloatArray,
+           p: LorenzParameters) -> FloatArray:
+    x, y, z = state
+    dx = p["sigma"]*(y-x)
+    dy = x*(p["rho"]-z)-y
+    dz = x*y-p["beta"]*z
+    return np.array([dx, dy, dz])
+
+pars = {"sigma": 10., "rho": 28., "beta": 8/3}
+sol = solve_ivp(lambda t, x: lorenz(t, x, pars),
+                (0, 45), [1, 1, 1], method="DOP853",
+                rtol=1e-9, atol=1e-11, dense_output=True)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Three state variables require a three-dimensional phase space}
+  \centering
+  \includegraphics[height=0.72\textheight]{lorenz-3d.pdf}
+
+  \small This curve is one trajectory in $(x,y,z)$ phase space. Its two lobes
+  are parts of one attractor, not two equilibrium branches.
+\end{frame}
+
+\begin{frame}{Sensitivity and numerical convergence must be separated}
+  \centering
+  \includegraphics[height=0.54\textheight]{lorenz-sensitivity.pdf}
+
+  \small Nearby initial states separate, as expected. Repeat with tighter
+  tolerances and different solvers to check statistical features and short-time
+  agreement; exact long-time paths should not be expected to coincide.
+\end{frame}
+
+\begin{frame}{A repressilator creates oscillation through a repression ring}
+  \centering
+  \begin{tikzpicture}[node distance=22mm]
+    \node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!10] (p1) {$p_1$};
+    \node[draw=DRAGGONGreen!70!black,rounded corners,fill=DRAGGONGreen!12,right=of p1] (p2) {$p_2$};
+    \node[draw=DRAGGONOrange,rounded corners,fill=DRAGGONOrange!12,right=of p2] (p3) {$p_3$};
+    \draw[-|,thick] (p1)--(p2);
+    \draw[-|,thick] (p2)--(p3);
+    \draw[-|,thick,bend left=35] (p3) to (p1);
+  \end{tikzpicture}
+  \vspace{0.8em}
+  \begin{align*}
+    \dot p_1&=\frac{\alpha}{1+p_3^n}-p_1,&
+    \dot p_2&=\frac{\alpha}{1+p_1^n}-p_2,&
+    \dot p_3&=\frac{\alpha}{1+p_2^n}-p_3.
+  \end{align*}
+  This reduced model uses one protein-like state per gene and dimensionless
+  first-order degradation.
+\end{frame}
+
+\begin{frame}{Discard transients before measuring a sustained oscillation}
+  \centering
+  \includegraphics[width=0.88\textwidth]{repressilator-peaks.pdf}
+
+  \small The shaded interval is excluded from signal analysis. Peak settings
+  and the retained time interval are part of the reported method.
+\end{frame}
+
+\begin{frame}[fragile]{Peak spacing estimates period in the time domain}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.44\textwidth}
+    If detected peak times are $t_1,\ldots,t_m$,
+    \[
+      T_k=t_{k+1}-t_k,
+      \qquad \bar f_{\mathrm{peak}}=1/\overline T.
+    \]
+    Report variation in $T_k$, not only its mean.
+    \column{0.52\textwidth}
+\begin{lstlisting}
+from scipy.signal import find_peaks
+
+peaks, properties = find_peaks(
+    signal, prominence=0.5,
+    distance=80)
+peak_times = time[peaks]
+periods = np.diff(peak_times)
+f_peak = 1/np.mean(periods)
+\end{lstlisting}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{The Fourier transform measures frequency content}
+  For uniformly sampled, mean-centred values $y_j$,
+  \[
+    Y_k=\sum_{j=0}^{N-1}y_j e^{-2\pi i jk/N},
+    \qquad P_k=|Y_k|^2.
+  \]
+\begin{lstlisting}
+dt = time[1] - time[0]
+centred = signal - np.mean(signal)
+frequency = np.fft.rfftfreq(centred.size, d=dt)
+power = np.abs(np.fft.rfft(centred))**2
+dominant_index = np.argmax(power[1:]) + 1
+f_fft = frequency[dominant_index]
+\end{lstlisting}
+  Excluding index 0 prevents the mean from being reported as the dominant
+  oscillatory frequency.
+\end{frame}
+
+\begin{frame}{The dominant spectral peak should agree with peak timing}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.58\textwidth}
+    \includegraphics[width=\textwidth]{repressilator-spectrum.pdf}
+    \column{0.38\textwidth}
+    \begin{block}{Cross-check}
+      Compare $f_{\mathrm{FFT}}$ with $f_{\mathrm{peak}}$ from the same retained
+      signal. Agreement supports a dominant period; disagreement can indicate
+      transients, multiple frequencies, or poor peak settings.
+    \end{block}
+    The FFT requires uniform sampling. The highest resolvable frequency is the
+    Nyquist frequency $1/(2\Delta t)$.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Workshop exercise: match evidence to the assigned model}
+  \studenttask{Reproduce the logistic-map Lyapunov plot, the Lorenz 3-D
+  trajectory, and the repressilator peak/FFT analysis. For your Coursework 2
+  model, state whether equilibrium, oscillation, or chaos diagnostics answer a
+  biologically meaningful question before applying them.}
+  \begin{alertblock}{Do not overclaim}
+    A broad spectrum or irregular trace is not proof of chaos. If chaos is not
+    relevant to the assigned model, report it as not evaluated and use the
+    equilibrium, phase-plane, or bifurcation evidence the question requires.
+  \end{alertblock}
+\end{frame}
+
+\input{common/closing}
+
+\DRAGGONBeginExtras{Signal-processing checks and presentation}
+
+\begin{frame}{Sampling controls what the spectrum can resolve}
+  \begin{description}
+    \item[Nyquist limit] frequencies above $1/(2\Delta t)$ cannot be represented uniquely;
+    \item[resolution] a retained duration $T_{\mathrm{obs}}$ gives spacing approximately $1/T_{\mathrm{obs}}$;
+    \item[leakage] a finite window spreads power when it does not contain an integer number of periods;
+    \item[detrending] remove a justified mean or trend before interpreting low frequencies.
+  \end{description}
+\end{frame}
+
+\begin{frame}{A coursework figure should identify its evidence}
+  Every figure should state the model, varied parameter, fixed parameters,
+  initial state, retained interval, numerical method, and units.
+  \begin{block}{Interpretation sequence}
+    Describe the plotted object, quantify the relevant feature, connect it to
+    the equations, then return to the biological question and limitations.
+  \end{block}
+\end{frame}
+
+\end{document}

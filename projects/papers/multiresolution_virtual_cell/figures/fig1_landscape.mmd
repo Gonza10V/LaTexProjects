@@ -1,0 +1,14 @@
+flowchart LR
+  Q["Problem: context-OOD CRISPRi response"]
+  E["Empirical transfer\nVCC 2025 lesson"]
+  G["Graph priors\nGEARS / CellOracle"]
+  C["Context representation\nState / X-Cell"]
+  M["Target representation\nprotein / multimodal priors"]
+  D["Distributional generation\nPRiMeFlow / State / X-Cell"]
+  S["Proposed separation\nmechanism | total effects | programs | context | emission"]
+  Q --> E --> S
+  Q --> G --> S
+  Q --> C --> S
+  Q --> M --> S
+  Q --> D --> S
+

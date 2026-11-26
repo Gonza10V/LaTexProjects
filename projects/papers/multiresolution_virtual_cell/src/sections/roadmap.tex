@@ -1,0 +1,30 @@
+\section{Development roadmap}
+
+The expansion is staged so that each phase adds a defined scientific construct:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+P0 & scalar signed gene propagation $\to$ named programs \\
+P1 & discovered latent programs \\
+P2 & module feedback \\
+P3 & vector-valued molecular states \\
+P4 & regulatory/chromatin layer \\
+P5 & protein/complex/function layer \\
+P6 & signaling and temporal dynamics \\
+P7 & metabolism and phenotype heads \\
+P8 & genotype compiler \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+P1 tests whether learned programs add reproducible structure beyond the three named families. P2 permits feedback between modules and genes. P3 replaces scalar activity at each molecular node with a vector state. P4 introduces regulatory and chromatin nodes. P5 adds proteins, complexes, and molecular function. P6 introduces time and signaling dynamics; only then would equilibrium or trajectory questions be appropriate. P7 adds metabolism and phenotype heads. P8 compiles genotype into the initialized multiscale state.
+
+\begin{figure}[t]
+\centering
+\input{../figures/fig5_roadmap}
+\caption{\textbf{Long-term roadmap.} The upper row stages scientific capacity from P0 to P8. The lower row shows the eventual genotype compiler. Every element beyond P0 is future work.}
+\label{fig:roadmap}
+\end{figure}
+
+The eventual compiler follows DNA variant $\to$ regulatory effect/splicing $\to$ RNA $\to$ altered protein sequence $\to$ structure/function $\to$ molecular network $\to$ functional programs $\to$ phenotype. AlphaGenome belongs primarily in the DNA/regulatory and splicing portion because it predicts genomic tracks and variant effects from sequence \cite{alphagenome}; it is not a CRISPRi-response model. Protein language and structural models belong at the RNA/protein transition. These components require explicit interfaces and uncertainty propagation; they are not interchangeable embeddings.
+

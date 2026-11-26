@@ -1,0 +1,816 @@
+{
+  "run_id": "cfebb224-d51f-4ace-a08e-6cdd6e820cde",
+  "diagnostics": [
+    {
+      "sample_id": "low",
+      "replicate": 0,
+      "backend": "ODE",
+      "method": "RK45",
+      "nfev": 194,
+      "segments": 1,
+      "minimum_state": 1.0
+    }
+  ],
+  "provenance": {
+    "schema_version": "2.0",
+    "simulation": {
+      "times": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0,
+        6.5,
+        7.0,
+        7.5,
+        8.0,
+        8.5,
+        9.0,
+        9.5,
+        10.0,
+        10.5,
+        11.0,
+        11.5,
+        12.0,
+        12.5,
+        13.0,
+        13.5,
+        14.0,
+        14.5,
+        15.0,
+        15.5,
+        16.0,
+        16.5,
+        17.0,
+        17.5,
+        18.0,
+        18.5,
+        19.0,
+        19.5,
+        20.0,
+        20.5,
+        21.0,
+        21.5,
+        22.0,
+        22.5,
+        23.0,
+        23.5,
+        24.0,
+        24.5,
+        25.0,
+        25.5,
+        26.0,
+        26.5,
+        27.0,
+        27.5,
+        28.0,
+        28.5,
+        29.0,
+        29.5,
+        30.0,
+        30.5,
+        31.0,
+        31.5,
+        32.0,
+        32.5,
+        33.0,
+        33.5,
+        34.0,
+        34.5,
+        35.0,
+        35.5,
+        36.0,
+        36.5,
+        37.0,
+        37.5,
+        38.0,
+        38.5,
+        39.0,
+        39.5,
+        40.0,
+        40.5,
+        41.0,
+        41.5,
+        42.0,
+        42.5,
+        43.0,
+        43.5,
+        44.0,
+        44.5,
+        45.0,
+        45.5,
+        46.0,
+        46.5,
+        47.0,
+        47.5,
+        48.0,
+        48.5,
+        49.0,
+        49.5,
+        50.0,
+        50.5,
+        51.0,
+        51.5,
+        52.0,
+        52.5,
+        53.0,
+        53.5,
+        54.0,
+        54.5,
+        55.0,
+        55.5,
+        56.0,
+        56.5,
+        57.0,
+        57.5,
+        58.0,
+        58.5,
+        59.0,
+        59.5,
+        60.0,
+        60.5,
+        61.0,
+        61.5,
+        62.0,
+        62.5,
+        63.0,
+        63.5,
+        64.0,
+        64.5,
+        65.0,
+        65.5,
+        66.0,
+        66.5,
+        67.0,
+        67.5,
+        68.0,
+        68.5,
+        69.0,
+        69.5,
+        70.0,
+        70.5,
+        71.0,
+        71.5,
+        72.0,
+        72.5,
+        73.0,
+        73.5,
+        74.0,
+        74.5,
+        75.0,
+        75.5,
+        76.0,
+        76.5,
+        77.0,
+        77.5,
+        78.0,
+        78.5,
+        79.0,
+        79.5,
+        80.0,
+        80.5,
+        81.0,
+        81.5,
+        82.0,
+        82.5,
+        83.0,
+        83.5,
+        84.0,
+        84.5,
+        85.0,
+        85.5,
+        86.0,
+        86.5,
+        87.0,
+        87.5,
+        88.0,
+        88.5,
+        89.0,
+        89.5,
+        90.0,
+        90.5,
+        91.0,
+        91.5,
+        92.0,
+        92.5,
+        93.0,
+        93.5,
+        94.0,
+        94.5,
+        95.0,
+        95.5,
+        96.0,
+        96.5,
+        97.0,
+        97.5,
+        98.0,
+        98.5,
+        99.0,
+        99.5,
+        100.0
+      ],
+      "backend": "ODE",
+      "method": "RK45",
+      "replicates": 1,
+      "seed": null,
+      "rtol": 1e-07,
+      "atol": 9.999999999999999e-10,
+      "max_step": null,
+      "max_events": 1000000
+    },
+    "seed": 245291828685645116183519947422120691153,
+    "samples": {
+      "low": {
+        "model_digest": "ae8c703710e06f9e6111aba9f573d969cfb842d13105271ce77c4eb9c0bcef0d",
+        "resolved_model": {
+          "schema_version": "2.0",
+          "definition": {
+            "clamps": {},
+            "components": [],
+            "feeds": {},
+            "flow": 0.0,
+            "genomic_network": {
+              "components": [
+                {
+                  "chassis": {
+                    "cell_volume": 1e-15,
+                    "mass_per_cell": null,
+                    "metabolism": {
+                      "expression_capacity": 1.0,
+                      "growth": {
+                        "kind": "NoGrowth"
+                      }
+                    },
+                    "name": "unspecified"
+                  },
+                  "functions": [],
+                  "genetic_network": {
+                    "components": [
+                      {
+                        "compartment": "intracellular",
+                        "count": 1.0,
+                        "degradation_rate": 0.0,
+                        "functions": [
+                          {
+                            "id": "expression",
+                            "inputs": {},
+                            "model": {
+                              "assumptions": [
+                                "Implicit buffered expression precursors; rate per template copy."
+                              ],
+                              "capabilities": [
+                                "ODE",
+                                "SSA",
+                                "SBML"
+                              ],
+                              "input_types": {},
+                              "inputs": [],
+                              "kind": "Constitutive",
+                              "observation": false,
+                              "output_types": {
+                                "product": [
+                                  "RNA",
+                                  "Pro"
+                                ]
+                              },
+                              "outputs": [
+                                "product"
+                              ],
+                              "parameter_units": {
+                                "rate": "1/s"
+                              },
+                              "parameters": {
+                                "rate": 5.0
+                              },
+                              "role": "template"
+                            },
+                            "outputs": {
+                              "product": "P"
+                            },
+                            "provenance": {}
+                          }
+                        ],
+                        "id": "D",
+                        "identity": null,
+                        "kind": "DNA",
+                        "name": "D",
+                        "provenance": {},
+                        "replicon": null,
+                        "sbol_reference": null
+                      },
+                      {
+                        "compartment": "intracellular",
+                        "count": 0.0,
+                        "degradation_rate": 0.1,
+                        "functions": [],
+                        "id": "P",
+                        "identity": null,
+                        "kind": "Pro",
+                        "name": "P",
+                        "provenance": {},
+                        "sbol_reference": null
+                      }
+                    ],
+                    "id": "reporter",
+                    "provenance": {}
+                  },
+                  "genome": {},
+                  "id": "cell",
+                  "interfaces": {},
+                  "provenance": {},
+                  "removal_rate": 0.0
+                }
+              ],
+              "id": "low_community"
+            },
+            "id": "low_environment",
+            "interfaces": {},
+            "medium": {
+              "initial": {},
+              "name": "unspecified"
+            },
+            "sinks": {},
+            "volume": 0.001
+          },
+          "states": [
+            {
+              "id": "strain/cell/molecule/D",
+              "initial": 1.0,
+              "strain_id": "cell",
+              "component_id": "D",
+              "signal": "D",
+              "compartment": "strain/cell",
+              "volume": 1e-15,
+              "kind": "molecule",
+              "unit": "count",
+              "clamped": false
+            },
+            {
+              "id": "strain/cell/molecule/P",
+              "initial": 10.0,
+              "strain_id": "cell",
+              "component_id": "P",
+              "signal": "P",
+              "compartment": "strain/cell",
+              "volume": 1e-15,
+              "kind": "molecule",
+              "unit": "count",
+              "clamped": false
+            },
+            {
+              "id": "strain/cell/population",
+              "initial": 1.0,
+              "strain_id": "cell",
+              "component_id": null,
+              "signal": "population",
+              "compartment": "strain/cell",
+              "volume": 1e-15,
+              "kind": "population",
+              "unit": "cell",
+              "clamped": false
+            }
+          ],
+          "reactions": [
+            {
+              "id": "strain/cell/D/expression/0",
+              "source": "strain/cell/D/expression/0",
+              "reactants": {},
+              "products": {
+                "strain/cell/molecule/P": 1
+              },
+              "rate": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "const",
+                        "args": [
+                          5.0
+                        ]
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "op": "state",
+                            "args": [
+                              "strain/cell/molecule/D"
+                            ]
+                          },
+                          {
+                            "op": "const",
+                            "args": [
+                              0.0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "const",
+                    "args": [
+                      1.0
+                    ]
+                  }
+                ]
+              },
+              "propensity": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "const",
+                        "args": [
+                          5.0
+                        ]
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "op": "state",
+                            "args": [
+                              "strain/cell/molecule/D"
+                            ]
+                          },
+                          {
+                            "op": "const",
+                            "args": [
+                              0.0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "const",
+                    "args": [
+                      1.0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "strain/cell/P/__degradation/0",
+              "source": "strain/cell/P/__degradation/0",
+              "reactants": {
+                "strain/cell/molecule/P": 1
+              },
+              "products": {},
+              "rate": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "args": [
+                      0.1
+                    ]
+                  },
+                  {
+                    "op": "max",
+                    "args": [
+                      {
+                        "op": "state",
+                        "args": [
+                          "strain/cell/molecule/P"
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "args": [
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "propensity": {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "args": [
+                      0.1
+                    ]
+                  },
+                  {
+                    "op": "max",
+                    "args": [
+                      {
+                        "op": "state",
+                        "args": [
+                          "strain/cell/molecule/P"
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "args": [
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "observations": [
+            {
+              "id": "strain/cell/molecule/D",
+              "expression": {
+                "op": "state",
+                "args": [
+                  "strain/cell/molecule/D"
+                ]
+              },
+              "unit": "count",
+              "strain_id": "cell",
+              "compartment": "strain/cell",
+              "signal": "D",
+              "observable": "molecule"
+            },
+            {
+              "id": "strain/cell/molecule/P",
+              "expression": {
+                "op": "state",
+                "args": [
+                  "strain/cell/molecule/P"
+                ]
+              },
+              "unit": "count",
+              "strain_id": "cell",
+              "compartment": "strain/cell",
+              "signal": "P",
+              "observable": "molecule"
+            },
+            {
+              "id": "strain/cell/population",
+              "expression": {
+                "op": "state",
+                "args": [
+                  "strain/cell/population"
+                ]
+              },
+              "unit": "cell",
+              "strain_id": "cell",
+              "compartment": "strain/cell",
+              "signal": "population",
+              "observable": "population"
+            }
+          ],
+          "equations": {
+            "strain/cell/molecule/D": {
+              "op": "const",
+              "args": [
+                0.0
+              ]
+            },
+            "strain/cell/molecule/P": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "const",
+                          "args": [
+                            0.0
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "const",
+                              "args": [
+                                0.0
+                              ]
+                            },
+                            {
+                              "op": "state",
+                              "args": [
+                                "strain/cell/molecule/P"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "const",
+                          "args": [
+                            1.0
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "op": "const",
+                                  "args": [
+                                    5.0
+                                  ]
+                                },
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    {
+                                      "op": "state",
+                                      "args": [
+                                        "strain/cell/molecule/D"
+                                      ]
+                                    },
+                                    {
+                                      "op": "const",
+                                      "args": [
+                                        0.0
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "op": "const",
+                              "args": [
+                                1.0
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "const",
+                      "args": [
+                        -1.0
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "const",
+                          "args": [
+                            0.1
+                          ]
+                        },
+                        {
+                          "op": "max",
+                          "args": [
+                            {
+                              "op": "state",
+                              "args": [
+                                "strain/cell/molecule/P"
+                              ]
+                            },
+                            {
+                              "op": "const",
+                              "args": [
+                                0.0
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "strain/cell/population": {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "const",
+                      "args": [
+                        0.0
+                      ]
+                    },
+                    {
+                      "op": "const",
+                      "args": [
+                        0.0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "state",
+                  "args": [
+                    "strain/cell/population"
+                  ]
+                }
+              ]
+            }
+          },
+          "parameters": {
+            "environment/low_environment/flow": {
+              "value": 0.0,
+              "unit": "L/s",
+              "source": "definition"
+            },
+            "environment/low_environment/volume": {
+              "value": 0.001,
+              "unit": "L",
+              "source": "definition"
+            },
+            "strain/cell/D/expression/rate": {
+              "value": 5.0,
+              "unit": "1/s",
+              "source": "definition"
+            },
+            "strain/cell/P/__degradation/rate": {
+              "value": 0.1,
+              "unit": "1/s",
+              "source": "definition"
+            },
+            "strain/cell/cell_volume": {
+              "value": 1e-15,
+              "unit": "L",
+              "source": "definition"
+            },
+            "strain/cell/expression_capacity": {
+              "value": 1.0,
+              "unit": "1",
+              "source": "definition"
+            },
+            "strain/cell/molecule/P/degradation_rate": {
+              "value": 0.1,
+              "unit": "1/s",
+              "source": "definition"
+            },
+            "strain/cell/removal_rate": {
+              "value": 0.0,
+              "unit": "1/s",
+              "source": "definition"
+            }
+          },
+          "interventions": [],
+          "assumptions": [
+            "DNA template copies are maintained during growth.",
+            "Fixed extracellular volume; dilute well-mixed culture.",
+            "Implicit buffered expression precursors; rate per template copy.",
+            "Intracellular counts are expected counts per representative cell in ODE."
+          ],
+          "breakpoints": []
+        },
+        "replicate_seeds": [
+          [
+            1906078679,
+            3817228939,
+            2445838927,
+            808866127
+          ]
+        ]
+      }
+    },
+    "versions": {
+      "loica": "2.0.0a1",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pandas": "3.0.6"
+    },
+    "python": "3.12.13",
+    "observations": null,
+    "approximations": [
+      "DNA template copies are maintained during growth.",
+      "Fixed extracellular volume; dilute well-mixed culture.",
+      "Implicit buffered expression precursors; rate per template copy.",
+      "Intracellular counts are expected counts per representative cell in ODE."
+    ]
+  }
+}

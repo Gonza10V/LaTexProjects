@@ -1,0 +1,507 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{common/preamble}
+\AtBeginSection[]{} % Keep shared section IDs without adding eight divider pages.
+\renewcommand{\MainSlideTotal}{\inserttotalframenumber}
+\workshoptitle{Practical 1: Numerical continuation and neurons}{From equations to bifurcation geometry}
+
+\newcommand{\unitscurrent}{\mu\mathrm{A}\,\mathrm{cm}^{-2}}
+\newcommand{\sourcecredit}[1]{%
+  \par\vspace{0.25em}{\scriptsize\color{black!58}#1}%
+}
+
+\begin{document}
+\input{common/opening}
+\workshopagenda
+  {Translate a reduced-neuron model from mathematics into code}
+  {Build time series and phase portraits from one vector field}
+  {Locate equilibria and classify local stability}
+  {Continue equilibria through a fold and sweep parameter space}
+  {Connect equations, code, and numerical evidence}
+  {Interpret nullclines, eigenvalues, and continuation branches}
+  {Transfer the complete workflow to FitzHugh--Nagumo}
+
+\begin{frame}{Can a small current change rest into rhythm?}
+  \centering
+  \includegraphics[height=0.56\textheight]{p1-reduced-neuron-timeseries.pdf}
+  \vspace{-0.25em}
+  \begin{alertblock}{Predict before we calculate}
+    Between $I=4$ and $I=5\,\unitscurrent$, what changes first: the model
+    equations, the equilibrium geometry, or the initial state?
+  \end{alertblock}
+\end{frame}
+
+\section{P1.1 Model and biological interpretation}
+\begin{frame}{The reduced neuron couples fast excitation to slow recovery}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.54\textwidth}
+    \[
+    \begin{aligned}
+      C\frac{dV}{dt}
+        &= I-g_L(V-E_L)\\
+        &\phantom{={}}-g_{\mathrm{Na}}m_\infty(V)(V-E_{\mathrm{Na}})\\
+        &\phantom{={}}-g_Kn(V-E_K),\\
+      \frac{dn}{dt}
+        &=\frac{n_\infty(V)-n}{\tau_n}.
+    \end{aligned}
+    \]
+    \column{0.41\textwidth}
+    \begin{tikzpicture}[node distance=7mm,every node/.style={align=center}]
+      \node[draw=DRAGGONViolet,fill=DRAGGONViolet!9,rounded corners,
+        minimum width=34mm,minimum height=11mm] (v) {$V$\\membrane potential};
+      \node[draw=DRAGGONGreen!80!black,fill=DRAGGONGreen!13,rounded corners,
+        below=of v,minimum width=34mm,minimum height=11mm] (n) {$n$\\potassium activation};
+      \draw[-stealth,very thick,DRAGGONOrange,bend left=24]
+        (v) to node[right,font=\scriptsize]{opens} (n);
+      \draw[-stealth,very thick,DRAGGONDeepViolet,bend left=24]
+        (n) to node[left,font=\scriptsize]{$K^+$ recovery} (v);
+      \draw[-stealth,very thick,DRAGGONOrange]
+        ([xshift=-18mm]v.west) -- node[above,font=\scriptsize]{$I$} (v.west);
+    \end{tikzpicture}
+    \begin{block}{State order}
+      We use $(V,n)$ in equations, code, figures, roots, and branch data.
+    \end{block}
+  \end{columns}
+  \sourcecredit{Lecture 3, slides 19--24, uses $\tau_n(V)$; this practical fixes $\tau_n=1\,\mathrm{ms}$ with the named Izhikevich parameters.}
+\end{frame}
+
+\begin{frame}{Activation functions turn voltage into open-channel fractions}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.51\textwidth}
+    \[
+    \begin{aligned}
+      m_\infty(V)&=\frac{1}{1+\exp[(V_m-V)/k_m]},\\
+      n_\infty(V)&=\frac{1}{1+\exp[(V_n-V)/k_n]}.
+    \end{aligned}
+    \]
+    \begin{block}{Mental model}
+      $m_\infty$ is instantaneous persistent-sodium activation. The dynamic
+      state $n$ relaxes toward $n_\infty$ on the slower timescale $\tau_n$.
+    \end{block}
+    \column{0.45\textwidth}
+    \scriptsize
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      quantity & value & unit \\
+      \midrule
+      $C$ & $1$ & $\mu\mathrm{F}\,\mathrm{cm}^{-2}$ \\
+      $g_L,g_{\mathrm{Na}},g_K$ & $8,20,10$ & $\mathrm{mS}\,\mathrm{cm}^{-2}$ \\
+      $E_L,E_{\mathrm{Na}},E_K$ & $-80,60,-90$ & $\mathrm{mV}$ \\
+      $V_m,k_m,V_n,k_n$ & $-20,15,-25,5$ & $\mathrm{mV}$ \\
+      $\tau_n$ & $1$ & $\mathrm{ms}$ \\
+      \bottomrule
+    \end{tabular}
+    \begin{alertblock}{Keep roles separate}
+      $V$ and $n$ change with time. Conductances, reversal potentials, and gate
+      constants are parameters for one simulation.
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Translate the mathematics into one vector-field function}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.40\textwidth}
+    \scriptsize
+    \[
+    \begin{aligned}
+      \texttt{state}&=[V,n],\\
+      \texttt{rate}&=\texttt{reduced\_neuron}(t,\texttt{state},\texttt{params}),\\
+      \texttt{rate}&=\left[\frac{dV}{dt},\frac{dn}{dt}\right].
+    \end{aligned}
+    \]
+    \normalsize
+    \begin{block}{One interface, many uses}
+      The same function supplies arrows, time integration, equilibrium
+      residuals, numerical Jacobians, and continuation equations.
+    \end{block}
+    \column{0.56\textwidth}
+\begin{lstlisting}[basicstyle=\ttfamily\tiny]
+def reduced_neuron(t, state, params):
+    # Explicit mapping: V <-> state[0], n <-> state[1].
+    V, n = np.asarray(state, dtype=float)
+    m_inf = gate_inf(V, params["V_m"], params["k_m"])
+    n_inf = gate_inf(V, params["V_n"], params["k_n"])
+    dV_dt = (params["I"] - params["g_L"]*(V-params["E_L"])
+             - params["g_Na"]*m_inf*(V-params["E_Na"])
+             - params["g_K"]*n*(V-params["E_K"])) / params["C"]
+    dn_dt = (n_inf - n) / params["tau_n"]
+    return np.array([dV_dt, dn_dt])  # local vector field [dV/dt, dn/dt]
+\end{lstlisting}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{One state produces one local direction}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\textwidth}
+\begin{lstlisting}
+example_state = np.array([-65.0, 0.01])
+example_rate = reduced_neuron(0.0, example_state, PARAMS)
+
+print("Input state [V, n]:", example_state)
+print("Output vector [dV/dt, dn/dt]:", example_rate)
+\end{lstlisting}
+    \column{0.49\textwidth}
+    \[
+    \begin{aligned}
+      (V,n)&=(-65\ \mathrm{mV},0.01),\\
+      \frac{dV}{dt}&=-3.9353\ \mathrm{mV\,ms^{-1}},\\
+      \frac{dn}{dt}&=-0.009665\ \mathrm{ms^{-1}}.
+    \end{aligned}
+    \]
+    \begin{alertblock}{Read the signs}
+      At this state, both $V$ and $n$ decrease. This is one arrow—not yet a
+      trajectory and not an equilibrium.
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\section{P1.2 Numerical simulation}
+\begin{frame}{A solver constructs behaviour by repeatedly evaluating the arrows}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.45\textwidth}
+    \[
+    \begin{aligned}
+      \dot{\vect x}&=\vect f(t,\vect x;\vect\theta),\\
+      \vect x(0)&=(-70\ \mathrm{mV},0).
+    \end{aligned}
+    \]
+    \begin{enumerate}
+      \item evaluate the local rate;
+      \item choose a controlled time step;
+      \item update the state;
+      \item repeat to build a trajectory.
+    \end{enumerate}
+    \begin{block}{Matched comparison}
+      Initial condition, duration, sampling, solver, and tolerances stay fixed;
+      only $I$ changes.
+    \end{block}
+    \column{0.51\textwidth}
+    \includegraphics[width=\textwidth]{p1-reduced-neuron-timeseries.pdf}
+  \end{columns}
+\end{frame}
+
+\section{P1.3 Phase portrait}
+\begin{frame}{Phase space and phase portrait are related, not identical}
+  \begin{description}
+    \item[Phase space] all possible states $(V,n)$.
+    \item[Vector field] the local direction $(\dot V,\dot n)$ at every sampled state.
+    \item[Trajectory] one solution path from one initial state.
+    \item[Nullcline] states where one derivative is zero.
+    \item[Phase portrait] vector field, nullclines, equilibria, and representative trajectories together.
+  \end{description}
+  \begin{alertblock}{Prediction stop}
+    Which plotted object answers ``where can the system move next?'' Which one
+    answers ``where did this initial condition go?''
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{Step 1: sample the state space and evaluate the vector field}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.42\textwidth}
+    \[
+    \begin{aligned}
+      V_i&\in[-85,25]\ \mathrm{mV},\\
+      n_j&\in[0,0.8],\\
+      \vect f_{ij}&=\vect f(V_i,n_j;I).
+    \end{aligned}
+    \]
+\begin{lstlisting}
+def vector_field_visible(model, params, VV, NN):
+    dV = np.empty_like(VV); dn = np.empty_like(NN)
+    for index in np.ndindex(VV.shape):
+        dV[index], dn[index] = model(0.0, [VV[index], NN[index]], params)
+    return dV, dn
+\end{lstlisting}
+    \column{0.54\textwidth}
+    \includegraphics[width=\textwidth]{p1-reduced-neuron-phase-portraits.pdf}
+    \begin{block}{Arrows show direction}
+      Components are scaled by the displayed axis ranges; arrow length and
+      colour do not encode physical speed.
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Step 2: matched vector fields show how current reorganises motion}
+  \centering
+  \includegraphics[width=0.97\textwidth]{p1-reduced-neuron-phase-portraits.pdf}
+  \vspace{-0.45em}
+  \begin{block}{Matched comparison axis: applied current}
+    Same model, axes, initial state, duration, and solver; only
+    $I=0,4,5\,\unitscurrent$ changes.
+  \end{block}
+\end{frame}
+
+\section{P1.4 Nullclines and equilibria}
+\begin{frame}{Step 3: nullclines turn rates into geometry}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.42\textwidth}
+    {\scriptsize
+    \[
+    \begin{aligned}
+      \dot n=0\quad&\Longrightarrow\quad n=n_\infty(V),\\
+      \dot V=0\quad&\Longrightarrow\quad g_Kn(V-E_K)\\
+        &=I-g_L(V-E_L)\\
+        &\phantom{={}}-g_{\mathrm{Na}}m_\infty(V)(V-E_{\mathrm{Na}}).
+    \end{aligned}
+    \]
+    }
+    \begin{block}{Geometric meaning}
+      A nullcline marks where one rate is zero. Its sign can change across a
+      regular crossing. Intersections stop both rates and are candidate equilibria.
+    \end{block}
+    \column{0.54\textwidth}
+    \includegraphics[width=\textwidth]{p1-reduced-neuron-nullclines-equilibria.pdf}
+    \sourcecredit{Solid curves: analytical expressions. Dashed curves: numerical zero contours.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Step 4: solve the two zero-rate equations together}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.43\textwidth}
+    \[
+    \begin{aligned}
+      \vect f(\vect x^*;I)&=\vect 0,\\
+      \|\vect f(\vect x^*;I)\|_\infty&<10^{-8}.
+    \end{aligned}
+    \]
+\begin{lstlisting}
+for guess in guesses:
+    answer = root(lambda state: model(0.0, state, params), guess)
+    residual = np.linalg.norm(answer.fun, ord=np.inf)
+\end{lstlisting}
+    \column{0.53\textwidth}
+    \includegraphics[width=\textwidth]{p1-reduced-neuron-nullclines-equilibria.pdf}
+    \begin{exampleblock}{Reference checkpoint at $I=0$}
+      $\vect x^*=(-65.95295\ \mathrm{mV},2.7717\times10^{-4})$ with residual
+      $2.01\times10^{-14}$.
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+\section{P1.5 Local stability}
+\begin{frame}{Step 5: the Jacobian predicts local response to perturbations}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\textwidth}
+    \[
+    \begin{aligned}
+      \dot{\boldsymbol\eta}&\approx J(\vect x^*;I)\boldsymbol\eta,\\
+      J(\vect x^*;I)&=
+      \left.\begin{bmatrix}
+        \partial\dot V/\partial V & \partial\dot V/\partial n\\
+        \partial\dot n/\partial V & \partial\dot n/\partial n
+      \end{bmatrix}\right|_{\vect x^*}.
+    \end{aligned}
+    \]
+    \begin{block}{Classification rule}
+      Stable if every eigenvalue has negative real part; unstable if any real
+      part is positive; non-hyperbolic if a real part is approximately zero.
+    \end{block}
+    \column{0.40\textwidth}
+    \begin{exampleblock}{At the $I=0$ rest state}
+      \[
+      \begin{aligned}
+        \lambda_1&=-1.71528\ \mathrm{ms}^{-1},\\
+        \lambda_2&=-1.01863\ \mathrm{ms}^{-1}.
+      \end{aligned}
+      \]
+      Both perturbation modes decay: a stable node.
+    \end{exampleblock}
+    \begin{alertblock}{Numerical check}
+      The displayed analytical and finite-difference Jacobians agree within
+      $3.61\times10^{-8}$ entrywise.
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Coordinates locate equilibria; eigenvalues classify them}
+  \centering
+  \includegraphics[height=0.73\textheight]{p1-reduced-neuron-stability.pdf}
+  \vspace{-0.25em}
+
+  \small The horizontal zero line is the matched decision boundary:
+  $\max\operatorname{Re}(\lambda)<0$ means local attraction.
+\end{frame}
+
+\section{P1.6 Natural continuation}
+\begin{frame}{Continuation turns the parameter into an axis}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \[
+    \begin{aligned}
+      \mathcal B
+        &=\{(I,\vect x^*):\vect f(\vect x^*;I)=\vect0\}.
+    \end{aligned}
+    \]
+    A vertical slice at fixed $I$ contains the equilibria for one experimental
+    condition.
+    \begin{block}{The branch is not a time series}
+      Moving along the horizontal axis changes the experimental parameter, not
+      elapsed time.
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{tikzpicture}[x=0.92cm,y=0.07cm]
+      \draw[->] (0,-75)--(4.7,-75) node[right] {$I$};
+      \draw[->] (0,-75)--(0,-42) node[above] {$V^*$};
+      \draw[very thick,DRAGGONViolet] plot[smooth] coordinates
+        {(0,-66) (1,-65) (2,-64) (3,-62) (4,-58) (4.35,-52)};
+      \draw[very thick,dashed,DRAGGONOrange] plot[smooth] coordinates
+        {(4.35,-52) (4.2,-49) (3.8,-47) (3.2,-46)};
+      \fill[DRAGGONGreen] (4.35,-52) circle (2pt);
+      \node[anchor=west,font=\scriptsize] at (4.42,-52) {fold};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Natural continuation must report failure honestly}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.40\textwidth}
+    \begin{enumerate}
+      \item increment $I$;
+      \item correct the previous root at fixed $I$;
+      \item accept only if solve, residual, and jump checks pass;
+      \item leave a gap after failure.
+    \end{enumerate}
+    \begin{alertblock}{Observed boundary}
+      Last accepted: $I=4.50$. The $I=4.55$ correction is rejected rather than
+      connected to a distant branch.
+    \end{alertblock}
+    \column{0.56\textwidth}
+    \includegraphics[width=\textwidth]{p1-reduced-neuron-natural-continuation-failure.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Pseudo-arclength follows the branch instead of fixing current}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\textwidth}
+    \[
+    \begin{aligned}
+      \vect z&=(\vect x,I),\\
+      \vect t_k&=\frac{\vect z_k-\vect z_{k-1}}
+        {\|\vect z_k-\vect z_{k-1}\|},\\
+      \vect z_p&=\vect z_k+\Delta s\,\vect t_k.
+    \end{aligned}
+    \]
+    The corrector solves the equilibrium equations plus one transverse
+    arclength condition.
+    \begin{block}{Physical picture}
+      Predict along the road; correct sideways back onto it.
+    \end{block}
+    \column{0.50\textwidth}
+    \includegraphics[width=\textwidth]{p1-reduced-neuron-pseudo-arclength-recovery.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Pseudo-arclength recovers both sides of the fold}
+  \centering
+  \includegraphics[height=0.75\textheight]{p1-reduced-neuron-pseudo-arclength-recovery.pdf}
+  \vspace{-0.35em}
+
+  \small The turn occurs near $I=4.5129\,\unitscurrent$. Solid and dashed
+  segments report stable and unstable equilibria using the same Jacobian rule.
+\end{frame}
+
+\section{P1.7 FitzHugh--Nagumo transfer}
+\begin{frame}{Transfer: fast excitation and slow recovery}
+  \[
+  \begin{aligned}
+    \frac{dv}{dt}&=v-\frac{v^3}{3}-w+I,&
+    \frac{dw}{dt}&=\epsilon(v+a-bw).
+  \end{aligned}
+  \]
+  \centering\includegraphics[width=.78\textwidth]{p1-fhn-interactions.pdf}
+  \par\small $v,w$ are dimensionless states; $\epsilon=0.08$ makes recovery slow.
+  \sourcecredit{Effective interactions read from the equations; FitzHugh--Nagumo follows Lecture 2's fast--slow example.}
+\end{frame}
+
+\begin{frame}{Transfer task: use the same workflow for FitzHugh--Nagumo}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{Your derivation}
+      Set each rate to zero and solve for $w$. Then compare the curves with
+      numerical zero contours from your own vector field.
+    \end{block}
+    \column{0.47\textwidth}
+    \begin{block}{Nothing in the workflow is neuron-specific}
+      Define the state and vector field; simulate; build phase portraits; find
+      roots; compute Jacobians; then sweep or continue a parameter.
+    \end{block}
+    \studenttask{Before looking at the results, predict which applied currents
+    produce rest and which produce repeated oscillation.}
+  \end{columns}
+\end{frame}
+
+\section{P1.8 Coursework connection}
+\begin{frame}{The workflow transfers to an unfamiliar paper model}
+  \begin{block}{Your responsibility in Coursework 2}
+    SEMTM0009 functions may be reused. Implement your assigned model, choose
+    parameters and analyses, make your own figures, and interpret the results.
+    The practical does not implement an assessed paper model.
+  \end{block}
+  \studenttask{Name one question answered by a time trace, one by a Jacobian,
+  and one by a continuation branch.}
+\end{frame}
+
+\DRAGGONBeginExtras{Advanced analysis and P1.7 transfer debrief}
+\begin{frame}{Advanced / optional: two-parameter equilibrium map}
+  \centering
+  \includegraphics[width=0.85\textwidth]{p1-reduced-neuron-parameter-sweep.pdf}
+  \vspace{-0.25em}
+  \begin{block}{Read the panels as complementary questions}
+    Left: how many roots are found across $(I,g_{\mathrm{Na}})$? Right: where
+    are those roots, and which are locally stable, along selected slices?
+  \end{block}
+  \sourcecredit{Equilibrium-count map only: a bistability claim also requires basin and attractor classification.}
+\end{frame}
+\begin{frame}{FitzHugh--Nagumo: matched simulations distinguish rest and rhythm}
+  \centering
+  \includegraphics[height=0.56\textheight]{p1-fhn-timeseries.pdf}
+  \vspace{-0.25em}
+  \begin{block}{Matched comparison axis: applied current}
+    At $I=0$ the late-time voltage amplitude is zero; at $I=0.5$ and $1$ it is
+    approximately $3.82$ and $3.84$ in model voltage units.
+  \end{block}
+\end{frame}
+
+\begin{frame}{FitzHugh--Nagumo: phase portraits explain the time traces}
+  \centering
+  \includegraphics[width=0.97\textwidth]{p1-fhn-phase-portraits.pdf}
+  \vspace{-0.5em}
+  \begin{block}{Complete portrait}
+    Each panel combines the vector field, analytical and numerical nullclines,
+    trajectories, and classified equilibria on matched axes.
+  \end{block}
+\end{frame}
+
+\begin{frame}{FitzHugh--Nagumo: the equilibrium sweep exposes hidden states}
+  \centering
+  \includegraphics[width=0.94\textwidth]{p1-fhn-transfer-checkpoint.pdf}
+  \vspace{-0.4em}
+  \begin{block}{Simulation and continuation expose different objects}
+    Time integration follows one realised trajectory. Continuation follows
+    equilibria—including unstable states that a long simulation will not reveal.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Turn plots into a defensible scientific claim}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{exampleblock}{Supported}
+      For the named practical parameter set, natural continuation reaches the
+      lower-branch fold near $I=4.5129\,\unitscurrent$. Pseudo-arclength crosses
+      the turn and recovers stable and unstable equilibria with residual checks.
+    \end{exampleblock}
+    \column{0.48\textwidth}
+    \begin{alertblock}{Not supported}
+      ``The neuron bifurcates because the time trace looks spiky.''
+
+      A time trace alone does not follow the equilibrium branch, classify the
+      transition, or establish a parameter-space regime boundary.
+    \end{alertblock}
+  \end{columns}
+  \begin{block}{Exit ticket}
+    Sketch the equilibrium branch, mark the fold and stability change, then name
+    the numerical evidence supporting each annotation.
+  \end{block}
+\end{frame}
+
+\input{common/closing}
+\end{document}

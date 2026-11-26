@@ -1,0 +1,21 @@
+\begin{tikzpicture}[node distance=7mm and 7mm,scale=.80,transform shape]
+\node[drmech,text width=19mm] (dna) {$V_{DNA}$\\sequence and regulation};
+\node[drmech,text width=19mm,right=of dna] (rna) {$V_{RNA}$\\transcript state};
+\node[drmech,text width=21mm,right=of rna] (protein) {$V_{protein}$\\protein and complex};
+\node[drprog,text width=21mm,right=of protein] (module) {$V_{module}$\\functional program};
+\node[drfuture,text width=19mm,right=of module] (phen) {$V_{phenotype}$\\readout};
+\draw[drarrow] (dna) -- (rna);
+\draw[drarrow] (rna) -- (protein);
+\draw[drarrowgreen] (protein) -- (module);
+\draw[drdash] (module) -- (phen);
+\node[dremp,text width=31mm,below=12mm of rna] (emp) {Empirical total-effect relations\\observed perturbation deltas};
+\node[drmech,text width=31mm,below=12mm of protein] (mech) {Mechanistic relations\\curated sign + evidence};
+\node[drprog,text width=31mm,below=12mm of module] (mem) {Membership / projection\\fixed or learned maps $\Pi$};
+\node[drnode,text width=30mm,above=11mm of protein] (context) {Cellular context $c$\\conditions relation strength};
+\draw[drarrowteal] (emp) -- (rna);
+\draw[drarrow] (mech) -- (protein);
+\draw[drarrowgreen] (mem) -- (module);
+\draw[drarrow] (context) -- (mech);
+\node[draw=DraggonOrange,dashed,rounded corners=3pt,fit=(dna)(phen)(emp)(mem),inner sep=5pt,label={[text=DraggonOrange,font=\small\bfseries]below:Long-term abstraction; not implemented by P0}] {};
+\end{tikzpicture}
+

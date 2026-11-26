@@ -1,0 +1,39 @@
+[doc]
+name = "semtm0009-practicals"
+bundle = "https://data1.fullyjustified.net/tlextras-2022.0r0.tar"
+extra_paths = ["../../../tex"]
+
+[[output]]
+name = "practical1-continuation-neurons"
+type = "pdf"
+inputs = "practical1-continuation-neurons.tex"
+shell_escape = false
+synctex = true
+
+[[output]]
+name = "p1-reduced-neuron-foundation"
+type = "pdf"
+inputs = "p1-reduced-neuron-foundation.tex"
+shell_escape = false
+synctex = true
+
+[[output]]
+name = "practical2-continuation-systems"
+type = "pdf"
+inputs = "practical2-continuation-systems.tex"
+shell_escape = false
+synctex = true
+
+[[output]]
+name = "practical3-neuronal-bursting"
+type = "pdf"
+inputs = "practical3-neuronal-bursting.tex"
+shell_escape = false
+synctex = true
+
+[[output]]
+name = "p2-genetic-switches-oscillators-transfer"
+type = "pdf"
+inputs = "p2-genetic-switches-oscillators-transfer.tex"
+shell_escape = false
+synctex = true

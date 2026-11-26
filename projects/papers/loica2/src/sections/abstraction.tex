@@ -1,0 +1,85 @@
+\section{The LOICA 2 abstraction}
+\subsection{Biological definitions, experimental conditions, and execution}
+The hierarchy has four principal composition levels (\cref{fig:architecture}). A \api{Strain} defines one cellular context. An \api{Environment} composes strains and extracellular pools into a community context. A \api{Sample} gives one environment a particular initialization and intervention schedule. An \api{Assay} executes one or more samples under a shared simulation specification and observation selection. Here, a genomic network denotes a collection of strain definitions; it is not a sequence-level genome assembly. \Cref{fig:class-diagram} gives the corresponding class composition and multiplicities.
+
+The two biological levels specify what exists, from one strain to a community. The two experimental levels specify how those definitions are initialized, observed, and executed, from one condition to a collection of samples. Execution allocates evolving numerical arrays afresh. Definitions remain editable Python objects, but solvers do not write evolving molecular state back into them. Consequently, reusing a network does not require reusing its trajectory or its initial condition.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  card/.style={draw=plum!70,very thick,rounded corners=3pt,fill=white,
+    text width=7.2cm,minimum height=3.55cm,align=left,inner sep=9pt},
+  lane/.style={font=\sffamily\scriptsize\bfseries,text=white,rounded corners=2pt,
+    inner xsep=5pt,inner ysep=2.5pt},
+  axis/.style={font=\sffamily\scriptsize\bfseries,text=plum!85}
+]
+  \node[axis] at (-3.9,8.20) {INDIVIDUAL UNIT};
+  \node[axis] at (4.30,8.20) {COMPOSED COLLECTION};
+  \node[lane,fill=plum] at (-8.15,5.92) [rotate=90] {BIOLOGICAL SPECIFICATION};
+  \node[lane,fill=teal] at (-8.15,1.70) [rotate=90] {EXPERIMENTAL SPECIFICATION};
+
+  \node[card,fill=plum!3] (strain) at (-3.9,6.05) {%
+    {\color{plum}\Large\bfseries A\quad\api{Strain}}\hfill{\color{plum!70}\bfseries cellular definition}\par
+    \vspace{3pt}\hrule\vspace{5pt}
+    {\footnotesize\begin{tabularx}{6.85cm}{@{}>{\bfseries}lY@{}}
+      \api{GeneticNetwork} & molecular components and attached functions\\
+      \api{Chassis} & \api{Metabolism} and physical cell properties\\
+      Genome & identity and provenance metadata\\
+      Ports & sensing, uptake, secretion, or passive exchange
+    \end{tabularx}}
+  };
+
+  \node[card,fill=plum!3] (environment) at (4.30,6.05) {%
+    {\color{plum}\Large\bfseries B\quad\api{Environment}}\hfill{\color{plum!70}\bfseries community context}\par
+    \vspace{3pt}\hrule\vspace{5pt}
+    {\footnotesize\begin{tabularx}{6.85cm}{@{}>{\bfseries}lY@{}}
+      \api{GenomicNetwork} & collection of \api{Strain} objects\\
+      \api{Medium} & name and initial extracellular composition\\
+      Pools & extracellular molecular components\\
+      Context & volume, flow, bindings, feeds, sinks, and clamps
+    \end{tabularx}}
+  };
+
+  \node[card,fill=teal!3] (sample) at (-3.9,1.70) {%
+    {\color{teal}\Large\bfseries C\quad\api{Sample}}\hfill{\color{teal!80!black}\bfseries one condition}\par
+    \vspace{3pt}\hrule\vspace{5pt}
+    {\footnotesize\begin{tabularx}{6.85cm}{@{}>{\bfseries}lY@{}}
+      \api{Environment} & one reusable biological context\\
+      \api{Conditions} & populations, biomass, and initial molecular amounts\\
+      Overrides & parameter values resolved for this sample only\\
+      \api{Intervention}s & scheduled molecular additions or replacements
+    \end{tabularx}}
+  };
+
+  \node[card,fill=teal!3] (assay) at (4.30,1.70) {%
+    {\color{teal}\Large\bfseries D\quad\api{Assay}}\hfill{\color{teal!80!black}\bfseries experimental program}\par
+    \vspace{3pt}\hrule\vspace{5pt}
+    {\footnotesize\begin{tabularx}{6.85cm}{@{}>{\bfseries}lY@{}}
+      \api{Sample}s & collection of experimental conditions\\
+      \api{Simulation} & times, backend, method, tolerances, replicates, and seed\\
+      Observations & optional selection of compiled identifiers\\
+      Outputs & measurements, diagnostics, and run provenance
+    \end{tabularx}}
+  };
+\end{tikzpicture}%
+}
+\caption{Four composition levels in LOICA 2. Columns distinguish an individual unit from a composed collection; rows distinguish reusable biological specification from experimental specification. A \api{Strain} contains its cellular design and chassis, an \api{Environment} composes strains in an explicit medium, a \api{Sample} resolves one environment under particular conditions, and an \api{Assay} executes a collection of samples. The detailed containment relationships appear in \cref{fig:class-diagram}.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Components own biological functions}
+Molecular component types include DNA, RNA, protein (\api{Pro}), chemicals, and complexes. A component carries an explicit identifier, default count, compartment, degradation coefficient, and optional biological identity or provenance. A \api{Function} attaches a model to an owner through typed, named input and output ports. DNA-owned functions express RNA or protein; catalytic functions use appropriate molecular owners; observation functions read state without changing it. A protein may therefore participate in regulation, catalysis, and an observation model without being divided into mutually exclusive regulator and reporter classes.
+
+Implemented functions include constitutive and Hill-regulated expression, enzyme-mediated production with an explicit buffered-precursor assumption, substrate-depleting Michaelis--Menten conversion, catalytic mass action, binding, assembly, degradation, and fluorescence. Complex composition specifies constituent stoichiometry, but does not silently create an assembly reaction. Complex degradation requires a declared constituent fate. DNA cassettes sharing a \api{Replicon} share a fixed copy-number specification, rather than acquiring independently evolving copy states. These constraints make assumptions visible at the level where the user constructs the biological model.
+
+\subsection{Identity and context are explicit}
+Reusing a component object within a network refers to one molecular pool. Distinct objects with a conflicting identifier are rejected. Instantiating a network in different strains allocates distinct namespaced states, so shared design structure does not merge cellular pools. Environmental connections require explicit strain-port bindings; matching human-readable names does not connect molecules.
+
+Design validation permits unresolved parameters so a partial design can be inspected. Simulation validation requires a resolved sample, admissible values, compatible ports, and a supported execution profile. Defaults are resolved through medium settings, sample initialization, and parameter overrides; interventions then change the executing state at their scheduled times. Thus an incomplete design and an executable experiment are intentionally different objects.
+
+\subsection{A common mathematical representation}
+The compiler lowers a resolved sample into allocated states, reaction stoichiometry, deterministic rates, stochastic propensities, additional equations, and observation expressions. Its restricted expression trees can be serialized without embedding executable Python callbacks. Native authoring JSON preserves editable biological structure, whereas compiled JSON preserves resolved mathematics. They are separate versioned formats.
+
+A canonical SHA-256 digest covers resolved model content, including initialization, parameters, interventions, definitions, and provenance. It is a fingerprint of the compiled specification, not a proof of biological equivalence and not a substitute for software versions. Python authoring, the local graphical workbench, and candidate-evaluation clients use this shared execution boundary. This reduces opportunities for different clients to implement conflicting interpretations of the same design; parity still requires testing.

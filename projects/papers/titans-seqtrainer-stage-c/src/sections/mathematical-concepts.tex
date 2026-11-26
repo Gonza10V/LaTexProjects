@@ -1,0 +1,159 @@
+\section{Model and mathematical specification}
+\label{sec:mathematical-concepts}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figure_1_model_architecture.png}
+  \caption{Memory-focused view of the evaluated architecture. Persistent
+  context, causal attention, stream-local retrieval, and the post-attention
+  fast-weight write are separated explicitly. The equations below define the
+  implementation contract.}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{Mental model: slow learning plus fast memory}
+
+Let $a_t\in\{1,\ldots,V\}$ be the token at global position $t$, with
+$V=4{,}103$. An embedding $E\in\R^{V\times d}$ produces
+$x_t=E[a_t]\in\R^d$. C16 uses width $d=128$ and segments of $C=32$ tokens;
+$n$ indexes a segment and $i\in\{1,\ldots,C\}$ indexes a position within it.
+
+The model has two kinds of learning. Slow parameters $\omega$ are optimized by
+the outer language-model objective across training. Each block and logical
+stream also owns fast memory parameters $\phi_{n,i}$ and surprise-momentum
+state $S_{n,i}$ that change while sequence is processed. Fast state resets
+between independent streams and remains differentiable only through the
+configured three-segment horizon. The useful mental model is a reader with a
+learned long-term method ($\omega$) and a scratchpad that is rewritten online
+($\phi,S$).
+
+\subsection{Queries, keys, and values}
+
+For block input $z_{n,i}\in\R^d$, learned projections and separate causal
+depth-wise convolutions of width four produce
+
+\begin{align}
+q_{n,i}&=\operatorname{unit}\!\left(\mathcal C_Q(W_Qz_{n,i})\right),
+\label{eq:q}\\
+k_{n,i}&=\operatorname{unit}\!\left(\mathcal C_K(W_Ky_{n,i})\right),
+\label{eq:k}\\
+v_{n,i}&=\mathcal C_V(W_Vy_{n,i}).
+\label{eq:v}
+\end{align}
+
+$q_{n,i}$ asks what to retrieve; $k_{n,i}$ names an association to write;
+$v_{n,i}$ is its target value; $y_{n,i}$ is the post-attention block
+representation; $W_Q,W_K,W_V\in\R^{d\times d}$ are learned projections; and
+$\mathcal C_Q,\mathcal C_K,\mathcal C_V$ retain the preceding three inputs in
+stream-local convolution history. The rule
+$\operatorname{unit}(u)=u/\max(\norm{u}_2,\epsilon)$ L2-normalizes queries and
+keys but not values. Causality is evaluated by perturbing future tokens and
+requiring earlier outputs to remain unchanged.
+
+\subsection{Residual neural-memory function and retrieval}
+
+The fast memory is a two-layer, four-times-expanded residual MLP:
+
+\begin{equation}
+M_{\phi}(u)=u+\operatorname{LN}\!\left[
+W_o\operatorname{GELU}(W_i u+b_i)+b_o\right].
+\label{eq:memory-mlp}
+\end{equation}
+
+$M_\phi:\R^d\rightarrow\R^d$ is the memory function; $u$ is a query or key;
+$W_i\in\R^{4d\times d}$ and $b_i\in\R^{4d}$ expand the vector;
+$W_o\in\R^{d\times4d}$ and $b_o\in\R^d$ project back; GELU is the nonlinear
+activation; LN is layer normalization; and $\phi$ contains both affine layers
+and the layer-normalization scale and bias. Retrieval is
+
+\begin{equation}
+h_{n,i}=M_{\phi_{n,0}}(q_{n,i}),
+\label{eq:retrieval}
+\end{equation}
+
+where $h_{n,i}$ is retrieved context and $\phi_{n,0}$ is the incoming segment
+state. All 32 positions retrieve from this same snapshot; writes commit only
+after attention. The evaluation rule is a read-snapshot test: changing a write
+inside the current segment must not alter an earlier retrieval.
+
+\subsection{Memory as causal attention context}
+
+For four learned persistent tokens $P\in\R^{p\times d}$, retrieval matrix
+$H_n=[h_{n,1},\ldots,h_{n,C}]$, and input matrix
+$Z_n=[z_{n,1},\ldots,z_{n,C}]$, the block packs
+
+\begin{equation}
+L_n=[P;H_n;Z_n]\in\R^{(p+2C)\times d}, \qquad p=4.
+\label{eq:layout}
+\end{equation}
+
+The semicolon means row-wise concatenation. A block-causal mask lets the query
+for position $i$ attend to persistent tokens and retrieval/input prefixes
+$1{:}i$, never a future $j>i$. The selected sequence output receives residual
+addition and layer normalization. Four such blocks are stacked in C16 and 12
+in C19. The mental model is ``memory is extra context,'' not a separate
+database or a future-aware cache.
+
+\subsection{Association loss, surprise, and forgetting}
+
+At write position $i$, the implemented fast-memory objective is
+
+\begin{align}
+\ell_{n,i}(\phi)&=\frac12\norm{M_\phi(k_{n,i})-v_{n,i}}_2^2,
+\label{eq:association-loss}\\
+g_{n,i,r}&=\nabla_{\phi_r}\ell_{n,i}(\phi_{n,i-1}),
+\label{eq:association-gradient}
+\end{align}
+
+where $\ell_{n,i}$ is key--value reconstruction error; $g_{n,i,r}$ is its
+gradient for fast tensor $r$; and $r$ ranges over the memory weights, biases,
+and normalization parameters. The factor $1/2$ gives the same minimizers as
+the objective printed without it in the Titans paper but halves the gradient
+at fixed $(\phi,k,v)$; write scale must therefore be interpreted jointly with
+$\theta$ \parencite{behrouz2025titans,c16article2026}.
+
+The per-tensor update is
+
+\begin{align}
+S_{n,i,r}&=\eta_{n,i,r}\had S_{n,i-1,r}
+-\theta_{n,i,r}\had g_{n,i,r},
+\label{eq:surprise}\\
+\phi_{n,i,r}&=(1-\alpha_{n,i,r})\had\phi_{n,i-1,r}+S_{n,i,r}.
+\label{eq:forgetting}
+\end{align}
+
+$S$ accumulates surprise; $\eta\in(0,1)$ retains past surprise;
+$\theta\in(0,1)$ scales the current gradient write; $\alpha\in(0,1)$ is the
+fraction of old fast weight forgotten; and $\had$ is element-wise
+multiplication with broadcasting. Learned sigmoid heads produce gates per MLP
+layer and output channel. Initial values were $\alpha=0.001$, $\eta=0.9$, and
+$\theta=0.001$. After position $C$, $(\phi_{n,C},S_{n,C})$ becomes the next
+segment's incoming state. Hand-calculated float64 recurrences, stream-isolation
+tests, and checkpoint-resume tests evaluate these rules.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figure_2_memory_math.png}
+  \caption{Mental model for the neural-memory write: association error becomes
+  a gradient surprise, retained surprise is combined with the new write, and
+  forgetting determines how much previous fast state survives.}
+  \label{fig:memory-math}
+\end{figure}
+
+\subsection{Outer objective and bits per base}
+
+For target token $a_t$ and preceding context $a_{<t}$, the slow model assigns
+$p_\omega(a_t\mid a_{<t})$. The outer objective and primary held-out metric are
+
+\begin{equation}
+\mathcal L_{\mathrm{LM}}=-\sum_{t\in\mathcal T}
+\log p_\omega(a_t\mid a_{<t}), \qquad
+\mathrm{BPB}=\frac{\mathcal L_{\mathrm{LM}}}{N_b\log 2}.
+\label{eq:bpb}
+\end{equation}
+
+$\mathcal T$ is the set of valid predicted-token positions; $N_b$ is the
+number of represented nucleotide bases; and $\log$ is natural logarithm. BPB
+is binary information per base. A uniform independent A/C/G/T predictor gives
+2 BPB. A value below 2 establishes predictive signal under the evaluated
+split, not biological function or a causal benefit from memory.

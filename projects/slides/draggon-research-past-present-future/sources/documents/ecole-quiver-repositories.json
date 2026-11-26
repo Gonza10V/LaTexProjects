@@ -1,0 +1,20 @@
+[
+  {
+    "repository": "https://github.com/DRAGGON-Lab/Ecole",
+    "commit": "09aecc9a189c8ec185cf596dc0402e7ebae33beb",
+    "readme_url": "https://github.com/DRAGGON-Lab/Ecole/blob/09aecc9a189c8ec185cf596dc0402e7ebae33beb/README.md",
+    "snapshot": "sources/documents/Ecole-README.md",
+    "sha256": "1582b9c0b2f67e0f42b3b8c9a016c66c21f5df0cd0d8170db768df5098be8505",
+    "retrieved": "2026-11-11",
+    "evidence": "Repository documentation, not fresh code execution"
+  },
+  {
+    "repository": "https://github.com/marpaia/quiver",
+    "commit": "5398290b2b191ba573ec9cbe255641680036a4c6",
+    "readme_url": "https://github.com/marpaia/quiver/blob/5398290b2b191ba573ec9cbe255641680036a4c6/README.md",
+    "snapshot": "sources/documents/Quiver-README.md",
+    "sha256": "b6ba86a4cfbbce5df31886dc97ca8030ca2c9b488f25d89a6b2bc5f6a9be052d",
+    "retrieved": "2026-11-11",
+    "evidence": "Repository documentation, not fresh code execution"
+  }
+]

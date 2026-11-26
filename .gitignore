@@ -1,0 +1,30 @@
+# LaTeX auxiliary files
+*.aux
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# Build directories (source PDFs elsewhere remain trackable)
+**/build/
+**/out/
+
+# Repository-local tool and Python environments (recreated from pins/locks)
+/.tools/
+/.venv/
+
+# Editor and operating-system files
+.DS_Store
+*.swp
+*~
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

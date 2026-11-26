@@ -1,0 +1,21 @@
+flowchart TB
+  IN["Matched input\nCRISPRi target p + target context c"]
+  subgraph MECH["MECH arm: proposed signed causal-prior mechanism"]
+    U["Persistent intervention\nu_pκ = -κe_p"] --> GRAPH["K-step signed scalar propagation\nimmutable signs + shared context gate"]
+    GRAPH --> PROGRAM["Fixed B_f projections\nPROGENy | CollecTRI | Reactome"]
+    PROGRAM --> YM["Program response ŷ_MECH"]
+  end
+  subgraph EMP["EMP-E2-R2 arm: observed total-effect transfer"]
+    SRC["Source-context program effects"] --> QC["hard QC"]
+    QC --> WT["context similarity / measurement variance / heterogeneity"]
+    WT --> YE["Program response ŷ_EMP"]
+  end
+  IN --> U
+  IN --> SRC
+  YM --> FUS["FUS-F0\nprespecified convex fusion"]
+  YE --> FUS
+  TRUTH["Held-out target-context program response"] --> EVAL["Matched program-family evaluation"]
+  YM --> EVAL
+  YE --> EVAL
+  FUS --> EVAL
+

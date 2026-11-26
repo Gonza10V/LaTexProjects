@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-12",
+  "figure": {
+    "source": "/Users/gonzalovidal/Downloads/SynBioSuite_workflow.png",
+    "sha256": "0e8500a5e82f28fb36fa5c4e3ba3a94f10bbd5ff68ec5853d428e12b654318df",
+    "modification": "Copied unchanged; complete image and legend retained",
+    "origin": "Presenter-supplied",
+    "creator": "SynBioSuite team; credited through presenter-supplied Vidal et al. draft",
+    "license": "Presenter-requested reproduction; no additional redistribution license asserted",
+    "file": "figures/generated/synbiosuite-workflow.png"
+  },
+  "manuscript": {
+    "source": "/Users/gonzalovidal/Downloads/IWBDA_Abstract_SynBioSuite.pdf",
+    "sha256": "f39389846dd8e775548408a8082f3ba6b1a6cec4952028bf5cd170a8c8666a25",
+    "status": "Unpublished draft; original remains external"
+  },
+  "bob": {
+    "repository": "https://github.com/DRAGGON-Lab/Biological-Omnimodal-Bank",
+    "commit": "c3d0558d530cf925e4cd2626d8a585c9556a50e0",
+    "version": "1.0.0",
+    "readme_sha256": "cb39f2df447bea53470a992918c921db1f94f05beff9a304384abc388306536e",
+    "citation_sha256": "cc44fa6cdd898494d3a78360ca67fb49bca40477e3be1954d17e4660a2382cd7",
+    "successor_status": "Presenter-specified intended Flapjack successor"
+  }
+}

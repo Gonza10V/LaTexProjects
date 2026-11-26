@@ -1,0 +1,285 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{common/preamble}
+\renewcommand{\MainSlideTotal}{21}
+\workshoptitle{Practical 1: Numerical continuation and neurons}{13 November 2026 --- Gonzalo Vidal and Vaishnu}
+\begin{document}
+\input{common/opening}
+\workshopagenda
+  {From neuronal activity to phase-plane geometry}
+  {Equilibria, Jacobians, and local stability}
+  {Continuation as a parameter-space microscope}
+  {A guided FitzHugh--Nagumo notebook investigation}
+  {Read trajectories, phase portraits, and branches}
+  {Connect eigenvalues to visible dynamics}
+  {Report matched numerical evidence}
+
+\begin{frame}{Can one current turn rest into rhythm?}
+  \centering
+  \includegraphics[width=0.96\textwidth]{fhn-current-timeseries.pdf}
+  \vspace{-0.4em}
+  \begin{alertblock}{Predict before we calculate}
+    Which mathematical object must change sign when a resting state stops
+    attracting nearby trajectories: an equilibrium coordinate, an eigenvalue,
+    or the applied current itself?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Two equations compress excitation and recovery}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.54\textwidth}
+    \begin{align*}
+      \dot v&=\underbrace{v-v^3/3}_{\text{nonlinear excitation}}
+      \;\underbrace{-w}_{\text{recovery}}+\underbrace{I}_{\text{stimulus}},\\
+      \dot w&=\underbrace{\varepsilon}_{\text{slow}}
+      \underbrace{(v+0.7-0.8w)}_{\text{feedback}}.
+    \end{align*}
+    \begin{block}{State order}
+      We use $(v,w)$ in equations, code, figures, and notebook outputs.
+    \end{block}
+    \column{0.41\textwidth}
+    \begin{tikzpicture}[node distance=7mm, every node/.style={align=center}]
+      \node[draw=DRAGGONViolet,fill=DRAGGONViolet!9,rounded corners,
+        minimum width=30mm,minimum height=10mm] (v) {$v$\\fast excitation};
+      \node[draw=DRAGGONGreen!80!black,fill=DRAGGONGreen!13,rounded corners,
+        below=of v,minimum width=30mm,minimum height=10mm] (w) {$w$\\slow recovery};
+      \draw[-stealth,very thick,DRAGGONOrange,bend left=24] (v) to node[right,font=\scriptsize]{activates} (w);
+      \draw[-stealth,very thick,DRAGGONDeepViolet,bend left=24] (w) to node[left,font=\scriptsize]{inhibits} (v);
+      \draw[-stealth,very thick,DRAGGONOrange] ([xshift=-18mm]v.west) -- node[above,font=\scriptsize]{$I$} (v.west);
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Start with the state grid}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.58\textwidth}
+      \includegraphics[width=\textwidth]{fhn-step-grid.pdf}
+    \column{0.37\textwidth}
+      \begin{block}{One question per grid point}
+        At this $(v,w)$, what are $\dot v$ and $\dot w$ when $I=0.5$ and
+        $\varepsilon=0.08$?
+      \end{block}
+      \studenttask{Circle three points. Predict the signs of both derivatives
+      before the arrows are drawn.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A differential equation draws a velocity field}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.56\textwidth}
+      \includegraphics[width=\textwidth]{fhn-step-quiver.pdf}
+    \column{0.39\textwidth}
+      At every point $(v,w)$, the vector
+      \[\vect f(v,w;I)=(\dot v,\dot w)\]
+      says where the state moves next.
+      \begin{alertblock}{Point and predict}
+        Choose one arrow. Is voltage increasing or decreasing? Is recovery
+        increasing or decreasing? Now follow the arrows with your finger.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Nullclines turn motion into geometry}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.57\textwidth}
+      \includegraphics[width=\textwidth]{fhn-step-nullclines.pdf}
+    \column{0.38\textwidth}
+      \[\dot v=0:\quad w=v-v^3/3+I,\]
+      \[\dot w=0:\quad w=(v+0.7)/0.8.\]
+      \begin{block}{Geometric meaning}
+        Crossing the violet curve flips horizontal motion. Crossing the green
+        line flips vertical motion. Their intersection stops both.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Current moves one nullcline, not the other}
+  \centering
+  \includegraphics[width=0.96\textwidth]{fhn-nullcline-slices.pdf}
+  \vspace{-0.4em}
+  \begin{alertblock}{Interactive slice}
+    Keep the axes, equations, and $\varepsilon=0.08$ fixed. As $I$ increases,
+    trace the moving intersection and predict where attraction is lost.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The equilibrium curve is available exactly}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.53\textwidth}
+      \small
+      At equilibrium, $\dot v=\dot w=0$:
+      \[w^*=\frac{v^*+0.7}{0.8},\qquad
+        I=\frac{(v^*)^3}{3}+0.25v^*+0.875.\]
+      Local perturbations obey $\dot{\boldsymbol\eta}\approx J\boldsymbol\eta$ with
+      \[J(v^*)=\begin{pmatrix}1-(v^*)^2&-1\\[2pt]0.08&-0.064\end{pmatrix}.\]
+    \column{0.42\textwidth}
+      \includegraphics[width=\textwidth]{fhn-step-equilibria.pdf}
+      \begin{block}{Two complementary objects}
+        Coordinates locate the stationary state; eigenvalues describe its
+        response to a small perturbation.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A parameter becomes an axis}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      For every fixed $I$, solve
+      \[\vect f(\vect x^*;I)=\vect0.\]
+      Collect the solutions into
+      \[\mathcal B=\{(I,v^*):\vect f(\vect x^*;I)=\vect0\}.\]
+      \begin{block}{Read vertically}
+        A vertical slice is one experimental condition. It is not time.
+      \end{block}
+    \column{0.47\textwidth}
+      \includegraphics[width=\textwidth]{normal-form-branches.pdf}
+      \small Branch geometry exposes creation, loss, or exchange of equilibria.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The branch and its eigenvalues tell one matched story}
+  \centering
+  \includegraphics[height=0.74\textheight]{fhn-equilibrium-branch.pdf}
+  \vspace{-0.4em}
+
+  \small Both panels use the same equilibrium at every $I$; the lower panel
+  controls the stability style in the upper panel.
+\end{frame}
+
+\begin{frame}{Read a branch diagram like a map}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.58\textwidth}
+      \includegraphics[width=\textwidth]{fhn-equilibrium-branch.pdf}
+    \column{0.37\textwidth}
+      \begin{enumerate}
+        \item Fix $I=0.0$, $0.5$, or $1.6$.
+        \item Read the equilibrium $v^*$ above it.
+        \item Read $\max\operatorname{Re}\lambda$ below it.
+        \item Predict decay or growth of a small perturbation.
+      \end{enumerate}
+      \begin{alertblock}{Pair question}
+        At which current would a long time trace hide an existing unstable
+        equilibrium most clearly? Why?
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Simulation and continuation expose different objects}
+  \centering
+  \includegraphics[width=0.78\textwidth]{continuation-versus-simulation.pdf}
+  \vspace{-0.25em}
+  \begin{block}{Matched comparison axis: mathematical object recovered}
+    Time integration follows one realised trajectory from a specified initial
+    state. Continuation follows stationary solutions, including unstable ones.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{The simplest continuation method remembers the last root}
+\begin{lstlisting}
+guess = first_equilibrium
+for I in current_values:
+    result = root(lambda x: rhs(0, x, pars | {"I": I}), guess)
+    residual = np.linalg.norm(result.fun)
+    if not result.success or residual > tolerance:
+        branch.append(np.nan)          # preserve the evidence gap
+        continue
+    guess = result.x
+    eig = np.linalg.eigvals(jacobian(guess, I))
+\end{lstlisting}
+  \begin{alertblock}{Failure is information}
+    Never connect a failed solve with a line: that would draw a solution the
+    calculation did not establish.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Pseudo-arclength walks along the branch itself}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.45\textwidth}
+      \small
+      With $\vect z=(\vect x,I)$,
+      \[\vect t_k=\frac{\vect z_k-\vect z_{k-1}}
+        {\|\vect z_k-\vect z_{k-1}\|},\qquad
+        \vect z_p=\vect z_k+\Delta s\vect t_k.\]
+      The corrector solves the equilibrium equations plus one transverse
+      condition. It can continue through a fold where fixed-$I$ stepping fails.
+    \column{0.51\textwidth}
+      \includegraphics[width=\textwidth]{continuation-predict-correct.pdf}
+      \begin{block}{Physical picture}
+        Predict along the road; correct sideways back onto it.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A beautiful curve still needs numerical evidence}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.53\textwidth}
+      \includegraphics[width=\textwidth]{continuation-diagnostics.pdf}
+    \column{0.42\textwidth}
+      \begin{block}{Accept a point only when}
+        \begin{itemize}
+          \item the nonlinear solve converged;
+          \item $\|\vect f(\vect x^*;I)\|$ is below tolerance;
+          \item eigenvalues use that same $\vect x^*$ and $I$;
+          \item refinement preserves the feature.
+        \end{itemize}
+      \end{block}
+      \begin{alertblock}{Status is not a metric}
+        ``Converged'' does not replace the residual value.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phase portraits test the dynamical interpretation}
+  \centering
+  \includegraphics[width=0.96\textwidth]{fhn-phase-portraits.pdf}
+  \vspace{-0.45em}
+
+  \small Matched comparison: same model, axes, initial states, solver settings,
+  and $\varepsilon=0.08$; only applied current $I$ changes.
+\end{frame}
+
+\begin{frame}{Notebook investigation: make the transition visible}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\textwidth}
+      \studenttask{Run matched trajectories at $I=0.0$, $0.5$, and $1.6$.
+      Continue equilibria in $I$, compute the maximum real eigenvalue at every
+      accepted point, and connect the branch prediction to the phase portrait.}
+    \column{0.40\textwidth}
+      \begin{tikzpicture}[node distance=4mm, every node/.style={align=center,font=\small}]
+        \node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!9] (run) {1. simulate};
+        \node[draw=DRAGGONGreen!80!black,rounded corners,fill=DRAGGONGreen!13,below=of run] (solve) {2. solve $\vect f=0$};
+        \node[draw=DRAGGONOrange,rounded corners,fill=DRAGGONOrange!13,below=of solve] (eig) {3. compute $\lambda(J)$};
+        \node[draw=DRAGGONDeepViolet,rounded corners,fill=DRAGGONViolet!9,below=of eig] (explain) {4. explain the link};
+        \draw[-stealth,thick] (run)--(solve);
+        \draw[-stealth,thick] (solve)--(eig);
+        \draw[-stealth,thick] (eig)--(explain);
+      \end{tikzpicture}
+      \begin{block}{Checkpoint}
+        Show one matched vertical slice before styling the whole branch.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Turn plots into a defensible scientific claim}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{exampleblock}{Supported}
+        For the same accepted equilibrium points, the maximum real Jacobian
+        eigenvalue becomes positive over an intermediate current interval;
+        matched simulations there show sustained oscillation after the transient.
+      \end{exampleblock}
+    \column{0.48\textwidth}
+      \begin{alertblock}{Not supported}
+        ``The neuron bifurcates because the time trace looks spiky.''
+
+        A time trace alone neither follows the equilibrium branch nor classifies
+        the transition.
+      \end{alertblock}
+  \end{columns}
+  \begin{block}{Exit ticket}
+    Sketch the branch, mark stable and unstable intervals, and write one sentence
+    stating which evidence supports each mark.
+  \end{block}
+\end{frame}
+
+\input{common/closing}
+\end{document}

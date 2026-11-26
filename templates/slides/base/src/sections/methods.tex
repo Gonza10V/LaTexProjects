@@ -1,0 +1,41 @@
+% Explain the mechanism with visible evidence.
+\section{Method}
+
+\begin{frame}{Keep the scientific content portable}
+  \centering
+  \begin{tikzpicture}[
+    node distance=1.1cm,
+    stage/.style={
+      draw=DRAGGONViolet,
+      rounded corners,
+      fill=DRAGGONViolet!8,
+      minimum width=2.5cm,
+      minimum height=0.85cm
+    },
+    flow/.style={->,very thick,draw=DRAGGONDeepViolet}
+  ]
+    \node[stage] (content) {Scientific content};
+    \node[stage,below=of content] (style) {Shared semantics};
+    \node[stage,below left=of style,xshift=-0.7cm] (paper) {Paper};
+    \node[stage,below right=of style,xshift=0.7cm] (slides) {Slides};
+    \draw[flow] (content) -- (style);
+    \draw[flow] (style) -- (paper);
+    \draw[flow] (style) -- (slides);
+  \end{tikzpicture}
+
+  \vspace{0.6em}
+  Typography and venue formatting remain replaceable layers.
+\end{frame}
+
+\begin{frame}{Use semantic mathematics and quantities}
+  Let $\vect{x}\in\mathbb{R}^{n}$ and estimate
+  \[
+    \hat{\vect{\theta}}
+    = \arg\min_{\vect{\theta}}
+      \sum_{i=1}^{n}
+      \left(y_i-f(\vect{x}_i;\vect{\theta})\right)^2.
+  \]
+
+  Report experimental conditions consistently, for example
+  \SI{10}{\micro\mole\per\liter} at \SI{37}{\degreeCelsius}.
+\end{frame}

@@ -1,0 +1,50 @@
+% Present evidence before interpretation.
+\section{Results}
+\label{sec:results}
+
+Begin results only after every reported function, objective, metric, and
+symbol has been defined in \cref{sec:mathematical-concepts}. Organize each
+subsection as claim, quantitative evidence, uncertainty, and the evaluation
+rule passed or failed. Do not redefine the model while interpreting its
+output.
+
+Use tables for values readers may need to recover exactly and figures for
+patterns. \Cref{fig:evidence-chain} records the intended evidence flow, while
+\cref{tab:example-results} demonstrates explicit uncertainty.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=1.5cm,
+    every node/.style={
+      draw=DRAGGONViolet,
+      rounded corners,
+      fill=DRAGGONViolet!7,
+      minimum width=2.4cm,
+      minimum height=0.8cm
+    },
+    every path/.style={->,thick,draw=DRAGGONDeepViolet}
+  ]
+    \node (data) {Data};
+    \node (analysis) [right=1.2cm of data] {Analysis};
+    \node (figure) [right=1.2cm of analysis] {Evidence};
+    \draw (data) -- (analysis);
+    \draw (analysis) -- (figure);
+  \end{tikzpicture}
+  \caption{A traceable scientific evidence chain.}
+  \label{fig:evidence-chain}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Example results with uncertainty.}
+  \label{tab:example-results}
+  \begin{tabular}{lrr}
+    \toprule
+    Condition & Mean & SD \\
+    \midrule
+    Control & 1.00 & 0.08 \\
+    Treatment & 1.42 & 0.11 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

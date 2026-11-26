@@ -1,0 +1,634 @@
+{
+  "schema_version": "2.0",
+  "sample_id": "broken_link",
+  "environment": {
+    "id": "shared_medium",
+    "genomic_network": {
+      "id": "distributed_ring",
+      "components": [
+        {
+          "id": "strain_1",
+          "genetic_network": {
+            "id": "inverter_1",
+            "components": [
+              {
+                "id": "input",
+                "name": "input",
+                "kind": "Chemical",
+                "count": 0.0,
+                "degradation_rate": 0.0,
+                "compartment": "intracellular",
+                "identity": "orthogonal_signal_3",
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": []
+              },
+              {
+                "id": "inverter",
+                "name": "inverter",
+                "kind": "DNA",
+                "count": 1.0,
+                "degradation_rate": 0.0,
+                "compartment": "intracellular",
+                "identity": null,
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": [
+                  {
+                    "id": "repression",
+                    "model": {
+                      "kind": "Hill",
+                      "parameters": {
+                        "basal": 2.0,
+                        "maximum": 0.002,
+                        "K": 2.0,
+                        "n": 3.0
+                      },
+                      "parameter_units": {
+                        "basal": "1/s",
+                        "maximum": "1/s",
+                        "K": "count",
+                        "n": "1"
+                      },
+                      "role": "template",
+                      "inputs": [
+                        "regulator"
+                      ],
+                      "outputs": [
+                        "product"
+                      ],
+                      "input_types": {
+                        "regulator": [
+                          "MolecularComponent"
+                        ]
+                      },
+                      "output_types": {
+                        "product": [
+                          "RNA",
+                          "Pro"
+                        ]
+                      },
+                      "assumptions": [
+                        "Implicit buffered expression precursors; rate per template copy."
+                      ],
+                      "capabilities": [
+                        "ODE",
+                        "SSA",
+                        "SBML"
+                      ],
+                      "observation": false
+                    },
+                    "inputs": {
+                      "regulator": "input"
+                    },
+                    "outputs": {
+                      "product": "synthase"
+                    },
+                    "provenance": {}
+                  }
+                ],
+                "replicon": null
+              },
+              {
+                "id": "output",
+                "name": "output",
+                "kind": "Chemical",
+                "count": 0.0,
+                "degradation_rate": 0.0,
+                "compartment": "intracellular",
+                "identity": "orthogonal_signal_1",
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": []
+              },
+              {
+                "id": "synthase",
+                "name": "synthase",
+                "kind": "Pro",
+                "count": 0.0,
+                "degradation_rate": 0.02,
+                "compartment": "intracellular",
+                "identity": null,
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": [
+                  {
+                    "id": "signal_synthesis",
+                    "model": {
+                      "kind": "EnzymeProduction",
+                      "parameters": {
+                        "rate": 1.0
+                      },
+                      "parameter_units": {
+                        "rate": "1/s"
+                      },
+                      "role": "catalyst",
+                      "inputs": [],
+                      "outputs": [
+                        "product"
+                      ],
+                      "input_types": {},
+                      "output_types": {
+                        "product": [
+                          "MolecularComponent"
+                        ]
+                      },
+                      "assumptions": [
+                        "Buffered, nonlimiting precursor; no precursor depletion is modeled."
+                      ],
+                      "capabilities": [
+                        "ODE",
+                        "SSA",
+                        "SBML"
+                      ],
+                      "observation": false
+                    },
+                    "inputs": {},
+                    "outputs": {
+                      "product": "output"
+                    },
+                    "provenance": {}
+                  }
+                ]
+              }
+            ],
+            "provenance": {
+              "assumptions": [
+                "Unfitted abstract orthogonal signals with effective repression responses.",
+                "Homogeneous populations; no single-cell synchronization claim; buffered precursors."
+              ]
+            }
+          },
+          "genome": {},
+          "chassis": {
+            "name": "unspecified",
+            "metabolism": {
+              "growth": {
+                "kind": "NoGrowth"
+              },
+              "expression_capacity": 1.0
+            },
+            "cell_volume": 1e-15,
+            "mass_per_cell": null
+          },
+          "removal_rate": 0.0,
+          "provenance": {},
+          "interfaces": {
+            "input": {
+              "port": "sense",
+              "rate": 0.0,
+              "kind": "sensing"
+            },
+            "output": {
+              "port": "send",
+              "rate": 1.0,
+              "kind": "secretion"
+            }
+          },
+          "functions": []
+        },
+        {
+          "id": "strain_2",
+          "genetic_network": {
+            "id": "inverter_2",
+            "components": [
+              {
+                "id": "input",
+                "name": "input",
+                "kind": "Chemical",
+                "count": 0.0,
+                "degradation_rate": 0.0,
+                "compartment": "intracellular",
+                "identity": "orthogonal_signal_1",
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": []
+              },
+              {
+                "id": "inverter",
+                "name": "inverter",
+                "kind": "DNA",
+                "count": 1.0,
+                "degradation_rate": 0.0,
+                "compartment": "intracellular",
+                "identity": null,
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": [
+                  {
+                    "id": "repression",
+                    "model": {
+                      "kind": "Hill",
+                      "parameters": {
+                        "basal": 2.0,
+                        "maximum": 0.002,
+                        "K": 2.0,
+                        "n": 3.0
+                      },
+                      "parameter_units": {
+                        "basal": "1/s",
+                        "maximum": "1/s",
+                        "K": "count",
+                        "n": "1"
+                      },
+                      "role": "template",
+                      "inputs": [
+                        "regulator"
+                      ],
+                      "outputs": [
+                        "product"
+                      ],
+                      "input_types": {
+                        "regulator": [
+                          "MolecularComponent"
+                        ]
+                      },
+                      "output_types": {
+                        "product": [
+                          "RNA",
+                          "Pro"
+                        ]
+                      },
+                      "assumptions": [
+                        "Implicit buffered expression precursors; rate per template copy."
+                      ],
+                      "capabilities": [
+                        "ODE",
+                        "SSA",
+                        "SBML"
+                      ],
+                      "observation": false
+                    },
+                    "inputs": {
+                      "regulator": "input"
+                    },
+                    "outputs": {
+                      "product": "synthase"
+                    },
+                    "provenance": {}
+                  }
+                ],
+                "replicon": null
+              },
+              {
+                "id": "output",
+                "name": "output",
+                "kind": "Chemical",
+                "count": 0.0,
+                "degradation_rate": 0.0,
+                "compartment": "intracellular",
+                "identity": "orthogonal_signal_2",
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": []
+              },
+              {
+                "id": "synthase",
+                "name": "synthase",
+                "kind": "Pro",
+                "count": 0.0,
+                "degradation_rate": 0.02,
+                "compartment": "intracellular",
+                "identity": null,
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": [
+                  {
+                    "id": "signal_synthesis",
+                    "model": {
+                      "kind": "EnzymeProduction",
+                      "parameters": {
+                        "rate": 1.0
+                      },
+                      "parameter_units": {
+                        "rate": "1/s"
+                      },
+                      "role": "catalyst",
+                      "inputs": [],
+                      "outputs": [
+                        "product"
+                      ],
+                      "input_types": {},
+                      "output_types": {
+                        "product": [
+                          "MolecularComponent"
+                        ]
+                      },
+                      "assumptions": [
+                        "Buffered, nonlimiting precursor; no precursor depletion is modeled."
+                      ],
+                      "capabilities": [
+                        "ODE",
+                        "SSA",
+                        "SBML"
+                      ],
+                      "observation": false
+                    },
+                    "inputs": {},
+                    "outputs": {
+                      "product": "output"
+                    },
+                    "provenance": {}
+                  }
+                ]
+              }
+            ],
+            "provenance": {
+              "assumptions": [
+                "Unfitted abstract orthogonal signals with effective repression responses.",
+                "Homogeneous populations; no single-cell synchronization claim; buffered precursors."
+              ]
+            }
+          },
+          "genome": {},
+          "chassis": {
+            "name": "unspecified",
+            "metabolism": {
+              "growth": {
+                "kind": "NoGrowth"
+              },
+              "expression_capacity": 1.0
+            },
+            "cell_volume": 1e-15,
+            "mass_per_cell": null
+          },
+          "removal_rate": 0.0,
+          "provenance": {},
+          "interfaces": {
+            "input": {
+              "port": "sense",
+              "rate": 0.0,
+              "kind": "sensing"
+            },
+            "output": {
+              "port": "send",
+              "rate": 1.0,
+              "kind": "secretion"
+            }
+          },
+          "functions": []
+        },
+        {
+          "id": "strain_3",
+          "genetic_network": {
+            "id": "inverter_3",
+            "components": [
+              {
+                "id": "input",
+                "name": "input",
+                "kind": "Chemical",
+                "count": 0.0,
+                "degradation_rate": 0.0,
+                "compartment": "intracellular",
+                "identity": "orthogonal_signal_2",
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": []
+              },
+              {
+                "id": "inverter",
+                "name": "inverter",
+                "kind": "DNA",
+                "count": 1.0,
+                "degradation_rate": 0.0,
+                "compartment": "intracellular",
+                "identity": null,
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": [
+                  {
+                    "id": "repression",
+                    "model": {
+                      "kind": "Hill",
+                      "parameters": {
+                        "basal": 2.0,
+                        "maximum": 0.002,
+                        "K": 2.0,
+                        "n": 3.0
+                      },
+                      "parameter_units": {
+                        "basal": "1/s",
+                        "maximum": "1/s",
+                        "K": "count",
+                        "n": "1"
+                      },
+                      "role": "template",
+                      "inputs": [
+                        "regulator"
+                      ],
+                      "outputs": [
+                        "product"
+                      ],
+                      "input_types": {
+                        "regulator": [
+                          "MolecularComponent"
+                        ]
+                      },
+                      "output_types": {
+                        "product": [
+                          "RNA",
+                          "Pro"
+                        ]
+                      },
+                      "assumptions": [
+                        "Implicit buffered expression precursors; rate per template copy."
+                      ],
+                      "capabilities": [
+                        "ODE",
+                        "SSA",
+                        "SBML"
+                      ],
+                      "observation": false
+                    },
+                    "inputs": {
+                      "regulator": "input"
+                    },
+                    "outputs": {
+                      "product": "synthase"
+                    },
+                    "provenance": {}
+                  }
+                ],
+                "replicon": null
+              },
+              {
+                "id": "output",
+                "name": "output",
+                "kind": "Chemical",
+                "count": 0.0,
+                "degradation_rate": 0.0,
+                "compartment": "intracellular",
+                "identity": "orthogonal_signal_3",
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": []
+              },
+              {
+                "id": "synthase",
+                "name": "synthase",
+                "kind": "Pro",
+                "count": 0.0,
+                "degradation_rate": 0.02,
+                "compartment": "intracellular",
+                "identity": null,
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": [
+                  {
+                    "id": "signal_synthesis",
+                    "model": {
+                      "kind": "EnzymeProduction",
+                      "parameters": {
+                        "rate": 1.0
+                      },
+                      "parameter_units": {
+                        "rate": "1/s"
+                      },
+                      "role": "catalyst",
+                      "inputs": [],
+                      "outputs": [
+                        "product"
+                      ],
+                      "input_types": {},
+                      "output_types": {
+                        "product": [
+                          "MolecularComponent"
+                        ]
+                      },
+                      "assumptions": [
+                        "Buffered, nonlimiting precursor; no precursor depletion is modeled."
+                      ],
+                      "capabilities": [
+                        "ODE",
+                        "SSA",
+                        "SBML"
+                      ],
+                      "observation": false
+                    },
+                    "inputs": {},
+                    "outputs": {
+                      "product": "output"
+                    },
+                    "provenance": {}
+                  }
+                ]
+              }
+            ],
+            "provenance": {
+              "assumptions": [
+                "Unfitted abstract orthogonal signals with effective repression responses.",
+                "Homogeneous populations; no single-cell synchronization claim; buffered precursors."
+              ]
+            }
+          },
+          "genome": {},
+          "chassis": {
+            "name": "unspecified",
+            "metabolism": {
+              "growth": {
+                "kind": "NoGrowth"
+              },
+              "expression_capacity": 1.0
+            },
+            "cell_volume": 1e-15,
+            "mass_per_cell": null
+          },
+          "removal_rate": 0.0,
+          "provenance": {},
+          "interfaces": {
+            "input": {
+              "port": "sense",
+              "rate": 0.0,
+              "kind": "sensing"
+            },
+            "output": {
+              "port": "send",
+              "rate": 1.0,
+              "kind": "secretion"
+            }
+          },
+          "functions": []
+        }
+      ]
+    },
+    "components": [
+      {
+        "id": "signal_1",
+        "name": "signal_1",
+        "kind": "Chemical",
+        "count": 0.0,
+        "degradation_rate": 0.0,
+        "compartment": "extracellular",
+        "identity": "orthogonal_signal_1",
+        "sbol_reference": null,
+        "provenance": {},
+        "functions": []
+      },
+      {
+        "id": "signal_2",
+        "name": "signal_2",
+        "kind": "Chemical",
+        "count": 0.0,
+        "degradation_rate": 0.0,
+        "compartment": "extracellular",
+        "identity": "orthogonal_signal_2",
+        "sbol_reference": null,
+        "provenance": {},
+        "functions": []
+      },
+      {
+        "id": "signal_3",
+        "name": "signal_3",
+        "kind": "Chemical",
+        "count": 0.0,
+        "degradation_rate": 0.0,
+        "compartment": "extracellular",
+        "identity": "orthogonal_signal_3",
+        "sbol_reference": null,
+        "provenance": {},
+        "functions": []
+      }
+    ],
+    "volume": 1e-10,
+    "flow": 5e-12,
+    "medium": {
+      "name": "unspecified",
+      "initial": {}
+    },
+    "interfaces": {
+      "strain_1/send": "signal_1",
+      "strain_1/sense": "signal_3",
+      "strain_2/send": "signal_2",
+      "strain_2/sense": "signal_1",
+      "strain_3/send": "signal_3",
+      "strain_3/sense": "signal_2"
+    },
+    "feeds": {},
+    "sinks": {},
+    "clamps": {}
+  },
+  "conditions": {
+    "populations": {
+      "strain_1": 1000,
+      "strain_2": 1000,
+      "strain_3": 1000
+    },
+    "biomass": {},
+    "intracellular": {
+      "strain_1": {
+        "synthase": 80
+      },
+      "strain_2": {
+        "synthase": 1
+      },
+      "strain_3": {
+        "synthase": 1
+      }
+    },
+    "extracellular": {},
+    "parameters": {
+      "strain/strain_1/interface/send/rate": 0
+    }
+  },
+  "interventions": []
+}

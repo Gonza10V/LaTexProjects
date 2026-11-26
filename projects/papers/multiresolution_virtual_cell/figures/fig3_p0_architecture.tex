@@ -1,0 +1,23 @@
+\begin{tikzpicture}[node distance=6mm and 8mm,scale=.82,transform shape]
+\node[drnode,text width=28mm] (input) {Matched input\\target $p$ + context $c$};
+\node[drmech,text width=30mm,above right=7mm and 11mm of input] (intervention) {Persistent CRISPRi\\$u_{p,\kappa}=-\kappa e_p$};
+\node[drmech,text width=33mm,right=of intervention] (prop) {$K$-step signed propagation\\immutable signs + shared gate};
+\node[drprog,text width=34mm,right=of prop] (program) {Fixed $B_f$ projections\\PROGENy $\mid$ CollecTRI $\mid$ Reactome};
+\node[dremp,text width=30mm,below right=7mm and 11mm of input] (source) {Observed source-context\\program effects};
+\node[dremp,text width=33mm,right=of source] (weight) {Hard QC + similarity\\variance + heterogeneity};
+\node[dremp,text width=34mm,right=of weight] (emp) {$\widehat y^{EMP}$\\EMP-E2-R2};
+\node[drprog,text width=29mm,right=10mm of program] (eval) {Matched held-out\\program evaluation};
+\node[drnode,text width=29mm,below=7mm of eval] (fusion) {FUS-F0\\convex fusion};
+\draw[drarrow] (input) -- (intervention);
+\draw[drarrow] (intervention) -- (prop);
+\draw[drarrowgreen] (prop) -- (program);
+\draw[drarrowteal] (input) -- (source);
+\draw[drarrowteal] (source) -- (weight);
+\draw[drarrowteal] (weight) -- (emp);
+\draw[drarrowgreen] (program) -- node[above,font=\scriptsize] {$\widehat y^{MECH}$} (eval);
+\draw[drarrowteal] (emp) -- (eval);
+\draw[drarrow] (program) |- (fusion);
+\draw[drarrowteal] (emp) |- (fusion);
+\draw[drarrowgreen] (fusion) -- (eval);
+\end{tikzpicture}
+

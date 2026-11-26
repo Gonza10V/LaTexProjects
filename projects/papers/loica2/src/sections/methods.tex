@@ -1,0 +1,30 @@
+\section{Methods and reproducibility}
+\subsection{Source review and evidence selection}
+We inspected the local working tree of the DRAGGON-Lab LOICA repository, its model contract, delivery boundaries, migration guide, implementation, and tests. The baseline commit is recorded in the source manifest together with working-tree status, per-file SHA-256 hashes, package versions, and a source-archive checksum. The archive includes the reviewed source, tests, documentation, examples, project metadata, and development lock. Because the working tree contains later edits, the commit alone is insufficient to reproduce this paper.
+
+The historical comparison uses the preserved \api{loica.legacy} source in that snapshot; the original publication supplies historical context \cite{vidal2022}. We selected primary sources for the original abstraction and official standards specifications for interchange terminology. This is a targeted technical review, not a systematic survey of genetic design tools. An accompanying claim-to-evidence map links manuscript statements to source locations or generated artifacts. No comparison with an unexecuted external design platform is presented as an empirical result.
+
+\subsection{Numerical protocols}
+The protocol was written before running the manuscript experiments. Computation uses double-precision arrays and the existing LOICA environment; exact package versions are retained in \api{source-manifest.json}. Production--decay uses 201 evenly spaced observations on $[0,100]$ s, with relative tolerances $10^{-5}$, $10^{-7}$, and $10^{-9}$ and absolute tolerances 100 times smaller. Maximum analytical error is measured in molecules/cell, and a dimensionless error divided by 50 is retained in the data. The finest setting was required to achieve error below $10^{-5}$ molecules/cell for each method.
+
+The closed transport experiment uses the same time interval and observation grid, with relative tolerance $10^{-9}$ and absolute tolerance $10^{-11}$. Its prespecified relative conservation bound is $10^{-7}$. RoadRunner executes the production model on the same grid, with relative tolerance $10^{-10}$ and absolute tolerance $10^{-12}$, against an analytical-error target below $10^{-5}$ molecules/cell. The community example uses 401 observations on $[0,2000]$ s, relative tolerance $10^{-8}$, and absolute tolerance $10^{-10}$. Solver maximum step is unbounded in these adaptive integrations. No fitting, added measurement noise, or smoothing is applied. The community solver difference is reported descriptively, without a post hoc pass threshold.
+
+The source's selected regression tests were executed separately from the manuscript experiment script. CSV trajectories, resolved native projects, run records, generated figure files, numerical summaries, and execution logs accompany the document. Random assay run identifiers are excluded from repeatability comparisons; all measurement identities other than the deliberately different assay labels are preserved. Stochastic behavior is covered by selected regression tests, but no new stochastic ensemble experiment is claimed here.
+
+\subsection{Minimal reusable experiment}
+The following executable pattern constructs the production model while keeping the sample initial state distinct from the component default:
+\begin{lstlisting}[language=Python]
+import loica as lc
+p = lc.Pro("P", degradation_rate=0.1)
+d = lc.DNA("D")
+d.add_function(lc.Function(
+    "expression", lc.Constitutive(5), outputs={"product": p}))
+network = lc.GeneticNetwork("reporter", [d, p])
+strain = lc.Strain("cell", genetic_network=network)
+sample = lc.Sample.from_strain("low", strain, intracellular={p: 10})
+assay = lc.Assay("reporter", samples=[sample],
+                simulation=lc.Simulation([0, 10, 100], method="BDF"))
+measurements = assay.run()
+assay.last_run.save("run.json")
+\end{lstlisting}
+The full reproduction script supplies the complete grids, tolerances, analytical references, export comparison, and figure generation. Installation should use the archived alpha source and its lock; installing an unspecified package named \api{loica} does not identify this working-tree implementation.

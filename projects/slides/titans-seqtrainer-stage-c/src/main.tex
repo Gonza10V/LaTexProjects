@@ -1,0 +1,29 @@
+% Canonical DRAGGON presentation entry point. Add `handout` for print output.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[english]{babel}
+\usetheme{DRAGGON}
+\graphicspath{{../figures/generated/}}
+\usepackage[
+  backend=biber,
+  style=numeric-comp,
+  sorting=none
+]{biblatex}
+\addbibresource{bib/references.bib}
+
+\input{metadata}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\input{sections/motivation}
+\input{sections/methods}
+\input{sections/mathematics}
+\input{sections/results}
+\input{sections/conclusions}
+\input{sections/backup}
+
+\end{document}

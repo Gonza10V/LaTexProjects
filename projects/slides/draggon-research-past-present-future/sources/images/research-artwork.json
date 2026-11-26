@@ -1,0 +1,268 @@
+{
+  "patterns-paper.png": {
+    "source": "/Users/gonzalovidal/Gonzalo/Postdoc CU/Webpage/spatiotemporal_patterns.png",
+    "sha256": "206adbba56d6288292cdb50adbf4a1680f21add68b97360e564e88b0a0de6c98",
+    "modification": "copied unchanged",
+    "status": "author-supplied figure asset; associated paper or thesis identified in slide caption"
+  },
+  "rates-paper.png": {
+    "source": "/Users/gonzalovidal/Gonzalo/PhD CS NU/Thesis manuscript/Chapter5inverse/Figures/expression_comparisson.png",
+    "sha256": "bf01a8553c1a494e7cc4f28552aa648f5488d7c8d39e33e47571bd86ce51076b",
+    "modification": "copied unchanged",
+    "status": "author-supplied figure asset; associated paper or thesis identified in slide caption"
+  },
+  "loica-paper.png": {
+    "source": "/Users/gonzalovidal/Gonzalo/PhD CS NU/Thesis manuscript/Chapter3loica/Figures/objects_relation2.png",
+    "sha256": "b58c57e4e1f35ceebba3aaf682454931d110688a65c9faee2761fea70da1f820",
+    "modification": "copied unchanged",
+    "status": "author-supplied figure asset; associated paper or thesis identified in slide caption"
+  },
+  "dbtl-thesis.png": {
+    "source": "/Users/gonzalovidal/Gonzalo/PhD CS NU/Thesis manuscript/Main workflow.png",
+    "sha256": "3ec6e9218268bb49b669d08edbc5fdb26dc20130b06416e46728271252f1830c",
+    "modification": "copied unchanged",
+    "status": "author-supplied figure asset; associated paper or thesis identified in slide caption"
+  },
+  "loica-logo.png": {
+    "source": "/Users/gonzalovidal/Gonzalo/Postdoc CU/Webpage/loica/featured.png",
+    "sha256": "8210d0901e875fe5425cdaf053234c73dc02989fea50a731bd7fba4ef39ed2ab",
+    "modification": "copied unchanged",
+    "status": "author-supplied figure asset; associated paper or thesis identified in slide caption"
+  },
+  "flapjack-logo.png": {
+    "source": "/Users/gonzalovidal/Gonzalo/Postdoc CU/Webpage/flapjack/featured.png",
+    "sha256": "9dd02238f5697a72e327bc8abb52f297d0038aa3308cbebd1f83bbdb8fd26962",
+    "modification": "copied unchanged",
+    "status": "author-supplied figure asset; associated paper or thesis identified in slide caption"
+  },
+  "rates-growth.png": {
+    "source": "/Users/gonzalovidal/Gonzalo/PhD CS NU/Thesis manuscript/Chapter5inverse/Figures/growth_comparisson.png",
+    "sha256": "91a3500d2f2102042e46275af1cb664f566e80c4d4fbbb23d9c4be1ccd12b030",
+    "modification": "copied unchanged",
+    "publication": "10.1093/synbio/ysac020"
+  },
+  "loica-design-full.png": {
+    "source": "/Users/gonzalovidal/Gonzalo/PhD CS NU/Thesis manuscript/Chapter3loica/Figures/tigges_design (2).png",
+    "sha256": "767f6ccbed671afa0d20f97948151f56c59fe53fcd5472d9869d3e6ae3ef8bcd",
+    "modification": "copied unchanged",
+    "publication": "10.1021/acssynbio.1c00603"
+  },
+  "loica-simulations.png": {
+    "source": "/Users/gonzalovidal/Gonzalo/PhD CS NU/Thesis manuscript/Chapter3loica/Figures/sim_data (1).png",
+    "sha256": "fac77ebf309bf066674cadac29b8365a062b8433140cf310edb170e598a22e99",
+    "modification": "copied unchanged",
+    "publication": "10.1021/acssynbio.1c00603"
+  },
+  "loica-code-ab.png": {
+    "source": "loica-design-full.png",
+    "crop_pixels": [
+      0,
+      0,
+      1950,
+      1459
+    ],
+    "source_size": [
+      1950,
+      2515
+    ],
+    "sha256": "2b267253891a2ef79db9648cc9022d5987f884edfd12ed0736236088327bd8c9",
+    "modification": "panel crop; no data alterations"
+  },
+  "loica-network-c.png": {
+    "source": "loica-design-full.png",
+    "crop_pixels": [
+      0,
+      1459,
+      829,
+      2515
+    ],
+    "source_size": [
+      1950,
+      2515
+    ],
+    "sha256": "cc328cb13da650abe26c2dfc1b32bb642d9fac0e7baf9bf552ffe4227faf5525",
+    "modification": "panel crop; no data alterations"
+  },
+  "loica-network-d.png": {
+    "source": "loica-design-full.png",
+    "crop_pixels": [
+      829,
+      1459,
+      1950,
+      2515
+    ],
+    "source_size": [
+      1950,
+      2515
+    ],
+    "sha256": "178d9365e1ff4ccf77772efc84d2a55d2dd6ecf0c05675b13ffa76332d964768",
+    "modification": "panel crop; no data alterations"
+  },
+  "charmme-team.jpeg": {
+    "source": "/Users/gonzalovidal/Gonzalo/Postdoc CU/Army/IMG_5950 (1).jpeg",
+    "sha256": "3f07d9fe3d4039c8efcccab92752b34f59b99c9323b52b7c207a775ff3f61eb7",
+    "modification": "copied unchanged; full image displayed with original aspect ratio",
+    "status": "presenter-supplied photograph, explicitly requested for the CHARMME slide; individual identities not inferred"
+  },
+  "loica-bird.png": {
+    "source": "/Users/gonzalovidal/Library/CloudStorage/GoogleDrive-gvidal1011@gmail.com/My Drive/gsvidal@uc.cl 2022-09-29 18:43/LOICA_logo.png",
+    "sha256": "21a75ea65f428a3747b4add474a38981a68221c2c38a4ea240166471569cf7d3",
+    "modification": "copied unchanged; natural aspect ratio and transparency retained",
+    "status": "presenter-supplied project logo"
+  },
+  "fenix-bird.png": {
+    "source": "/Users/gonzalovidal/Downloads/FENIX_logo.png",
+    "sha256": "13c55cffc7b0c25d5742d139a74dd20c889992872e23ed7ba5965b253264f50b",
+    "modification": "copied unchanged; natural aspect ratio and transparency retained",
+    "status": "presenter-supplied project logo"
+  },
+  "ebugs-fig4-ag.pdf": {
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      52,
+      528,
+      311
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector bounding crop; native TeX L-shaped clipping in ebugs-fig4-ag.tex omits i/j",
+    "sha256": "90cb4a19e38120edcb3afa8f20599a4223eba36125042e8f105816a43e3e72d7"
+  },
+  "ebugs-fig4-ad.pdf": {
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      52,
+      528,
+      101
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "2c2085831f076bbd811cabeb1ae89016a2430fe70e4884ed8e590eb5f0ca6174"
+  },
+  "ebugs-fig4-ef.pdf": {
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      153,
+      528,
+      100
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "3aa2e15de1cf10b219f6ecc233cb900e21ff4323ae670c44306f736c77591ec4"
+  },
+  "ebugs-fig4-g.pdf": {
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      255,
+      132,
+      108
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "b5e87130b79913aa34c48755ce5219a94ecf8971b1ef838a59f28f50641cb607"
+  },
+  "ebugs-fig4-h.pdf": {
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      363,
+      528,
+      202
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "16c6a80c13675037502bc65cc486963328cf17ee741f28d13357eeb64f13da59"
+  },
+  "ebugs-fig4-ij.pdf": {
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      171,
+      254,
+      195,
+      109
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "1df37e0e9e13aa97493dca64ef1bc7f0825179917dbc23b9b57cecaaefd48774"
+  },
+  "ebugs-fig4-af.pdf": {
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      52,
+      528,
+      201
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "f1e8c88f3b6f919cf80504e1e4f09a3942d536ff4c3f91c68243ff2f8174edf3"
+  },
+  "simbol-figure2.pdf": {
+    "source": "/Users/gonzalovidal/Downloads/SimBOL.pdf",
+    "source_sha256": "c10d3d57646fd3a889a1d24f1a0167b4e92e64548fd60ed5aaecb48ada6eaa00",
+    "pdf_page": 14,
+    "figure": 2,
+    "crop_top_left_pdf_points": [
+      56,
+      69,
+      484,
+      389
+    ],
+    "page_height_points": 841.89,
+    "modification": "vector crop; four panels retained, caption omitted; annotations/bookmarks discarded",
+    "sha256": "6962c168a35bbd65d10d1e564849772fb1b447ca80f0e2db4e3ce1aa2a0863f8",
+    "status": "presenter-supplied manuscript figure; publication date/journal not specified in supplied PDF"
+  },
+  "sbol-visual-drawing.png": {
+    "source": "/Users/gonzalovidal/Downloads/sb5c00417_0002.png",
+    "sha256": "4afebdbddd502083f53d849d70590b35b98a7991ec130a4b9b4ea25bb5adee02",
+    "modification": "copied unchanged; full image and original aspect ratio retained",
+    "doi": "10.1021/acssynbio.5c00417",
+    "figure": 2,
+    "status": "presenter-supplied published figure; caption verified against the primary paper"
+  },
+  "sbol-visual-adoption.png": {
+    "source": "/Users/gonzalovidal/Downloads/sb5c00417_0006.png",
+    "sha256": "2258fb9e22c5667e0b5b4dd69f10ec3fef6eb328b8cd03f65ba9269f581168c2",
+    "modification": "copied unchanged; full image and original aspect ratio retained",
+    "doi": "10.1021/acssynbio.5c00417",
+    "figure": 5,
+    "status": "presenter-supplied published figure; caption verified against the primary paper"
+  },
+  "fenix-logotype.png": {
+    "source": "/Users/gonzalovidal/Downloads/Phoenix FENIX Gradient Logo.png",
+    "sha256": "3abb4d1c4585d6130af2894ab48cdd18510601a1e6cdaf8f2b3f93bc8dd32ff2",
+    "modification": "copied unchanged; full logotype displayed with original proportions",
+    "status": "presenter-supplied replacement FENIX logotype"
+  },
+  "fenix-transparent-logotype.png": {
+    "source": "/Users/gonzalovidal/Downloads/Transparent FENIX Phoenix Logo.png",
+    "sha256": "484148b76c5797a6091580279f4ea81ecc47b5ab8e46a77dc48a23787cbd084d",
+    "modification": "copied unchanged; transparency retained; placed at 1.94 cm image height in a shared 1.95 cm logo slot to match the visible height of the LOICA bird (1.8 cm image height)",
+    "status": "latest presenter-supplied replacement FENIX logotype"
+  }
+}

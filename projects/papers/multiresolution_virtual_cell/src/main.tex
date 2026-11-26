@@ -1,0 +1,39 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{draggonpaper}
+\graphicspath{{../figures/generated/}{../figures/}}
+
+\input{metadata}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+\begin{center}
+\color{DraggonOrange}\rule{0.82\linewidth}{1.2pt}
+\end{center}
+
+\begin{abstract}
+\noindent\colorbox{DraggonLight}{\begin{minipage}{0.96\linewidth}\small
+Predicting the response of a previously unperturbed cellular context to a genetic intervention is a practical test for virtual-cell models. Existing work supplies empirical transfer, graph priors, cellular-context representations, multimodal target representations, and generative models of heterogeneous outcomes, but these ingredients are often optimized together. We propose a genome-wide multiresolution representation that separates curated mechanistic evidence, empirical perturbation total effects, functional biological programs, learned context dependence, and phenotype or single-cell emission models. The long-term representation spans DNA, RNA, protein, functional-module, and phenotype nodes with explicit relation types. Its first experiment, P0, is deliberately narrower: persistent CRISPR interference is propagated through a signed causal-prior gene graph and read through fixed PROGENy, CollecTRI, and Reactome program maps. A shared low-capacity gate may adjust relation strength by context but cannot change curated signs or learn gene- or edge-identity embeddings. P0 is compared with reliability-weighted empirical cross-context transfer under nested leave-one-canonical-context-out validation, target-level zero-shot removal, mechanistic-coverage strata, and biologically randomized graph controls. The formulation guarantees sign preservation, bounded scalar propagation, persistent intervention, and convex empirical and fused predictions, but makes no claim of predictive improvement. P0 tests whether restricted signed activity flow adds reproducible information beyond strong empirical transfer.
+\end{minipage}}
+\end{abstract}
+
+\noindent\textbf{Keywords:} virtual cell; CRISPRi; perturbation prediction; causal-prior graph; context generalization; functional programs; multiresolution modeling
+
+\conceptnote{This is not a completed-results manuscript. Established literature, repository observations, architectural hypotheses, proposed experiments, and future work are labeled separately.}
+
+\input{sections/introduction}
+\input{sections/design}
+\input{sections/representation}
+\input{sections/mathematics}
+\input{sections/experiment}
+\input{sections/interpretation}
+\input{sections/roadmap}
+\input{sections/discussion}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+\appendix
+\input{sections/appendices}
+\input{sections/references}
+
+\end{document}

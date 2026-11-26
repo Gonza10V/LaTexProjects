@@ -1,0 +1,40 @@
+% EPSRC New Investigator Award one-page concept note.
+\documentclass[10pt]{article}
+
+\usepackage[a4paper,top=12mm,bottom=12mm,left=16mm,right=16mm]{geometry}
+\usepackage[english]{babel}
+\usepackage{draggonlab}
+\usepackage[
+  colorlinks=true,
+  linkcolor=DRAGGONDeepViolet,
+  urlcolor=DRAGGONDeepViolet
+]{hyperref}
+
+\input{metadata}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\pagestyle{empty}
+
+\newcommand{\conceptbody}{\fontsize{9.5}{11.1}\selectfont}
+
+\begin{document}
+\conceptbody
+
+\begin{center}
+  {\color{DRAGGONDeepViolet}\bfseries\fontsize{17}{18.5}\selectfont
+    \ProjectTitle\par}
+  \vspace{2pt}
+  {\large\bfseries \ProjectSubtitle\par}
+  \vspace{2pt}
+  {\small\color{DRAGGONMuted}\GrantScheme\enspace\textbullet\enspace
+    One-page concept note}
+\end{center}
+
+\vspace{1pt}
+{\color{DRAGGONGreen}\rule{\textwidth}{1.1pt}}
+\vspace{1pt}
+
+\input{sections/concept-note}
+
+\end{document}

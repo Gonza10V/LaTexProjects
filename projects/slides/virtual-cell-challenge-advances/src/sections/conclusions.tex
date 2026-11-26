@@ -1,0 +1,72 @@
+\section{Future work}
+
+\begin{frame}{The most promising experiments target transfer, priors, and distributions}
+  \scriptsize
+  \begin{tabular}{@{}L{0.25\textwidth}L{0.45\textwidth}L{0.22\textwidth}@{}}
+    \toprule
+    \textbf{Area} & \textbf{Matched experiment} & \textbf{Promotion criterion} \\
+    \midrule
+    Context transfer & Empirical anchor vs bounded residual, same folds and emission & Better across several contexts \\
+    Teacher distillation & Student alone vs teacher vs distilled student, same training corpus & Better held-out transfer / cost \\
+    Regulatory priors & Protein vs protein+graph vs protein+graph+AlphaGenome & Incremental held-out gain \\
+    Population modeling & Deterministic delta + resampling vs residual flow & Better distribution metrics without mean loss \\
+    Regulatory latent & Capacity-matched RNA model vs modality-dropout latent & Better RNA-only inference \\
+    Long-context memory & Parameter-matched Transformer vs Titans Memory as Context & Better held-out transfer with active memory \\
+    Robust ensemble & Best expert vs context-out-of-fold gate & Better worst official component \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.45em}
+  Each row compares the same construct, split, gene axis, output units, and evidence type.
+\end{frame}
+
+\begin{frame}{Future architecture exploration: Titans neural memory}
+  \scriptsize
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Proposed Memory-as-Context model}
+        \begin{enumerate}
+          \item Tokenize control-population summaries, target identity, protein,
+            pathway, and regulatory features.
+          \item Combine local self-attention, persistent learned tokens, and a
+            neural long-term memory updated by surprise.
+          \item Decode a perturbation effect and use the existing emitter to
+            produce 400 raw-count cells.
+        \end{enumerate}
+      \end{block}
+      Slow parameters learn across source episodes; fast memory adapts within an
+      episode and is reset between cell contexts\textsuperscript{[7]}.
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{alertblock}{Leakage boundary}
+        At validation or final inference, fast memory may write from controls and
+        permissible priors only---never from withheld perturbation responses.
+      \end{alertblock}
+      \begin{exampleblock}{Matched decision gate}
+        Compare a parameter-matched Transformer and Titans model using the same
+        tokens, source corpus, outer context folds, effect target, cell emitter,
+        and official metrics. Add a frozen-memory ablation to test whether the
+        memory itself contributes.
+      \end{exampleblock}
+      \textbf{Status: proposed; not yet implemented.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Immediate path to a defensible submission}
+  \begin{enumerate}
+    \item Ingest VCC 2025 and high-quality public CRISPRi datasets with full provenance.
+    \item Establish no-change, global-response, and empirical-transfer baselines in real outer folds.
+    \item Promote one learned residual only after it clears the matched decision gate.
+    \item Add teacher, graph, flow, Titans, and ensemble components as controlled ablations.
+    \item Refit on all permissible source contexts; freeze before final D/E/F inference.
+    \item Generate 360,000 validation cells, run local schema checks and official dry-run packaging, then submit.
+  \end{enumerate}
+
+  \vspace{0.45em}
+  \begin{alertblock}{Take-home message}
+    The end-to-end research system is in place. The next milestone is not more
+    architecture---it is matched, real-data evidence that context adaptation
+    improves over transparent baselines.
+  \end{alertblock}
+\end{frame}

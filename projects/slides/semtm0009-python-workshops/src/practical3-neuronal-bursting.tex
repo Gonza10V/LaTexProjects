@@ -1,0 +1,181 @@
+\ifdefined\HANDOUT
+  \documentclass[aspectratio=169,11pt,handout]{beamer}
+\else
+  \documentclass[aspectratio=169,11pt]{beamer}
+\fi
+\input{common/preamble}
+\renewcommand{\MainSlideTotal}{16}
+\workshoptitle{Practical 3: Neuronal bursting}{25 November 2026 --- Gonzalo Vidal and Vaishnu}
+\begin{document}
+\input{common/opening}
+\workshopagenda
+  {Recognise three distinct state timescales}
+  {Build voltage diagnostics progressively}
+  {Define a retained analysis window}
+  {Compare one slow-rate intervention fairly}
+  {Detect peaks and report interspike intervals}
+  {Align unlike variables without merging units}
+  {Keep mechanism claims within the evidence}
+
+\begin{frame}{One trace raises several scientific questions}
+  \centering
+  \includegraphics[width=0.92\textwidth]{burst-voltage-raw.pdf}
+  \vspace{-0.3em}
+  \begin{alertblock}{Predict before diagnosing}
+    Which visible features could be fast spikes, which could form a slow
+    envelope, and what measurement would distinguish them?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The augmented model contains three state variables}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.56\textwidth}
+      \[\vect x=(V,w,a),\]
+      \[\dot V=I-I_{\mathrm{Ca}}(V)-I_{\mathrm K}(V,w)
+        -I_{\mathrm L}(V)-a.\]
+      \begin{block}{Distinct roles}
+        $V$ is fast voltage, $w$ is an intermediate gate, and $a$ is a slow
+        adaptation current with $\dot a=0.004(a_\infty(V)-a)$.
+      \end{block}
+    \column{0.39\textwidth}
+      \begin{tikzpicture}[node distance=5mm,every node/.style={align=center,font=\small}]
+        \node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!9] (v) {$V$\\fast};
+        \node[draw=DRAGGONGreen!80!black,rounded corners,fill=DRAGGONGreen!13,below=of v] (w) {$w$\\intermediate};
+        \node[draw=DRAGGONOrange,rounded corners,fill=DRAGGONOrange!13,below=of w] (a) {$a$\\slow};
+        \draw[-stealth,thick] (v)--(w); \draw[-stealth,thick] (w)--(a);
+      \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Use one canonical simulation throughout}
+\begin{lstlisting}
+pars = {"applied_current": 92.0, "phi": 0.04,
+        "adaptation_gain": 18.0, "slow_rate": 0.004}
+times = np.linspace(0, 1800, 9001)
+sol = simulate(morris_lecar_bursting,
+    [-55.0, 0.05, 0.0], (0, 1800), pars,
+    t_eval=times, method="LSODA")
+\end{lstlisting}
+  \begin{block}{Matched evidence}
+    Every diagnostic on the next six slides is derived from this solution.
+  \end{block}
+\end{frame}
+
+\begin{frame}{First separate transient from retained evidence}
+  \centering
+  \includegraphics[width=0.92\textwidth]{burst-retained-window.pdf}
+  \vspace{-0.3em}
+  \begin{block}{Declared rule}
+    Treat $0\le t<600$ as transient and retain $600\le t\le1800$ for
+    diagnostics. The rule is identical for both slow-rate conditions later.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Then zoom without rerunning or rescaling the model}
+  \centering
+  \includegraphics[width=0.92\textwidth]{burst-spike-zoom.pdf}
+  \vspace{-0.3em}
+  \studenttask{Within $900\le t\le1150$, mark candidate peaks and predict
+  whether their spacing is constant. The next diagnostic tests that prediction.}
+\end{frame}
+
+\begin{frame}{Peak locations turn visual clustering into reported evidence}
+  \centering
+  \includegraphics[height=0.72\textheight]{burst-peak-diagnostics.pdf}
+  \vspace{-0.3em}
+
+  \small Peaks use prominence 20 mV and a minimum separation of 8 samples;
+  interspike intervals are differences between consecutive detected peak times.
+\end{frame}
+
+\begin{frame}{Voltage and adaptation need separate, aligned axes}
+  \centering
+  \includegraphics[height=0.62\textheight]{burst-aligned-adaptation.pdf}
+  \vspace{-0.3em}
+  \begin{block}{Matched timing, unmatched units}
+    Alignment permits temporal comparison. Separate axes prevent millivolts
+    and adaptation current from appearing to share a numerical scale.
+  \end{block}
+\end{frame}
+
+\begin{frame}{A phase projection asks a different question}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.60\textwidth}\includegraphics[width=\textwidth]{burst-phase-projection.pdf}
+    \column{0.35\textwidth}
+      \begin{block}{Projection}
+        The retained $(V,w)$ curve shows fast/intermediate phase geometry; it
+        does not display the slow adaptation state or prove a mechanism.
+      \end{block}
+      \studenttask{Name one feature visible here but hard to see in $V(t)$.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Change only the slow rate}
+  \centering
+  \includegraphics[height=0.55\textheight]{burst-slow-rate-comparison.pdf}
+  \vspace{-0.3em}
+
+  \small Matched comparison: slow rate 0.004 versus 0.008; same model, current,
+  $\phi$, gain, initial state, LSODA, sampling, retained interval, axes, and
+  evidence type. Voltage is compared with voltage; adaptation with adaptation.
+
+  \scriptsize\centering
+  \begin{tabular}{@{}lccc@{}}\toprule
+    slow rate & retained peaks & mean interspike interval & retained $a$ range\\\midrule
+    0.004 & 22 & 54.69 & 4.04--5.03\\
+    0.008 & 22 & 54.11 & 3.98--5.45\\\bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Fast-spike and slow-envelope claims need separate tests}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Fast-spike question}
+        Re-run the same peak definition for both rates. Compare peak count and
+        the distribution of consecutive interspike intervals.
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Slow-envelope question}
+        Compare $a(t)$ with $a(t)$ over the same retained window, then relate
+        its timing descriptively to the aligned voltage trace.
+      \end{block}
+  \end{columns}
+  \studenttask{Do not use one diagnostic as a proxy for the other.}
+\end{frame}
+
+\begin{frame}{Notebook walkthrough: one evidence chain}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.58\textwidth}
+      \studenttask{Plot all three state traces; select the retained window;
+      zoom; detect voltage peaks and intervals; construct the $V$--$w$
+      projection; run the matched 0.004/0.008 comparison; write one claim.}
+    \column{0.37\textwidth}
+      \begin{enumerate}
+        \item raw trace;
+        \item retained evidence;
+        \item peak definition;
+        \item aligned adaptation;
+        \item matched intervention.
+      \end{enumerate}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{End with a claim whose scope matches the evidence}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{exampleblock}{Supported form}
+        Under the matched retained-window protocol, doubling the slow rate
+        changes the reported peak-interval pattern and the adaptation trace in
+        the ways quantified above.
+      \end{exampleblock}
+    \column{0.48\textwidth}
+      \begin{alertblock}{Not yet supported}
+        ``The clusters prove that adaptation causes bursting.'' Visual
+        clustering is descriptive; a causal mechanism needs additional
+        intervention and diagnostic evidence.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\input{common/closing}
+\end{document}

@@ -1,0 +1,39 @@
+\section{Mathematical semantics}
+\subsection{Amounts, growth, and expression}
+Bare time, volume, and molecular abundance use seconds, litres, and molecule counts. Intracellular deterministic states are expected molecules per representative cell; extracellular states are total molecules in the medium. A concentration $c$ in mol\,L$^{-1}$ initializes a compartment of volume $V$ through $x=cVN_A$, where $N_A$ is Avogadro's constant. Parameters expressed in concentration space must therefore be converted before reuse in count-space kinetics.
+
+For strain $s$, let $N_s$ be its population, $x_{si}$ the amount of intracellular species $i$ per representative cell, and $\mu_s$ its specific growth rate. A simplified non-DNA balance is
+\begin{align}
+\frac{\mathrm dN_s}{\mathrm dt}&=(\mu_s-\rho_s)N_s,\label{eq:population}\\
+\frac{\mathrm dx_{si}}{\mathrm dt}&=\sum_r\nu_{ir}v_{sr}(\mathbf x_s,t)
+-\delta_i x_{si}-\mu_s x_{si}-j_{si},\label{eq:intracellular}
+\end{align}
+where $\rho_s$ is cell removal, $\delta_i$ molecular degradation, and $j_{si}$ outward exchange per cell. In this notation the reaction sum excludes the separately written degradation and transport terms; an implementation may represent these terms as reaction channels. Fixed DNA copy number is maintained rather than diluted as a non-DNA molecular pool.
+
+Growth and expression capacity are separate. For a DNA copy count $D$ and dimensionless expression capacity $q$, the implemented one-input Hill response yields
+\begin{equation}
+v_{\mathrm{expr}}=Dq\left[b+(m-b)\frac{x^n}{K^n+x^n}\right].\label{eq:hill}
+\end{equation}
+Here $b$ and $m$ are low- and high-input synthesis rates per template copy, $K$ is an intracellular count threshold, and $n$ is dimensionless. The API name \api{maximum} denotes $m$, the high-input asymptote; repression requires $b>m$. No-growth conditions do not suppress expression. The growth library supplies no growth, constant growth, Gompertz, measured growth, and resource-limited Monod models.
+
+\subsection{Conservative communication between compartments}
+For passive exchange with extracellular amount $e_i$, cell volume $V_s$, medium volume $V_e$, and exchange coefficient $k_{si}$ in s$^{-1}$,
+\begin{equation}
+j_{si}=k_{si}\left(x_{si}-e_i\frac{V_s}{V_e}\right),\qquad
+\frac{\mathrm de_i}{\mathrm dt}=\sum_s N_s j_{si}+f_i-\left(\lambda_i+\frac{Q}{V_e}\right)e_i.
+\label{eq:exchange}
+\end{equation}
+The extracellular feed $f_i$ has units molecules\,s$^{-1}$, sink coefficient $\lambda_i$ has units s$^{-1}$, and volumetric flow $Q$ has units L\,s$^{-1}$. Extra extracellular reactions can add further terms. The population factor $N_s$ converts per-cell flux to a change in the shared medium. Uptake and secretion restrict the flux direction. Sensing instead exposes the equivalent intracellular count $e_iV_s/V_e$ as a read-only regulatory input without transport or a separately initialized pool.
+
+For a closed species with no reactions, degradation, removal, feeds, or sinks, combining \cref{eq:population,eq:intracellular,eq:exchange} gives
+\begin{equation}
+\frac{\mathrm d}{\mathrm dt}\left(e_i+\sum_sN_sx_{si}\right)=0.\label{eq:conservation}
+\end{equation}
+This identity also explains why growth dilution must occur exactly once: $\mu_sN_sx_{si}$ from population growth cancels $-N_s\mu_sx_{si}$ from intracellular dilution. Clamped reservoirs deliberately break closed-system conservation and must be interpreted as external buffering.
+
+\subsection{Execution profiles and observables}
+The deterministic backend solves ordinary differential equations (ODEs) with adaptive RK45 or backward differentiation formula (BDF) integration. Observation times do not specify internal solver steps. Molecular interventions split integration, and observations at an event time read the post-intervention state. Numerical failures and materially negative states raise errors rather than being hidden by unconditional output clipping.
+
+The stochastic simulation algorithm (SSA) implements a direct, time-homogeneous molecular profile with fixed volumes, feasible integer amounts, one cell per strain compartment, no growth or removal, and no clamps. Full reactant availability is retained in propensities. For an explicitly specified self-substrate catalytic reaction $2X\rightarrow X+P$, the deterministic flux is $kX^2$ and the stochastic propensity is $kn_X(n_X-1)$, under the implemented convention without a factorial divisor. They describe different mathematical limits of the same declared stoichiometry; exact trajectory equality is not expected. The general growing-community ODE model cannot be switched to SSA without satisfying its restrictions.
+
+Observations are functions $y_j=h_j(\mathbf x,\mathbf e,\mathbf N,t)$ that do not alter the state. Fluorescence requires a specified scale and background; counts are not automatically fluorescence, optical density, or concentration. An assay returns a tidy table with explicit time and value units, sample and replicate identities, strain and compartment, and observation identifiers. A separate run record stores resolved models, digests, initialization, numerical settings, versions, diagnostics, and random-stream provenance.

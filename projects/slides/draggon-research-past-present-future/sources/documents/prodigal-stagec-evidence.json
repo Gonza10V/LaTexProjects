@@ -1,0 +1,11 @@
+{
+  "source": "/Users/gonzalovidal/Gonzalo/DRAGGONLab/LaTexProjects/projects/papers/titans-seqtrainer-stage-c/build/paper/paper.pdf",
+  "sha256": "078e843d42222ee7edd69ff63a4b78220e8f70733e44d48403f59201864ced2f",
+  "title": "Ecoeus: Leveraging neural memory and attention for a bacterial genomic foundational model",
+  "author": "DRAGGON Lab",
+  "status_snapshot": "2026-08-08",
+  "reviewed": "2026-11-11",
+  "supporting_source": "projects/papers/titans-seqtrainer-stage-c/src/sections/methods.tex:35-39; results.tex:51-95",
+  "method": "Prodigal with matched metagenomic policy on generated and reference short fragments",
+  "distinction": "Heuristic ORF metrics and Prodigal gene predictions are distinct; gene calls do not establish function."
+}

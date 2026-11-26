@@ -1,0 +1,17 @@
+% Conceptual matched-network comparison from the SYNAPSE research concept.
+% Dashed condensate boundary denotes localization, not a lipid membrane.
+\begin{tikzpicture}[x=1cm,y=.65cm,>=stealth]
+\foreach \shift/\label in {0/{Distributed in cytosol},7.1/{Localized in an organelle}}{
+\node[font=\bfseries\fontsize{12}{14}\selectfont,text=DRAGGONDeepViolet] at (\shift+2.7,3.95) {\label};
+\filldraw[fill=DRAGGONViolet!5,draw=DRAGGONViolet,line width=1.2pt,rounded corners=14mm]
+ (\shift,0) rectangle (\shift+5.4,3.3);
+}
+\filldraw[fill=DRAGGONGreen!15,draw=DRAGGONGreen,dashed,line width=1.2pt] (9.8,1.7) ellipse (1.65 and 1.05);
+\foreach \name/\x/\y/\label/\stepcolor in {a/.8/2.2/1/DRAGGONViolet,b/2.5/.95/2/DRAGGONOrange,c/4.5/2.0/3/DRAGGONGreen,d/8.7/1.5/1/DRAGGONViolet,e/9.8/2.15/2/DRAGGONOrange,f/10.9/1.5/3/DRAGGONGreen}
+ \node[circle,draw=\stepcolor,fill=\stepcolor!25,minimum size=.55cm,font=\bfseries\fontsize{10}{12}\selectfont,text=DRAGGONDeepViolet] (\name) at (\x,\y) {\label};
+\draw[link] (a)--(b);\draw[link] (b)--(c);
+\draw[link] (d)--(e);\draw[link] (e)--(f);
+\draw[<->,DRAGGONViolet,line width=1pt] (11.25,1.7)--(12.0,1.7);
+\node[font=\fontsize{8}{10}\selectfont,text=DRAGGONMuted] at (11.7,2.35) {Exchange};
+\node[font=\fontsize{10}{12}\selectfont,text=DRAGGONDeepViolet] at (6.25,-.55) {Same network and inputs · different spatial organization};
+\end{tikzpicture}

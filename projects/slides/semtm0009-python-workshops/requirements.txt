@@ -1,0 +1,8 @@
+# Exported compatibility constraints for a current Google Colab runtime.
+# Local verification uses `uv sync --extra dev` with uv.lock.
+numpy==2.0.2
+scipy>=1.14,<2
+matplotlib>=3.9,<4
+jupyterlab>=4,<5
+nbclient>=0.10,<1
+nbformat>=5.10,<6

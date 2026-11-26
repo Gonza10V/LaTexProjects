@@ -1,0 +1,145 @@
+% SEMTM0009 Part 2 introduction — Autumn 2026.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[english]{babel}
+\usetheme{DRAGGON}
+\usepackage{tabularx}
+\input{metadata}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\scheduleheader}{%
+  \textcolor{DRAGGONDeepViolet}{\textbf{Date}} &
+  \textcolor{DRAGGONDeepViolet}{\textbf{Day}} &
+  \textcolor{DRAGGONDeepViolet}{\textbf{Time}} &
+  \textcolor{DRAGGONDeepViolet}{\textbf{Instructor(s)}} &
+  \textcolor{DRAGGONDeepViolet}{\textbf{Topic}}\\}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{How Part 2 fits together}
+  \begin{columns}[T,onlytextwidth]
+    \column{.32\textwidth}
+    \begin{block}{Lectures}
+      \begin{itemize}\setlength\itemsep{.6em}
+        \item Reaction and enzyme kinetics
+        \item Electrically active cells
+        \item Genetic networks
+      \end{itemize}
+    \end{block}
+    \column{.32\textwidth}
+    \begin{alertblock}{Analytical methods}
+      \begin{itemize}\setlength\itemsep{.6em}
+        \item Qualitative analysis of differential equations
+        \item Numerical continuation
+        \item Bifurcation analysis
+      \end{itemize}
+    \end{alertblock}
+    \column{.32\textwidth}
+    \begin{exampleblock}{Coursework}
+      \begin{itemize}\setlength\itemsep{.6em}
+        \item Engage independently with the literature
+        \item Connect mathematical models with biology
+      \end{itemize}
+    \end{exampleblock}
+  \end{columns}
+  \vfill
+  \begin{center}
+    \large\textcolor{DRAGGONDeepViolet}{The practical sessions turn the lecture ideas into model-based questions.}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Timetable: foundations and cell dynamics}
+  \vspace{1mm}
+  {\small Part 2 begins with biochemical kinetics, qualitative analysis, and neuronal models.\par}
+  \vspace{3mm}
+  \renewcommand{\arraystretch}{1.42}
+  \setlength{\tabcolsep}{3pt}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{1.10cm}L{1.75cm}L{1.95cm}L{2.45cm}Y@{}}
+    \scheduleheader
+    4 Nov & Wednesday & 14:00--16:00 & Gonzalo Vidal & Enzyme kinetics\\
+    6 Nov & Friday & 14:00--16:00 & Gonzalo Vidal & Qualitative analysis\\
+    11 Nov & Wednesday & 14:00--16:00 & Gonzalo Vidal & Electrophysiology: Nernst equation and Hodgkin--Huxley models\\
+    13 Nov & Friday & 14:00--16:00 & Gonzalo Vidal and Vaishnu & Continuation exercises on neuron models\\
+    18 Nov & Wednesday & 14:00--16:00 & Gonzalo Vidal & Gene-regulatory-network models, systems biology, and synthetic biology\\
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Timetable: continuation, bursting, and consolidation}
+  \vspace{1mm}
+  {\small The second half develops continuation practice and neuronal bursting.\par}
+  \vspace{3mm}
+  \renewcommand{\arraystretch}{1.42}
+  \setlength{\tabcolsep}{3pt}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{1.10cm}L{1.75cm}L{1.95cm}L{2.45cm}Y@{}}
+    \scheduleheader
+    20 Nov & Friday & 14:00--16:00 & Gonzalo Vidal and Vaishnu & Continuation exercises: toggle switch, Brusselator, and FitzHugh--Nagumo\\
+    25 Nov & Wednesday & 14:00--16:00 & Gonzalo Vidal & Neuronal bursting and exercises\\
+    27 Nov & Friday & 14:00--16:00 & Gonzalo Vidal and Vaishnu & Optional revision and coursework work\\
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Timetable: revision and deadline}
+  \vspace{1mm}
+  {\small The final sessions provide dedicated coursework support before the deadline.\par}
+  \vspace{3mm}
+  \renewcommand{\arraystretch}{1.42}
+  \setlength{\tabcolsep}{3pt}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{1.10cm}L{1.75cm}L{1.95cm}L{2.45cm}Y@{}}
+    \scheduleheader
+    2 Dec & Wednesday & 9:00--11:00 & Zixuan & Revision and work on courseworks\\
+    4 Dec & Friday & 14:00--16:00 & Zixuan and Amber & Additional lab session/drop-in\\
+    8 Dec & & & & Coursework deadline\\
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Practical plan: equations to dynamical-systems analysis}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+    \begin{block}{Practical 1: neuron models}
+      \begin{itemize}\setlength\itemsep{.42em}
+        \item Reduced neuron model: equations $\rightarrow$ Python $\rightarrow$ simulation
+        \item Phase portraits and nullclines; equilibria, eigenvalues, and stability
+        \item Numerical continuation of solution branches
+        \item Transfer the workflow to FitzHugh--Nagumo
+      \end{itemize}
+    \end{block}
+    \column{.48\textwidth}
+    \begin{alertblock}{Practical 2: genetic networks}
+      \begin{itemize}\setlength\itemsep{.42em}
+        \item Toggle switch as a worked example of bistability
+        \item Repressilator: oscillations, amplitude, period, frequency, and FFT intuition
+        \item Transfer the analysis to the Brusselator
+        \item Optional extensions for further exploration
+      \end{itemize}
+    \end{alertblock}
+  \end{columns}
+  \vfill
+  \begin{exampleblock}{Coursework toolkit}
+    Reproduce and interpret the analyses and figures in the assigned papers.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[DRAGGONDeepViolet]
+      (current page.south west) rectangle (current page.north east);
+    \fill[DRAGGONViolet]
+      (current page.south west) rectangle
+      ([xshift=7pt]current page.north west);
+    \fill[DRAGGONGreen]
+      ([xshift=-5pt]current page.south east) rectangle
+      (current page.north east);
+    \node[text=white,font=\bfseries\fontsize{43}{48}\selectfont]
+      at (current page.center) {Thank you};
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}

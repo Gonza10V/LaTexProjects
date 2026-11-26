@@ -1,0 +1,463 @@
+[
+  {
+    "title": "AI-aided biodesign platforms for programming biological systems",
+    "slide": 1,
+    "layout_source": "src/sections/story.tex",
+    "take": "",
+    "cards": null,
+    "note": "Welcome. My research connects biochemistry, synthetic biology and computer science. Today I will explain how my previous work led to the DRAGGON Lab programme, what we are developing now, and the experiments and collaborations needed to make the longer-term vision credible.",
+    "ref": "lab"
+  },
+  {
+    "title": "Engineering biology needs shared foundations",
+    "slide": 2,
+    "layout_source": "src/sections/story.tex",
+    "take": "",
+    "cards": null,
+    "note": "Engineering biology is still developing shared standards, interoperable software tools, comparable measurements and calibration. These foundations let a community exchange designs, compare results and build on one another’s work.",
+    "ref": "replicability",
+    "layout": "Calibration box extends slightly lower; symmetric connector anchors equalize the four arrow lengths"
+  },
+  {
+    "title": "Four places shaped one research programme",
+    "cards": null,
+    "take": "",
+    "note": "Mention early work in mitochondrial biology and agricultural remote sensing, followed by synthetic biology and automation with Tim Rudge. At Newcastle the focus became genetic-network design and characterization. Work with Chris Myers at Colorado expanded this into distributed standards-enabled workflows. Bristol brings these strands together.",
+    "ref": "cv",
+    "image": null,
+    "slide": 3,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Colony growth can turn time into spatial patterns",
+    "cards": null,
+    "take": "",
+    "note": "Explain the distinction between intracellular oscillation and a pattern observed across a growing colony. Cells experience different growth contexts; dilution couples these contexts to circuit dynamics. This is a theoretical and computational result, not a new experimental validation. It motivates the need to connect molecular models with spatial environments.",
+    "ref": "patterns",
+    "image": "patterns-paper.png",
+    "slide": 4,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Inference recovers dynamics from noisy measurements",
+    "cards": null,
+    "take": "",
+    "note": "Raw fluorescence is not itself an expression rate. Biomass and fluorescence measurements are interpreted through a forward model and regularized inverse estimation. The paper compared reconstruction methods on simulated data and applied the method to a multi-reporter library. Avoid treating measured fluorescence, inferred expression and concentration as interchangeable. Both complete published figures are shown: Figure 2 growth-rate reconstruction and Figure 3 expression-rate reconstruction, including accurate and inaccurate examples. Layout: complete figures side by side across the top, Growth and Expression boxes underneath.",
+    "ref": "rates",
+    "image": "rates-paper.png",
+    "slide": 5,
+    "layout_source": "src/sections/story.tex",
+    "layout": "Two full-width image columns above two explanation boxes; sources bottom right"
+  },
+  {
+    "title": "LOICA connects models, designs and experiments",
+    "cards": null,
+    "take": "",
+    "note": "Introduce LOICA, Logical Operators for Integrated Cell Algorithms. Its contribution was bringing a programmatic design abstraction together with models and experimental data. This is the published foundation for the newer Fenix direction; do not attribute new successor capabilities to the original paper.",
+    "ref": "loica",
+    "image": "loica-paper.png",
+    "slide": 6,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "LOICA turns code into networks and simulations",
+    "slide": 7,
+    "layout_source": "src/sections/story.tex",
+    "take": "",
+    "cards": null,
+    "note": "Follow published LOICA Figure 2A–B (code), 2C–D (network graph and SBOL representation), and Figure 3A–B (deterministic ODE and stochastic SSA simulations). These are simulated results from the same genetic-network design, not biological validation.",
+    "ref": "loica"
+  },
+  {
+    "title": "Shared evidence makes experiments reusable",
+    "cards": null,
+    "take": "",
+    "note": "Flapjack established data management and analysis for genetic-circuit characterization. The Experimental Data Connector, XDC, addressed capture of measurements and context. Our later FAIR workflow connects representations across the cycle. FAIR means findable, accessible, interoperable and reusable. These are collaborative outputs; credit the teams.",
+    "ref": "flapjack,xdc,fair",
+    "image": "dbtl-thesis.png",
+    "slide": 8,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Standards turn drawings into reusable designs",
+    "cards": null,
+    "take": "",
+    "note": "Use Buecherl and colleagues’ SBOL Visual Figures 2 and 5, supplied by the presenter. Figure 2 demonstrates that core glyph geometry, rather than color or drawing style, carries meaning; handwritten and computer-generated diagrams can communicate the same genetic design. Figure 5 reports compliance and recommended-best-practice adherence among SBOL Visual-relevant genetic diagrams in ACS Synthetic Biology, 2012–2023. The denominator is eligible genetic-design figures, not every image in the journal. Both criteria were evaluated on the same relevant figure population; mandatory compliance and recommended best practices are distinct. The trend is descriptive and does not establish why adoption changed. Credit the community authors and avoid claiming ownership of the standard.",
+    "ref": "visual",
+    "image": [
+      "sbol-visual-drawing.png",
+      "sbol-visual-adoption.png"
+    ],
+    "slide": 9,
+    "layout_source": "src/sections/story.tex",
+    "layout": "Two complete source images in the left visual area, explanatory boxes on the right"
+  },
+  {
+    "slide": 10,
+    "title": "EBUGS biosensors turn chemical signals into remote readouts",
+    "layout_source": "src/sections/story.tex",
+    "ref": "hsr",
+    "image": "ebugs-fig4-af.pdf",
+    "note": "Engineering Biology for Underwater and Ground Sensors (EBUGS): a partner biosensor output. Chemla and colleagues couple chemical sensors to hyperspectral reporters. Figure 4a–d shows Pseudomonas putida with a pC-HSL sensor and biliverdin reporter; e–g shows Rubrivivax gelatinosus with bacteriochlorophyll a and a 3OH-C14-HSL sensor. The UAV readout in f is from 54 m. This is the partner team’s publication; my CU role concerns workflow infrastructure, data integration and coordination.",
+    "layout": "Panels a–f on the left; panel g on the right; explanation boxes below"
+  },
+  {
+    "slide": 11,
+    "title": "Hyperspectral imaging reads biosensors outdoors",
+    "layout_source": "src/sections/story.tex",
+    "ref": "hsr",
+    "image": "ebugs-fig4-h.pdf",
+    "note": "Figure 4h shows an outdoor, contained chemical-sensing proof of concept at 90 m over approximately 4,000 square metres, using a building-mounted camera. Panel i compares the mean classification scores in induced and control containers (reported 12-fold signal). Panel j compares the classification-score AUROC (0.99) to an 865-nm absorbance baseline (0.23) within the same scene. The bacterial cultures were sprayed onto sand after a signal-containing disk or control disk was buried; imaging followed 36 h later. Distinguish this contained experiment from unrestricted environmental deployment.",
+    "layout": "Panel h on the left, panels i–j on the right; both explanation boxes below"
+  },
+  {
+    "title": "CHARMME extends engineering to unfamiliar microbes",
+    "cards": null,
+    "take": "",
+    "note": "Expand the acronym once, then focus on the scientific problem: engineering organisms outside familiar laboratory contexts. The platform has to connect strain information, designs, experiments and models across institutions. This experience motivates the lab’s broader interest in community and host-associated systems. Distinguish project ambitions from demonstrated outcomes. Presenter-supplied group photograph replaces the conceptual consortium diagram. No on-slide citation: the project-page and CV references were removed at the presenter’s request.",
+    "ref": "",
+    "image": "charmme-team.jpeg",
+    "slide": 12,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Mentoring strengthens the research infrastructure",
+    "cards": null,
+    "take": "",
+    "note": "Describe Google Summer of Code as Google-supported open-source mentoring through the community, not employment at Google. Connect these projects to the same research infrastructure. My approach is to introduce the technology stack, scope a useful question, and help students become independent contributors. Credit co-mentors; do not claim a completion outcome for the 2026 project without a final report. Harsh Sharma and Sai Wong share the 2025 marker.",
+    "ref": "gsoc,cv",
+    "image": null,
+    "slide": 13,
+    "layout_source": "src/sections/story.tex",
+    "layout": "Full-width three-tick timeline for 2024, 2025 and 2026, with Harsh Sharma and Sai Wong both under 2025; two explanatory boxes below."
+  },
+  {
+    "title": "Five research directions share one platform",
+    "cards": null,
+    "take": "",
+    "note": "Introduce the five research areas as an architecture with dependencies, not five unrelated projects. Standards and experimental workflows provide evidence; models use that evidence; network engineering tests what those models allow us to design. The long-term aim is useful technologies for people and the planet.",
+    "ref": "lab",
+    "image": null,
+    "slide": 14,
+    "layout_source": "src/sections/story.tex",
+    "layout": "Centered research pyramid and five research-area labels; no explanation box"
+  },
+  {
+    "title": "Shared information connects the platform",
+    "cards": null,
+    "take": "",
+    "note": "Walk through the ecosystem by scientific responsibility. This is a conceptual map of working tools and developing interfaces, not evidence that every arrow has already been validated end to end. SynBioSuite provides a platform context for integrating the workflow. The remaining integration work is itself part of the research programme.",
+    "ref": "lab",
+    "image": null,
+    "slide": 15,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "slide": 16,
+    "title": "From cellular circuits to distributed biomolecular computation",
+    "layout_source": "src/sections/story.tex",
+    "ref": "loica",
+    "image": "fenix-logotype.png",
+    "layout": "Three aligned logo columns; transparent FENIX logo and matching explanatory captions",
+    "note": "LOICA included computation within a single cell across different experimental contexts. LOICA 2 aimed to distribute computation across interacting cells and microbial communities. FENIX now aims to support biomolecular computation with DNA, RNA and proteins, both within cells and distributed across communities. Its caption is “Biomolecular and collective computation,” matching the explanatory captions beneath the LOICA columns. These FENIX capabilities are intended directions, not a claim of a completed release. This roadmap description was supplied by the presenter; current historical artifacts retain their LOICA 2 identity. The presenter-supplied transparent FENIX logotype is scaled to match the LOICA birds."
+  },
+  {
+    "title": "One circuit can be reused across growth conditions",
+    "cards": null,
+    "take": "",
+    "note": "Start with feedback within one cell: LacI, TetR and CI form the repressilator in one strain. The same circuit definition is reused in independent simulations with no growth (mu = 0) and specific growth mu = 0.6 per minute. Both plotted conditions oscillate; the figure reports expected counts per cell over 10 minutes. Keep the diagram and trajectories together on the left, with the fixed design and changed growth condition explained on the right. Each run owns its initial state; do not treat implementation state ownership as a biological finding. Close with the full-width bridge: from regulation within one cell to communication between cells. The following slide introduces a different community model, not a matched comparison against this intracellular repressilator.",
+    "ref": "fenix",
+    "image": "repressilator.png",
+    "slide": 17,
+    "layout_source": "src/sections/story.tex",
+    "layout": "Circuit and trajectories left; fixed-design and growth-condition boxes right; full-width bridge to community model below"
+  },
+  {
+    "title": "In a community model, disabling one link stops oscillations",
+    "cards": null,
+    "take": "",
+    "note": "Now ask what happens when feedback depends on signals between strains. Read the full-width plots from left to right, then the explanation boxes immediately below the corresponding panels. The comparison axis is synthase count per cell over the same 0–60 minute window in a three-strain community model. With all three communication links active, the displayed trajectories sustain oscillations; with strain 1 secretion disabled, the trajectories approach a steady state after a transient. These conditions and outcomes have the same roles in both boxes. The three channels are abstract and assumed orthogonal. These are illustrative simulations, not biological validation, proof of synchronization or an established limit cycle. The different models, species and time windows on slides 17 and 18 make their relationship a conceptual progression, not a quantitative comparison between single-cell and community performance.",
+    "ref": "fenix",
+    "image": "distributed_control.png",
+    "slide": 18,
+    "layout_source": "src/sections/story.tex",
+    "layout": "Wide paired plots above two parallel condition-and-dynamics boxes"
+  },
+  {
+    "title": "Explicit translation connects simulation contexts",
+    "cards": null,
+    "take": "",
+    "note": "Figure 2 of the supplied SimBOL manuscript demonstrates a YES-gate example. Panel 1 shows LacI/IPTG regulation and RFP expression; panel 2 shows the SBOL3 RDF/XML representation; panel 3 shows the intermediate JSON bridge; panel 4 shows a gro agent-based spatial simulation of RFP expression in a bacterial colony. These are design representations and simulation outputs, not experimental biological validation or proof of numerical equivalence across all simulators. The authors are Catalina Lorca B., Fernanda Lorca B., Gonzalo Vidal and Martín Gutiérrez P. No publication date/journal/DOI is shown in the supplied manuscript, so the citation is undated and explicitly labelled as a manuscript. Credit the Lorca and Gutiérrez collaborators.",
+    "ref": "simbolpaper",
+    "image": "simbol-figure2.pdf",
+    "slide": 19,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Physical context shapes cellular behaviour",
+    "cards": null,
+    "take": "",
+    "note": "Describe the motivation for extending the CellModeller lineage into an independent microfluidics simulation system. Local cellular conditions connect device-scale transport with growth and circuit behaviour. CPU, Metal and CUDA are engineering backends; their existence is not an experimental validation of a biological model.",
+    "ref": "micro",
+    "image": null,
+    "slide": 20,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "A predictive digital twin needs a validation task",
+    "cards": null,
+    "take": "",
+    "note": "Discuss the documented controlled nutrient study as an example of validation design. It isolates nutrient delivery and attached growth, excluding division, mechanics and detachment. Its parameters and time scale are illustrative. Numerical sensitivity studies establish behaviour of the discretized model; empirical calibration is a separate next step.",
+    "ref": "micro",
+    "image": null,
+    "slide": 21,
+    "layout_source": "src/sections/story.tex",
+    "fallback": "Labelled conceptual TikZ diagram"
+  },
+  {
+    "title": "A facility catalog makes laboratory context explicit",
+    "cards": null,
+    "take": "",
+    "note": "This is broader than an inventory spreadsheet. A facility profile can describe where equipment and materials are, what operations equipment offers, and how qualified those capabilities are. A public equipment listing is a described capability, not proof that a particular automation system can operate it. Scheduling and constraint solving remain consumer responsibilities.",
+    "ref": "inventory",
+    "image": null,
+    "slide": 22,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Traceability links designs, materials and evidence",
+    "cards": null,
+    "take": "",
+    "note": "Use a conceptual transformation or assembly example. A design is information; a material lot is a physical instance; a run records an activity. Recording a relationship does not execute a protocol. SBOLInventory provides a profile for this evidence graph, while workflow systems must preserve reviewed asset bindings and record actual use.",
+    "ref": "inventory",
+    "image": null,
+    "slide": 23,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "BuildCompiler turns a design into a build strategy",
+    "cards": null,
+    "take": "",
+    "note": "Follow a conceptual build from an input gene containing promoter, ribosome-binding site (RBS), coding sequence (CDS) and terminator, through identified DNA stocks in the fridge, a reviewed OT-2 assembly plan, and an assembled plasmid containing the insert and a backbone. The SBOLInventory slides precede this pipeline so the available-parts context is already clear. All objects are editable vector Beamer/TikZ schematics; this is not a report of a newly executed robot run. BuildCompiler compiles design and inventory information into reviewed artifacts; physical execution and experimental success are separate evidence levels. Component identity is consistent across input DNA, fridge stocks and product: promoter purple, RBS orange, CDS green, terminator dark purple. The plasmid uses matching promoter, RBS, CDS and terminator glyphs along its upper curve, rather than plain colored arcs. The product CDS retains the input block-arrow silhouette with a curved body and an unflared arrowhead. The final CDS retains the input arrow’s straight tail, pointed head and proportions; only the top and bottom body edges are curved.",
+    "ref": "compiler",
+    "image": null,
+    "slide": 24,
+    "layout_source": "src/sections/story.tex",
+    "layout": "Editable workflow with concentric circular CDS arcs and radial tail"
+  },
+  {
+    "title": "Build planning resolves material dependencies",
+    "cards": null,
+    "take": "",
+    "note": "Follow a conceptual multi-part assembly through inventory reuse, missing dependencies and a reviewed plan. Native protocol compilation supports assembly, transformation and plating. A generated protocol, a simulated protocol and a physically successful assembly are three distinct evidence levels. This slide illustrates the workflow rather than reporting a new robot run.",
+    "ref": "compiler",
+    "image": null,
+    "slide": 25,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Interpretable measurements guide the next design",
+    "cards": null,
+    "take": "",
+    "note": "Return to the characterization work. The new infrastructure should preserve the context needed to interpret measurements, not merely upload a data table. A learning loop must retain calibration, units, strain, protocol and conditions. This is where reproducible data infrastructure becomes a scientific enabler.",
+    "ref": "xdc,fair",
+    "image": null,
+    "slide": 26,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "GG Circuit brings code, simulation and AI into one workbench",
+    "ref": "gg",
+    "layout_source": "src/sections/story.tex",
+    "diagram": "figures/source/gg-workbench.tex",
+    "image": null,
+    "cards": null,
+    "take": "",
+    "slide": 27,
+    "note": "Introduce GG Circuit as a desktop workbench for biological engineers. The repository documents scientific code editing, local Python execution with captured figures, AI assistance with project context and tools, data inspection, workspace history and backups. The editable drawing is a conceptual arrangement of these documented functions, not a screenshot of a running application. The code lines and plot trace are schematic, not an executed circuit or a measured result. The README was reviewed at commit 22330fc45a47d4f98c461e2b65323c09ed23d53b; no application build, performance benchmark or biological validation was executed for this talk. Position the workbench between interpreting measurements and building datasets for learning.",
+    "layout": "Editable conceptual desktop workbench left; documented function boxes right"
+  },
+  {
+    "title": "Standardized designs support learnable datasets",
+    "cards": null,
+    "take": "",
+    "note": "Explain SeqTrainer as a domain toolkit complementary to PyTorch and Keras. Dataset construction defines which biological question can be answered. Show how graph structure and sequence can provide different information. Do not imply that all optional framework integrations are complete or that a toolkit feature establishes improved prediction.",
+    "ref": "seq",
+    "image": null,
+    "slide": 28,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Biological models need evidence for a defined task",
+    "cards": null,
+    "take": "",
+    "note": "Distinguish ATCG-FM’s research infrastructure from a validated foundation-model result. The older TITANS deck contains training and generation diagnostics with different evidence types; do not compare training loss with held-out predictive scores. Ouroboros and KaiTen provide related emerging prediction directions, rather than a claim of completed universal models.",
+    "ref": "atcg",
+    "image": null,
+    "slide": 29,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Three questions connect the research programme",
+    "cards": null,
+    "take": "",
+    "note": "A collection of repositories is not yet an integrated scientific platform. State the hypotheses that would justify the integration. BuildCompiler’s SBOL 2 core and SBOLInventory’s SBOL 3 profile require an explicit interface. Fenix-to-spatial-model transfer requires semantic validation. Predictive improvement requires held-out and prospective experiments.",
+    "ref": "lab",
+    "image": null,
+    "slide": 30,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "A genetic oscillator can test the complete loop",
+    "cards": null,
+    "take": "",
+    "note": "Use oscillators because they connect my previous dynamics work to the current toolchain. Define the prospective question before collecting the test data. Assess period, amplitude and growth context using consistent protocols and units. Track whether the next design improves a prespecified target. This is a proposed study, not a completed result.",
+    "ref": "lab",
+    "image": null,
+    "slide": 31,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Hybrid model transfer needs prospective testing",
+    "cards": null,
+    "take": "",
+    "note": "Explain why hybrid modelling is attractive without claiming it always wins. Compare against simpler mechanistic and learned baselines on the same question. Use splits that prevent related sequences or experimental replicates leaking into evaluation. Prospective measurements are needed to test whether a predicted improvement becomes a useful design decision.",
+    "ref": "lab",
+    "image": null,
+    "slide": 32,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Biological dynamics could support computation",
+    "cards": null,
+    "take": "",
+    "note": "Distinguish a dynamic genetic circuit from an intelligent system. The latter needs a defined computational task and a measurable response. Phase-based logic and reservoir computing provide research directions grounded in dynamics. Host-associated digital twins remain longer-term model-development and validation goals, not deployed medical systems.",
+    "ref": "lab",
+    "image": null,
+    "slide": 33,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "One platform could serve health and agriculture",
+    "cards": null,
+    "take": "",
+    "note": "Connect health and agriculture through the shared platform rather than listing diseases the lab can cure. Early applications should pose tractable sensing or community-control tasks. My earlier agricultural remote-sensing experience offers a link to future bidirectional communication between crops and external instruments. Invite collaborators to help define and test these tasks.",
+    "ref": "lab",
+    "image": null,
+    "slide": 34,
+    "layout_source": "src/sections/story.tex",
+    "fallback": "Labelled conceptual TikZ diagram"
+  },
+  {
+    "title": "Shared tools can enable programmable biology",
+    "cards": null,
+    "take": "",
+    "note": "Thank the teams behind the work, including Tim Rudge, Chris Myers, collaborators at participating institutions, students and open-source contributors. Close by restating the three takeaways and invite questions about both the technical programme and opportunities to collaborate. Leave the lab and repository links visible.",
+    "ref": "lab",
+    "image": null,
+    "slide": 35,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Publications establish complementary foundations",
+    "cards": null,
+    "take": "",
+    "note": "Use this map to direct questions to the relevant paper. The CV also includes mitochondrial-biology work and methods chapters. These establish broader experience but are not the main seminar narrative.",
+    "ref": "patterns,rates,loica,xdc,fair",
+    "image": null,
+    "slide": 36,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "SBOL contributions connect standards, tools and service",
+    "cards": null,
+    "take": "",
+    "note": "Refer to the supplied CV and papers for dates and roles. Avoid attributing ownership of a community standard to any one contributor.",
+    "ref": "sbol,buildpaper,visual",
+    "image": null,
+    "slide": 37,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Collaboration depends on shared interfaces",
+    "cards": null,
+    "take": "",
+    "note": "Refer to the public consortium descriptions and the application statement. Do not infer industrial membership of CHARMME from EBUGS partner lists.",
+    "ref": "collab,cv",
+    "image": null,
+    "slide": 38,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Fenix development has explicit implementation limits",
+    "cards": null,
+    "take": "",
+    "note": "Explain the difference between the current alpha implementation, numerical checking and the intended successor. No compatibility guarantee is made.",
+    "ref": "fenix",
+    "image": null,
+    "slide": 39,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Numerical checks establish numerical agreement",
+    "cards": null,
+    "take": "",
+    "note": "The local manuscript evidence reports analytical errors and conservation checks. Refer to the archived protocol and source digest rather than presenting them as fresh execution in this deck.",
+    "ref": "fenix",
+    "image": null,
+    "slide": 40,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Build planning and inventory serve distinct roles",
+    "cards": null,
+    "take": "",
+    "note": "A qualified asset candidate is not itself a feasible scheduled plan. Integration needs checked mappings and preservation of identities.",
+    "ref": "compiler,inventory",
+    "image": null,
+    "slide": 41,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "AI evidence must match the claim",
+    "cards": null,
+    "take": "",
+    "note": "The local VCC deck documents model implementation, not a final challenge ranking. TITANS training and generation diagnostics should not be interpreted as validated biological function. More detailed source decks are available in this repository.",
+    "ref": "seq,atcg",
+    "image": null,
+    "slide": 42,
+    "layout_source": "src/sections/story.tex"
+  },
+  {
+    "title": "Sources — modelling and characterization",
+    "slide": 43,
+    "layout_source": "src/sections/story.tex",
+    "take": "",
+    "cards": null,
+    "note": "Full APA entries, including publication locators and DOI or URL where available."
+  },
+  {
+    "title": "Sources — standards and experimental data",
+    "slide": 44,
+    "layout_source": "src/sections/story.tex",
+    "take": "",
+    "cards": null,
+    "note": "Full APA entries, including publication locators and DOI or URL where available."
+  },
+  {
+    "title": "Sources — community and software",
+    "slide": 45,
+    "layout_source": "src/sections/story.tex",
+    "take": "",
+    "cards": null,
+    "note": "Full APA entries, including publication locators and DOI or URL where available."
+  },
+  {
+    "title": "Sources — research artifacts",
+    "slide": 46,
+    "layout_source": "src/sections/story.tex",
+    "take": "",
+    "cards": null,
+    "note": "Full APA entries, including publication locators and DOI or URL where available."
+  }
+]

@@ -1,0 +1,58 @@
+% Editable conceptual build workflow. No executed robot run is implied.
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line join=round,
+  every node/.style={text=DRAGGONDeepViolet}]
+% Stage labels align horizontally; color follows the shared lab semantics.
+\foreach \x/\label in {9.2/{OT-2 assembly},13.0/{Assembled plasmid}}
+ \node[font=\bfseries\fontsize{11}{13}\selectfont,align=center] at (\x,4.15) {\label};
+\input{../figures/source/design-inventory-inputs}
+% OT-2 schematic: enclosure, gantry, pipette and work deck.
+\filldraw[fill=white,draw=DRAGGONDeepViolet,line width=1pt] (7.76,.8) rectangle (10.45,3.5);
+\draw[DRAGGONViolet!65,line width=1pt] (7.76,3.5)--(8.1,3.78)--(10.7,3.78)--(10.45,3.5)
+ (10.7,3.78)--(10.7,1.08)--(10.45,.8);
+\fill[DRAGGONViolet!12] (7.92,.95) rectangle (10.29,1.65);
+\draw[DRAGGONViolet,line width=1.6pt] (8.0,3.0)--(10.2,3.0);
+\filldraw[fill=DRAGGONViolet!30,draw=DRAGGONDeepViolet] (8.78,2.63) rectangle (9.38,3.22);
+\draw[line width=2pt,DRAGGONDeepViolet] (9.0,2.63)--(9.0,2.15);
+\draw[line width=.9pt,DRAGGONDeepViolet] (9.0,2.15)--(9.0,1.89);
+\foreach \x/\y in {8.1/1.05,8.83/1.05,9.56/1.05,8.1/1.38,8.83/1.38,9.56/1.38}
+ \draw[DRAGGONViolet!55,fill=white,rounded corners=.3mm] (\x,\y) rectangle +(.52,.23);
+\filldraw[fill=DRAGGONGreen!25,draw=DRAGGONViolet] (8.83,1.38) rectangle +(.52,.23);
+\foreach \x in {8.91,9.05,9.19}\fill[DRAGGONDeepViolet] (\x,1.49) circle (.025);
+\node[font=\bfseries\fontsize{8}{10}\selectfont] at (9.1,1.77) {OT-2};
+\node[font=\fontsize{9}{11}\selectfont] at (9.2,.4) {Reviewed assembly plan};
+% Product backbone and the same four glyphs, bent around its top edge.
+\begin{scope}[shift={(13.0,2.13)}]
+ \draw[DRAGGONMuted!65,line width=1.2pt] (0,0) circle (1.04);
+ % Promoter: radial stem, then a rightward transcription arrow on a curved cap.
+ \draw[->,DRAGGONViolet,line width=1.7pt]
+  (148:1.04)--(148:1.52) arc[start angle=148,end angle=126,radius=1.52];
+ % RBS: orange semicircle, tangent to the circular DNA backbone.
+ \begin{scope}[shift={(113:1.04)},rotate=23]
+  \filldraw[fill=DRAGGONOrange,draw=DRAGGONOrange,line width=1pt]
+   (-.22,0) arc[start angle=180,end angle=0,radius=.22]--cycle;
+ \end{scope}
+ % CDS: bend the input arrow using polar coordinates about the plasmid centre.
+ % Arc length s maps to theta = 55 deg - s/R; transverse offset n maps to R+n.
+ % The body edges are concentric arcs R +/- .26. A constant-angle tail is
+ % radial, hence perpendicular to both arcs and the circular DNA backbone.
+ \def\cdsRadius{1.04}
+ \pgfmathsetmacro{\cdsOuterRadius}{\cdsRadius+.26}
+ \pgfmathsetmacro{\cdsInnerRadius}{\cdsRadius-.26}
+ \pgfmathsetmacro{\cdsTailAngle}{55+deg(.70/\cdsRadius)}
+ \pgfmathsetmacro{\cdsTipAngle}{55-deg(.31/\cdsRadius)}
+ \filldraw[fill=DRAGGONGreen!65,draw=DRAGGONDeepViolet,line width=.8pt]
+  (\cdsTailAngle:\cdsOuterRadius)
+  arc[start angle=\cdsTailAngle,end angle=55,radius=\cdsOuterRadius]
+  --(\cdsTipAngle:\cdsRadius)--(55:\cdsInnerRadius)
+  arc[start angle=55,end angle=\cdsTailAngle,radius=\cdsInnerRadius]
+  --cycle;
+ % Terminator: dark-purple stem and a curved T bar.
+ \draw[DRAGGONDeepViolet,line width=1.7pt] (23:1.04)--(23:1.52)
+  (33:1.52) arc[start angle=33,end angle=13,radius=1.52];
+\end{scope}
+\node[font=\bfseries\fontsize{10}{12}\selectfont,align=center] at (13.0,2.13) {Gene +\\backbone};
+\node[font=\fontsize{9}{11}\selectfont] at (13.35,.3) {Assembled plasmid};
+% Flow arrows sit between the scientific objects, rather than through them.
+\draw[link] (6.5,2.1)--(7.48,2.1);
+\draw[link] (10.92,2.1)--(11.72,2.1);
+\end{tikzpicture}

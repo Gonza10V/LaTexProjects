@@ -1,0 +1,4 @@
+x' = x*(1-x) - f*y*(x-q) / (x+q)
+y' = eps * (x-y)
+par eps=0.1, q=0.025, f=0.5
+done

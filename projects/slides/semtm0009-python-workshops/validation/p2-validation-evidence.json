@@ -1,0 +1,244 @@
+{
+  "timestamp_utc": "2026-10-04T05:05:57.722853+00:00",
+  "python": "3.12 locked project environment",
+  "source_sha256": "3e05d38022160a38e3f26f796cd1e7fdbf3fee9f80e53ef607c1b7dd48af3942",
+  "executed_sha256": "b44118cb6fc33d9e8d139378a46fd4b9a03e9d9aba44d7c8f22b473a62de76ca",
+  "elapsed_seconds": 21.592026242055,
+  "cell_count": 47,
+  "figure_count": 23,
+  "figures": [
+    {
+      "stem": "p2-toggle-timeseries",
+      "cell": "p2-toggle-timeseries",
+      "png_sha256": "bb98b9b1473f423b7b3465228890b689321b82901e203a5e5d70708a5fb1feca",
+      "pdf_sha256": "0a86e8faf01c713048a749cad5f2936a574895c318e2506a7d8717f412f89108",
+      "size": [
+        1640,
+        650
+      ]
+    },
+    {
+      "stem": "p2-toggle-grid",
+      "cell": "p2-toggle-phase",
+      "png_sha256": "87757a51b4ba5a57f187dbd28906e77ac2904929f56db9ff7c5305f469d7047d",
+      "pdf_sha256": "467289cde9746c12f87e8fa4cc6e3b8682077580dab71e507ef89fad2c0a40ac",
+      "size": [
+        992,
+        848
+      ]
+    },
+    {
+      "stem": "p2-toggle-arrows",
+      "cell": "p2-toggle-phase",
+      "png_sha256": "007c34e93d1e20d2190b22cf3cac77445da7dd8a6f8fb3ae0c779fb56584aade",
+      "pdf_sha256": "560dccbceff65247068287d002c7ddb6b506f39d5c6cc80a619785aacbfaa571",
+      "size": [
+        992,
+        848
+      ]
+    },
+    {
+      "stem": "p2-toggle-nullclines",
+      "cell": "p2-toggle-phase",
+      "png_sha256": "cecaafea0b8d694596833df2f860cf2fdbac20a420eb642de90983c9bb7a2a80",
+      "pdf_sha256": "72fcc7b654b6cec41c3f183d2155fd4ecd3c5d0491f975bd8a5cacac9f8cfdb4",
+      "size": [
+        992,
+        848
+      ]
+    },
+    {
+      "stem": "p2-toggle-roots",
+      "cell": "p2-toggle-phase",
+      "png_sha256": "de6a8f257331d660b03b0e93efbf43410255245e55448386dba0604d6fac36f6",
+      "pdf_sha256": "556f5592d407f177242fe7dc4d1beaecca0798182e5851e5cb90ec97fe8a07ec",
+      "size": [
+        992,
+        848
+      ]
+    },
+    {
+      "stem": "p2-toggle-trajectories",
+      "cell": "p2-toggle-phase",
+      "png_sha256": "fe974b88eb28d59e4af08e246686764469ce9c9af1ffb9d20a345cda988abe7c",
+      "pdf_sha256": "b7f0e835bdc10e431e988244724071eb4ed69fd35cd12641d43f2ffd773d0703",
+      "size": [
+        992,
+        848
+      ]
+    },
+    {
+      "stem": "p2-toggle-basins",
+      "cell": "p2-toggle-basins",
+      "png_sha256": "11c001d760d80b6b1365e427b494188e6bc8520fd3e963b6f2c53eebfc8a2d31",
+      "pdf_sha256": "dafa6d3ead269feb233ab4719109e2a89f9a42c6ab79918d40b5c8e488cdcf9e",
+      "size": [
+        1010,
+        848
+      ]
+    },
+    {
+      "stem": "p2-toggle-branches",
+      "cell": "p2-toggle-branches",
+      "png_sha256": "b047c11c2d32ccf1670ffd1f02468c95e83a156965edf103ec20474a2cbd6b1d",
+      "pdf_sha256": "fa9021e22aa366f6bf247b64b0a48f9c3925abb7b53d22eeef9ec78c7bdb0061",
+      "size": [
+        1280,
+        974
+      ]
+    },
+    {
+      "stem": "p2-toggle-parameter-map",
+      "cell": "p2-toggle-map",
+      "png_sha256": "db1a5d587dbfec12f37a818ade8ec18d0888d38b6deb551c288db302ac78453c",
+      "pdf_sha256": "6b9c19014f728de9d4a5b30e4d34ce50985d43d9a6b66b3b8f3e1c7f224b3651",
+      "size": [
+        1675,
+        776
+      ]
+    },
+    {
+      "stem": "p2-repressilator-timeseries",
+      "cell": "p2-rep-timeseries",
+      "png_sha256": "cf320c25f896377bbe50191b094e3ba950e41480120371de0fdb1f054ea5f7dd",
+      "pdf_sha256": "8ced9007fca4089995b904eea36ca231c6ade2c73260ec74580000e5302fad1f",
+      "size": [
+        1820,
+        686
+      ]
+    },
+    {
+      "stem": "p2-repressilator-amplitude-sweep",
+      "cell": "p2-rep-amplitude-sweep",
+      "png_sha256": "394b3d8f95b2d2d06090121b1fc0b7a137deb87e63b10e412a9bed84c0545279",
+      "pdf_sha256": "2bd11d92447782552259c7862def3694bbdfec4092c77d5ad96fe7ed7f32bfd2",
+      "size": [
+        2036,
+        578
+      ]
+    },
+    {
+      "stem": "p2-repressilator-alpha-traces",
+      "cell": "p2-rep-sweep-traces",
+      "png_sha256": "a3ba6b078f36fd48ccfa8b76ba026f069ffb005dca46391dbe041009f0958237",
+      "pdf_sha256": "03f03e9516c585f22d05f19c5eb5e657d9b9e6aeb00be5737805438b4841cdae",
+      "size": [
+        2036,
+        596
+      ]
+    },
+    {
+      "stem": "p2-repressilator-signal",
+      "cell": "p2-rep-signal-code",
+      "png_sha256": "c936c89b249bd98aad34b4a7553f3720a670624de84e031b95d4a66150bff486",
+      "pdf_sha256": "e8fa412bf499b18ccf3dcf8ca023d4b4e91902eefd56881ec98ed920b21953c9",
+      "size": [
+        1820,
+        668
+      ]
+    },
+    {
+      "stem": "p2-repressilator-state-space",
+      "cell": "p2-rep-space",
+      "png_sha256": "3eed48253a6477655b9806a9913102beff12f673f95cbfe03b9bd85b3ed66a4b",
+      "pdf_sha256": "8a6d219f7114bbc7cf10d775926c0f827779be633684f26ae85db9d1e8446386",
+      "size": [
+        1573,
+        776
+      ]
+    },
+    {
+      "stem": "p2-repressilator-equilibrium-sweep",
+      "cell": "p2-rep-sweep",
+      "png_sha256": "6e2aeb5f47979d03d0aefe298315c0d5c7c3e990a33389cad2db06cce3ac8ee6",
+      "pdf_sha256": "e3fcf4e95c31acafbdd7ea8392af6c36fbf435b3717920ef4c8f38d901fee38e",
+      "size": [
+        1208,
+        920
+      ]
+    },
+    {
+      "stem": "p2-repressilator-orbit-envelope",
+      "cell": "p2-rep-orbit-envelope",
+      "png_sha256": "8bf20b27a0aadc3e90dad851934e70ada703a3cec899f3ece0bbe80cf87dc0d5",
+      "pdf_sha256": "8f62e89c337ab27a65caf8bc5db42d93c329afcca1bd4a8670c47a995229a0de",
+      "size": [
+        1172,
+        704
+      ]
+    },
+    {
+      "stem": "p2-brusselator-interactions",
+      "cell": "p2-bruss-flow",
+      "png_sha256": "999f1c2c9dd30795253732d63b283c7663564598bd4366a307f96a1d3adf8db0",
+      "pdf_sha256": "842b1470b743ff8378a4ac15fdb3b516a0cc49cf52d8df55b0d6fa4284132ecf",
+      "size": [
+        1316,
+        524
+      ]
+    },
+    {
+      "stem": "p2-brusselator-timeseries",
+      "cell": "p2-bruss-matched",
+      "png_sha256": "7e5e1a6ec99707ba51834d596f2a213c37321b3e22ea5e95ee5c8d339cf6ce53",
+      "pdf_sha256": "6c9a82a8b9bf10ac5cd1b838afb9115fe6183a5fcb9357b8b9841563cf5af530",
+      "size": [
+        1730,
+        974
+      ]
+    },
+    {
+      "stem": "p2-brusselator-phase",
+      "cell": "p2-bruss-phase",
+      "png_sha256": "044c790213f89f384f805f7b934dd5880d919ce264fe9a081ed9631483077961",
+      "pdf_sha256": "f35373a508940f1dcce832b1daf05835ab69fba315dda9bc88150f24c532e627",
+      "size": [
+        1730,
+        740
+      ]
+    },
+    {
+      "stem": "p2-brusselator-sweep",
+      "cell": "p2-bruss-sweep",
+      "png_sha256": "5393d50860ef319571da17943b798614390788f55f4283c256eec6a416f47ee8",
+      "pdf_sha256": "b89cea7541d7a715b52e129f60fbbcb2a974bfd5d1938bfb0c9fca97797fa7f2",
+      "size": [
+        1190,
+        934
+      ]
+    },
+    {
+      "stem": "p2-optional-hysteresis",
+      "cell": "p2-optional-hysteresis",
+      "png_sha256": "812f07ba95cc2d6607525caabe45b9c2e89a760bd41817ae85bd03fa32885ffb",
+      "pdf_sha256": "b1d495a09be404120de3ad88b7311ec54f3df7e3dd343ad1cf115a9a24a1d7e0",
+      "size": [
+        1100,
+        686
+      ]
+    },
+    {
+      "stem": "p2-optional-cooperativity",
+      "cell": "p2-optional-cooperativity",
+      "png_sha256": "5a874794acfb42c8e3ca86f93a6b009970b31c5a15745317ff0bd1433016b701",
+      "pdf_sha256": "b8fd68cec2138c90be73e65000650b52411e570ef511daa7475bec16cfd29583",
+      "size": [
+        1468,
+        686
+      ]
+    },
+    {
+      "stem": "p2-optional-periodic-orbit",
+      "cell": "p2-optional-orbit",
+      "png_sha256": "a5a11533711b132d1542007c11d837a401bfe5b9cd1dc43f6c9e8b4b14cfd2e6",
+      "pdf_sha256": "bf1e06751e59760614082a37d84d141721b3fd10a806db91882c1a2433d08561",
+      "size": [
+        1568,
+        632
+      ]
+    }
+  ],
+  "fresh_remote_colab": "not_run",
+  "source_unchanged": true,
+  "inline_png_parity": true
+}

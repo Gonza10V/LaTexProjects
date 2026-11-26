@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/DRAGGON-Lab/GG",
+  "title": "GG Circuit",
+  "retrieved": "2026-11-10",
+  "commit": "22330fc45a47d4f98c461e2b65323c09ed23d53b",
+  "readme_blob_sha": "4cf2a1d5a1dc93e976bac1b7c01de3b9e16de94c",
+  "readme_url": "https://github.com/DRAGGON-Lab/GG/blob/22330fc45a47d4f98c461e2b65323c09ed23d53b/README.md",
+  "snapshot": "GG-README.md",
+  "evidence_type": "Repository documentation; application not executed for this presentation",
+  "diagram": "Original editable TikZ conceptual workbench; not an application screenshot",
+  "claims": [
+    {
+      "claim": "Scientific code editing and local Python execution with figure output",
+      "section": "Editor page"
+    },
+    {
+      "claim": "AI assistance with contextual attachments, skills and MCP tool integrations",
+      "section": "AI page and assistant surfaces"
+    },
+    {
+      "claim": "Database inspection, workspace history and backup/recovery",
+      "section": "Database page; Editor page; Backup and restore"
+    }
+  ],
+  "snapshot_sha256": "f3fa30f96351e191e467c7be923d85dc58a67f3c807732fd1cf19792e839700e"
+}

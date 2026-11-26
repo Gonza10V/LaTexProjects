@@ -1,0 +1,28 @@
+[
+  {
+    "source": "/Users/gonzalovidal/Downloads/featured_hu_5e91e997097f6677.webp",
+    "source_sha256": "392346009f81e1b4170c12fcd31eeb480342c46942baa2b416733960a147e85d",
+    "file": "figures/generated/neuromorphic-genetic-networks.png",
+    "sha256": "b9f59f3ff27509e036768ad781eb98220399c8eba012115af5bbe79b73415b5b",
+    "modification": "Lossless RGB PNG conversion; entire presenter-supplied illustration retained",
+    "original_authorship": "Not specified by presenter",
+    "license": "Presenter-requested reproduction; no additional license asserted"
+  },
+  {
+    "source": "/Users/gonzalovidal/Gonzalo/Synthetic Biology/Bibliography/KAN: Kolmogorov\u2013Arnold Networks.pdf",
+    "source_sha256": "c04339e34ac3f4a8695a74c59e2a0a4f332cfdcb3831a12696d5192cec2ed713",
+    "file": "figures/generated/kan-figure01.pdf",
+    "sha256": "ba4b2f43d73d8927971c2f1702a64dfe7404da510b949a811d2281a87e554747",
+    "pdf_page": 1,
+    "figure": "0.1",
+    "crop_top_left_pdf_points": [
+      140,
+      476,
+      326,
+      204
+    ],
+    "page_height_points": 792,
+    "modification": "Vector crop; complete comparison table including panels a\u2013d and equations; caption excluded",
+    "citation": "Liu et al. (2025), arXiv:2404.19756v5, accepted ICLR 2025"
+  }
+]

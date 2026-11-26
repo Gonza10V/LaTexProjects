@@ -1,0 +1,24 @@
+Neural long-term memory is attractive for genomic sequence modeling because
+constraints span nucleotides, motifs, genes, and chromosome organization. We
+first reconstruct the C16 exploratory study: a 2.52-million-parameter,
+four-block Memory-as-Context model trained on 5,000,060 valid bases from a
+leakage-controlled, ordered-stream corpus. The implementation combines causal
+attention with a stream-local residual neural memory updated by gradients of a
+key--value association loss. C16 reached 1.9828 held-out bits per base (BPB) on
+38,926 validation bases. A controlled 64-pair probe reduced reconstruction
+error by 9.60--11.31\% in all four blocks. Unrestricted temperature-0.8
+decoding recovered near-reference diversity and gene-call rate, but generated
+GC fraction, six-mer distribution, coding density, gene length, and intergenic
+organization remained mismatched. We then extend the study with C19, a
+12-block, width-256 exact-memory model using accession-balanced,
+complete-replicon E25 rotation. At the 8 August 2026 cumulative boundary, C19
+had processed 21,299,904 bases in 36,979 steps (81.72\% of the fixed panel).
+Its latest 500-step mean was 1.92380 training BPB and its best window, 1.92125,
+ended close to the current frontier. Neural-memory telemetry remained finite
+and active but included rare severe excursions followed by recovery. A
+step-26,250 generation smoke completed, including Prodigal, yet generated DNA
+was GC-rich, locally under-diverse, and over-called as coding. The first
+step-32,000 context evaluation stopped before inference; its selector defect
+has been corrected but not rerun. C19 therefore supplies stronger training and
+diagnostic evidence, not a valid held-out improvement or causal adaptive-memory
+benefit claim.

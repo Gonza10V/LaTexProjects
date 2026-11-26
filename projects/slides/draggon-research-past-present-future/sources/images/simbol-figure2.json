@@ -1,0 +1,16 @@
+{
+  "source": "/Users/gonzalovidal/Downloads/SimBOL.pdf",
+  "source_sha256": "c10d3d57646fd3a889a1d24f1a0167b4e92e64548fd60ed5aaecb48ada6eaa00",
+  "pdf_page": 14,
+  "figure": 2,
+  "crop_top_left_pdf_points": [
+    56,
+    69,
+    484,
+    389
+  ],
+  "page_height_points": 841.89,
+  "modification": "vector crop; four panels retained, caption omitted; annotations/bookmarks discarded",
+  "sha256": "6962c168a35bbd65d10d1e564849772fb1b447ca80f0e2db4e3ce1aa2a0863f8",
+  "status": "presenter-supplied manuscript figure; publication date/journal not specified in supplied PDF"
+}

@@ -1,0 +1,10 @@
+# Document sources
+
+- Presenter-supplied brief: `/Users/gonzalovidal/Downloads/gonzalo_ai_aided_biodesign_6_slide_brief.md`, read 2026-10-18. It supplies the six-slide narrative, script, presenter biography, and epistemic boundaries. Kept outside the repository because it is a local source document.
+- DRAGGON Lab, [Research](https://draggonlab.org/research/), accessed 2026-10-18. The research page was temporarily unavailable to the web retrieval tool; the research names and descriptions were cross-checked against the [lab homepage](https://draggonlab.org/), accessed 2026-10-18.
+- DRAGGON Lab, [Homepage and DBTL tool overview](https://draggonlab.org/), accessed 2026-10-18. Supports the five research names, lab acronym, software stage roles, and application directions.
+- Presenter-supplied **Sequence-to-Signal: Design, Build, Test and Learn of Programmable RNA Biosensors** project description in this conversation, updated 2026-10-20. Authority for the SEMTM0003 project scope, 18 planned circuit designs, experimental methods, modelling aims, and limitations. The presenter specified a 125–500 bp approved safe viral sequence and optional cell-free porting.
+- Simon Ausländer and Martin Fussenegger, ["Toehold gene switches make big footprints," *Nature* 516, 333–334 (2014)](https://doi.org/10.1038/516333a), Figure 1; checked 2026-10-20. The presenter supplied a WebP copy of the figure for the new mechanism slide. The publisher page attributes the figure to this article and links to reprints and permissions; no open reuse licence is stated there.
+- Five primary economic sources supporting the new impact slide are mapped claim by claim, with scope and caveats, in [`impact-evidence.md`](impact-evidence.md). The slide contains direct hyperlinks beneath each burden statement.
+
+Displayed layouts are authored in `src/main.tex` as vector TikZ diagrams. Slide 4 embeds the publisher's mechanism illustration, and slide 5 embeds a rendering of the presenter-supplied SVG in `sources/images/`. Slide 7 reports published economic estimates for motivation; it contains no sensor performance or avoided-cost results.

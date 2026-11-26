@@ -1,0 +1,633 @@
+\ifdefined\HANDOUT
+  \documentclass[aspectratio=169,11pt,handout]{beamer}
+\else
+  \documentclass[aspectratio=169,11pt]{beamer}
+\fi
+\input{common/preamble}
+% Workshop 1 is intentionally a complete teaching deck.  Use the real frame
+% total in the footer; the lecturer can skip deeper material in class.
+\renewcommand{\MainSlideTotal}{\inserttotalframenumber}
+\workshoptitle{Workshop 1: From ODEs to phase spaces}{Python simulation of continuous-time biological models}
+\newcommand{\toggleu}{u}
+\newcommand{\togglev}{v}
+\newcommand{\toggleudot}{\dot u}
+\newcommand{\togglevdot}{\dot v}
+\newcommand{\ToggleCircuit}{%
+  \begin{tikzpicture}[node distance=20mm]
+    \node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!10,
+      minimum width=20mm,minimum height=9mm] (geneu) {Gene $\toggleu$};
+    \node[draw=DRAGGONGreen!70!black,rounded corners,fill=DRAGGONGreen!12,
+      right=of geneu,minimum width=20mm,minimum height=9mm] (genev) {Gene $\togglev$};
+    \draw[-|,thick,BristolRed,bend left=24] (geneu) to
+      node[midway,above,fill=white,inner sep=1pt] {protein $\toggleu$} (genev);
+    \draw[-|,thick,BristolRed,bend left=24] (genev) to
+      node[midway,below,fill=white,inner sep=1pt] {protein $\togglev$} (geneu);
+  \end{tikzpicture}%
+}
+\newcommand{\ToggleEquations}{%
+  \begin{align*}
+    \toggleudot&=\frac{\alpha_1}{1+\togglev^\beta}-\toggleu,\\
+    \togglevdot&=\frac{\alpha_2}{1+\toggleu^\gamma}-\togglev.
+  \end{align*}%
+}
+\begin{document}
+\input{common/opening}
+\workshopagenda
+  {From biological processes to continuous-time equations}
+  {How numerical solvers turn rates into trajectories}
+  {Guided FitzHugh-Nagumo phase portrait step by step}
+  {Model a genetic toggle to interpret dynamical behaviour}
+  {Gain a modelling intuition}
+  {Understand ODE solvers}
+  {Create phase portraits}
+
+\begin{frame}{Example model: protein abundance evolves over time}
+  A protein is produced at rate $k_{\mathrm{prod}}$ and each molecule is removed
+  at rate $k_{\mathrm{deg}}$.
+  \[
+    \frac{\mathrm dP}{\mathrm dt}
+    =\underbrace{k_{\mathrm{prod}}}_{\text{production}}
+     -\underbrace{k_{\mathrm{deg}}P}_{\text{degradation}},
+    \qquad P(0)=P_0.
+  \]
+  \begin{alertblock}{Let's model together}
+    Name a biological quantity that changes over time. What increases it? What
+    decreases it? Which terms should depend on the current amount?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{An ODE describes change along one independent variable}
+  \small
+  \setlength{\abovedisplayskip}{5pt}
+  \setlength{\belowdisplayskip}{5pt}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.45\textwidth}
+    \textbf{Independent variable:} time $t$ in this course.
+    \[
+      \frac{\mathrm dP}{\mathrm dt}
+      =k_{\mathrm{prod}}-k_{\mathrm{deg}}P,
+      \qquad P(0)=1
+    \]
+    The function $P(t)$ gives protein abundance at each time. Its
+    solution is a trajectory through time.
+    \begin{block}{An ODE can have several states}
+      A model with $v(t)$ and $w(t)$ is still an ODE model: both states share
+      the single independent variable $t$.
+    \end{block}
+    \column{0.51\textwidth}
+    \textbf{Question:} How do quantities change through time?
+    \centering
+    \includegraphics[width=\textwidth]{ode-protein-timecourse.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A PDE extends the same idea across space}
+  \footnotesize
+  \setlength{\abovedisplayskip}{4pt}
+  \setlength{\belowdisplayskip}{4pt}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \textbf{Independent variables:} space $x,y,z$ and time $t$.
+
+    Replace the well-mixed quantity $P(t)$ with a \textbf{field}
+    $c(x,y,z,t)$: a value at every position and time.
+    \[
+      \underbrace{\frac{\partial c}{\partial t}}_{\text{change in time}}
+      =\underbrace{D\nabla^2c}_{\text{spread through space}}
+       +\underbrace{R(c)}_{\text{local reaction}}
+    \]
+    The local rate $R(c)$ is ODE-like. The spatial term couples neighbouring
+    locations, allowing protein concentration to diffuse.
+    \begin{alertblock}{The defining distinction}
+      An ODE has one independent variable. A PDE extends the idea to multiple
+      independent variables---here, space and time.
+    \end{alertblock}
+    \column{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.91\textwidth]{pde-concentration-surface.pdf}
+    \par\vspace{1pt}
+  \end{columns}
+  \centering\scriptsize The course focuses on time-dependent ODEs; numerical
+  PDE methods are outside this workshop.
+\end{frame}
+
+\begin{frame}{A continuous-time model turns processes into rates}
+  \[
+    \dot{\vect{x}}=\vect f(t,\vect{x};\vect\theta),
+    \qquad \vect{x}(0)=\vect{x}_0.
+  \]
+  \begin{description}
+    \item[$\vect{x}$] dynamic state: biological quantities with appropriate units;
+    \item[$\vect f$] rates of change created by the included processes;
+    \item[$\vect\theta$] parameters controlling process strengths and timescales;
+    \item[$\vect{x}_0$] observed or hypothetical initial state.
+  \end{description}
+  \par\vspace{1pt}
+  The model describes how the state evolves; solving it produces a trajectory through time.
+\end{frame}
+
+\begin{frame}{ODE solvers approximate a trajectory one step at a time}
+  \small An ODE gives the local rate $\dot x=f(t,x)$. A solver samples this rate
+  to estimate the next state. Practical solvers can also vary $\Delta t$ to control error.
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \centering\textbf{Euler: one slope per step}\par
+    \includegraphics[width=0.70\textwidth]{solver-euler.pdf}
+    \par\smallskip
+    \textit{One local slope:}\quad
+    $x_{n+1}=x_n+\Delta t\,f(t_n,x_n)$
+    \par\smallskip
+    \raggedright
+    \textbf{Advantage:} simple and inexpensive.\par
+    \textbf{Limitation:} first-order accuracy; error can accumulate quickly.
+    \column{0.48\textwidth}
+    \centering\textbf{Runge--Kutta 4: four slopes per step}\par
+    \includegraphics[width=0.70\textwidth]{solver-rk4.pdf}
+    \par\smallskip
+    \textit{Weighted mean of four slopes:}\quad
+    $x_{n+1}=x_n+\dfrac{\Delta t}{6}(k_1+2k_2+2k_3+k_4)$
+    \par\smallskip
+    \raggedright
+    \textbf{Advantage:} much more accurate for the same $\Delta t$.\par
+    \textbf{Limitation:} more rate evaluations per step.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{FitzHugh--Nagumo, a neuroscience excitable-cell model}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{align*}
+      \dot v &= v-\frac{v^3}{3}-w+I,\\
+      \dot w &= \varepsilon(v+0.7-0.8w).
+    \end{align*}
+    \column{0.47\textwidth}
+    \begin{itemize}
+      \item $v$: fast voltage state;
+      \item $w$: slow recovery state;
+      \item $I$: applied stimulus;
+      \item $\varepsilon=0.08$: timescale separation.
+    \end{itemize}
+  \end{columns}
+  \begin{block}{What the model represents}
+    The fast variable $v$ produces rapid activation, while the slower variable
+    $w$ provides recovery. Their interaction can produce rest, a single
+    excitation, or repeated oscillations.
+  \end{block}
+  \begin{alertblock}{Question}
+    Does changing $I$ move the cell between rest, excitation, and sustained oscillation?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{Translate mathematical abstractions into code}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.43\textwidth}
+    \begin{align*}
+      \vect x&=(v,w),\\
+      \vect\theta&=(I,\varepsilon),\\
+      \vect f(\vect x;\vect\theta)&=
+      \begin{bmatrix}
+      v-v^3/3-w+I\\
+      \varepsilon(v+0.7-0.8w)
+      \end{bmatrix}.
+    \end{align*}
+    \column{0.54\textwidth}
+\begin{lstlisting}
+def fhn(t: float, state: FloatArray,
+        p: FHNParameters) -> FloatArray:
+    v, w = state
+    v_dot = v - v**3/3 - w + p["I"]
+    w_dot = p["epsilon"]*(v + 0.7 - 0.8*w)
+    return np.array([v_dot, w_dot])
+\end{lstlisting}
+  \end{columns}
+  
+  \begin{alertblock}{The signature encodes the mathematical interface}
+    \texttt{FloatArray} represents $\vect x$ and $\dot{\vect x}$; the typed
+    parameter schema catches missing or misspelled names. Signs and state order
+    still require mathematical tests.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{The time series shows how both FitzHugh--Nagumo variables change}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+\begin{lstlisting}
+pars: FHNParameters = {
+    "I": 0.5, "epsilon": 0.08}
+times: FloatArray = np.linspace(
+    0.0, 120.0, 2400)
+sol = simulate(fhn, [-1.0, 1.0],
+               (0.0, 120.0), pars,
+               t_eval=times)
+
+fig, ax = plt.subplots()
+ax.plot(sol.t, sol.y[0], label="v")
+ax.plot(sol.t, sol.y[1], label="w")
+ax.set(xlabel="time", ylabel="state")
+ax.legend(ncol=2)
+\end{lstlisting}
+    \column{0.49\textwidth}
+    \raggedright
+    Solving $\dot{\vect x}=\vect f(t,\vect x;\theta)$ returns one value of
+    each state at every requested time.
+    \par\smallskip
+    \centering
+    \includegraphics[width=\textwidth]{fhn-timeseries.pdf}
+    \par\smallskip
+    \scriptsize Rows of \texttt{sol.y} preserve the state order
+    $\vect x=(v,w)$ used by the model function.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phase space and phase portrait are related, not identical}
+  \begin{description}
+    \item[Phase space] the set of all possible states $(v,w)$.
+    \item[Trajectory] one solution path through phase space from one initial state.
+    \item[Phase portrait] a visual summary of dynamics in phase space: directions,
+      nullclines, equilibria, and representative trajectories.
+  \end{description}
+  \begin{block}{Terminology}
+    We construct a \emph{phase portrait} by plotting dynamical objects in the
+    $(v,w)$ \emph{phase space}.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Step 1: sample the two-dimensional phase space}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    Choose plotting bounds, then create each state at which the rate will be evaluated.
+    \[
+      v_i\in[-2.5,2.5],\qquad
+      w_j\in[-1,2.2].
+    \]
+    The Cartesian product gives the grid $(v_i,w_j)$.
+\begin{lstlisting}
+v = np.linspace(-2.5, 2.5, 21)
+w = np.linspace(-1.0, 2.2, 17)
+V, W = np.meshgrid(v, w)
+
+states = np.column_stack(
+          [V.ravel(), W.ravel()])
+\end{lstlisting}
+    \column{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{fhn-step-grid.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Step 2: evaluate the vector field at every state}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\textwidth}
+    At each grid point, compute and normalise the local direction
+    $(\dot V_{ij},\dot W_{ij})$.
+\begin{lstlisting}
+velocity = np.array([fhn(0.0, state, pars)
+                     for state in states])
+V_dot = velocity[:, 0].reshape(V.shape)
+W_dot = velocity[:, 1].reshape(W.shape)
+
+speed = np.hypot(V_dot, W_dot)
+V_unit = V_dot / speed
+W_unit = W_dot / speed
+
+ax.quiver(V, W, V_unit, W_unit)
+\end{lstlisting}
+    Arrows show the local direction of motion, not a simulated trajectory.
+    \column{0.50\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{fhn-step-quiver.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Step 3: nullclines expose where motion changes direction}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\textwidth}
+    \begin{align*}
+      \dot v=0 &\Rightarrow w=v-v^3/3+I,\\
+      \dot w=0 &\Rightarrow w=(v+0.7)/0.8.
+    \end{align*}
+\begin{lstlisting}
+ax.contour(V, W, V_dot, levels=[0], 
+            colors=["purple"])
+ax.contour(V, W, W_dot, levels=[0], 
+            colors=["green"])
+\end{lstlisting}
+    Their intersections are equilibria because both rates are zero.
+    \column{0.50\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{fhn-step-nullclines.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Step 4: integrate trajectories from chosen initial states}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\textwidth}
+    A trajectory solves the initial-value problem from a specified state.
+\begin{lstlisting}
+for initial in [[-1.5, 1.4], [0.0, 0.0]]:
+    sol = solve_ivp(
+      lambda t, x: fhn(t, x, pars), 
+      (0, 120), initial, rtol=1e-8, 
+      atol=1e-10)
+
+ax.plot(sol.y[0], sol.y[1],
+          color="black")
+\end{lstlisting}
+    Both trajectories approach the same stable oscillation for $I=0.5$.
+    \column{0.50\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{fhn-step-trajectories.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Changing one parameter reorganises the phase portrait}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.96\textwidth]{fhn-phase-portraits.pdf}
+    \caption{The same initial states and $\varepsilon=0.08$ are used in all three
+    panels; only the applied stimulus $I$ changes.}
+  \end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Step 5: solve for intersections of the nullclines}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\textwidth}
+    An equilibrium is a state where every rate is zero:
+    \[
+      \vect f(\vect x^*)=\vect 0.
+    \]
+    A numerical root finder changes a trial state until both residual components
+    are small.
+\begin{lstlisting}
+def residual(state: FloatArray) -> FloatArray:
+    return fhn(0.0, state, pars)
+
+result = root(residual, x0=[-0.8, -0.1])
+x_star = result.x
+error = np.linalg.norm(residual(x_star),
+                       ord=np.inf)
+\end{lstlisting}
+    \column{0.50\textwidth}
+    \begin{block}{Verify, do not just trust the flag}
+      Report the candidate state, solver success and residual norm. Repeat from
+      several starting guesses over a stated search region.
+    \end{block}
+    \[
+      \begin{array}{@{}l@{}}
+        \vect x^*=(-0.805,-0.131),\\[0.35em]
+        \|\vect f(\vect x^*)\|_\infty<10^{-8}.
+      \end{array}
+    \]
+    The root lies at the intersection of the two nullclines.
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Step 6: classify the equilibrium from the Jacobian}
+  Near $\vect x^*$, a small displacement $\vect\eta$ approximately follows
+  \[
+    \dot{\vect\eta}\approx J(\vect x^*)\vect\eta,
+    \qquad J_{ij}=\left.\frac{\partial f_i}{\partial x_j}\right|_{\vect x^*}.
+  \]
+\begin{lstlisting}
+J = numerical_jacobian(fhn, x_star, pars)
+eigenvalues = np.linalg.eigvals(J)
+print(eigenvalues)
+# 0.144 + 0.192j, 0.144 - 0.192j
+\end{lstlisting}
+  \begin{alertblock}{Read the real parts first}
+    Both real parts are positive, so the equilibrium is an unstable spiral.
+    Complex parts describe local rotation; they do not make the state stable.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Step 7: add classified equilibria to the portrait}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.43\textwidth}
+    \begin{description}
+      \item[\textcolor{DRAGGONGreen!70!black}{$\bullet$}] stable node or spiral;
+      \item[$\circ$] unstable node or spiral;
+      \item[$\times$] saddle node;
+      \item[$\diamond$] non-hyperbolic: linearisation is inconclusive.
+    \end{description}
+    Marker shape reports local stability; position reports the state.
+    \column{0.53\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{fhn-step-equilibria.pdf}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Genetic toggle switch, a synthetic biology bistable circuit}
+  \small
+  \begin{columns}[T,onlytextwidth]
+    \column{0.43\textwidth}
+    If $Q$ represses production of $P$ through cooperative binding,
+    \[
+      \text{production of }P
+      =\frac{a_P}{1+(Q/K_P)^\beta}.
+    \]
+    \begin{description}
+      \item[Dynamic range] from maximal production $a_P$ at $Q=0$ toward
+        zero when $Q\gg K_P$.
+      \item[Switching point] $K_P$ is the repressor abundance giving
+        half-maximal production, $a_P/2$.
+      \item[Cooperativity] $\beta$ controls steepness; larger $\beta$ gives a
+        sharper transition around $K_P$.
+    \end{description}
+    \column{0.53\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{hill-repression.pdf}
+    \par\smallskip
+    \scriptsize Example curve: $\beta=4$. Both axes are normalised by the
+    characteristic scales $K_P$ and $a_P$.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Production and degradation give dimensional balances}
+  \begin{align*}
+    \frac{\mathrm dP}{\mathrm dt}
+      &=\frac{a_P}{1+(Q/K_P)^\beta}-b_PP,\\
+    \frac{\mathrm dQ}{\mathrm dt}
+      &=\frac{a_Q}{1+(P/K_Q)^\gamma}-b_QQ.
+  \end{align*}
+  Assumptions: well-mixed concentrations, effective Hill repression, first-order
+  loss, and no explicit transcription/translation delay.
+\end{frame}
+
+\begin{frame}{Nondimensionalisation removes arbitrary scales}
+  Under common degradation rate $b$, define
+  \[
+    \toggleu=P/K_Q,\qquad \togglev=Q/K_P,\qquad \tau=bt.
+  \]
+  Then
+  \[
+    \frac{\mathrm d\toggleu}{\mathrm d\tau}
+      =\frac{a_P/(bK_Q)}{1+\togglev^\beta}-\toggleu,
+    \qquad
+    \frac{\mathrm d\togglev}{\mathrm d\tau}
+      =\frac{a_Q/(bK_P)}{1+\toggleu^\gamma}-\togglev.
+  \]
+  Set
+  \[
+    \alpha_1=\frac{a_P}{bK_Q},\qquad
+    \alpha_2=\frac{a_Q}{bK_P}.
+  \]
+\end{frame}
+
+\begin{frame}{Apply the same construction to a simplified genetic toggle}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.44\textwidth}
+    \centering
+    \ToggleCircuit
+    \column{0.52\textwidth}
+    \ToggleEquations
+  \end{columns}
+  Gene $\toggleu$ produces protein $\toggleu$ which represses gene $\togglev$ and gene $\togglev$ produces protein $\togglev$ which represses gene $\toggleu$.
+  \begin{alertblock}{Time is scaled by the degradation rate}
+    The dot means differentiation with respect to $\tau=bt$. One model time unit
+    is the degradation timescale $1/b$, making each loss coefficient equal to 1.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Initial asymmetry selects the high-$u$ state}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \centering
+    \ToggleCircuit
+    \ToggleEquations
+    \begin{block}{Initial state}
+      \centering $\vect x(0)=(\toggleu(0),\togglev(0))=(0.1,0)$
+    \end{block}
+    \column{0.49\textwidth}
+    \centering\includegraphics[width=\textwidth]{toggle-u-high.pdf}
+    \par\smallskip
+    \small The small excess of $\toggleu$ represses $\togglev$; the trajectory
+    approaches high $\toggleu$, low $\togglev$.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The opposite asymmetry selects the high-$v$ state}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \centering
+    \ToggleCircuit
+    \ToggleEquations
+    \begin{block}{Initial state}
+      \centering $\vect x(0)=(\toggleu(0),\togglev(0))=(0,0.1)$
+    \end{block}
+    \column{0.49\textwidth}
+    \centering\includegraphics[width=\textwidth]{toggle-v-high.pdf}
+    \par\smallskip
+    \small The same equations and parameters now approach low $\toggleu$, high
+    $\togglev$.
+    Only the initial condition changed.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Perfect symmetry lies on a special invariant line}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \centering
+    \ToggleCircuit
+    \ToggleEquations
+    \begin{block}{Symmetric initial state}
+      \centering $\vect x(0)=(\toggleu(0),\togglev(0))=(0,0)$
+    \end{block}
+    \column{0.49\textwidth}
+    \centering\includegraphics[width=\textwidth]{toggle-symmetric.pdf}
+    \par\smallskip
+    \small The deterministic trajectory can approach the middle equilibrium.
+    Noise, numerical perturbations, or parameter asymmetry break this special case.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Nullclines convert zero rates into curves}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \centering
+    \ToggleCircuit
+    \ToggleEquations
+    \begin{block}{Construct the two curves}
+      Set $\toggleudot$ to zero for the purple nullcline and $\togglevdot$ to
+      zero for the green nullcline.
+    \end{block}
+    \column{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{toggle-nullclines.pdf}
+    \par\smallskip
+    \scriptsize Intersections satisfy both zero-rate equations and are therefore
+    equilibrium candidates.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The Jacobian tests local stability}
+  \[
+  J(\toggleu,\togglev)=\begin{bmatrix}
+  -1 & -\dfrac{\alpha_1\beta \togglev^{\beta-1}}{(1+\togglev^\beta)^2}\\[1.1em]
+  -\dfrac{\alpha_2\gamma \toggleu^{\gamma-1}}{(1+\toggleu^\gamma)^2} & -1
+  \end{bmatrix}.
+  \]
+  \par\vspace{1pt}
+  At the outer equilibria both eigenvalues have negative real part. At the middle
+  equilibrium one is positive and one negative: it is a saddle node.
+\end{frame}
+
+\begin{frame}{Marker position and shape answer different questions}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{toggle-phase-portrait.pdf}
+    \column{0.44\textwidth}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+      \toprule
+      Equilibrium $(\toggleu^*,\togglev^*)$ & Classification / marker \\
+      \midrule
+      $(0.008,5.000)$ & stable node / filled circle \\
+      $(1.299,1.299)$ & saddle node / $\times$ \\
+      $(5.000,0.008)$ & stable node / filled circle \\
+      \bottomrule
+    \end{tabularx}
+    \begin{block}{Read the evidence together}
+      Every marker lies at a nullcline intersection. Trajectories show which
+      stable state is reached from each initial condition.
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Bistability and hysteresis describe different behaviours}
+  \begin{description}
+    \item[Bistability] two stable equilibria coexist at the same fixed parameter values.
+    \item[Basins] different initial states approach different attractors.
+    \item[Hysteresis] slowly increasing and decreasing a parameter produces different transition thresholds.
+  \end{description}
+  The supplied fixed-parameter simulations demonstrate bistability and basins;
+  hysteresis requires a parameter-changing experiment or continuation analysis.
+\end{frame}
+
+\begin{frame}{Workshop exercise: predict the toggle before running it}
+  \studenttask{With $\alpha_1=\alpha_2=5$ and $\beta=\gamma=4$, derive both
+  nullclines, predict the number of intersections, and choose initial conditions
+  that could reveal distinct basins. Build the grid, vector field, nullclines, and
+  trajectories explicitly before calling the phase-portrait helper.}
+  \begin{block}{Discuss}
+    Which features of the plot indicate bistability? What further calculation
+    would you use to test for hysteresis as an input changes?
+  \end{block}
+\end{frame}
+
+\input{common/closing}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[DRAGGONDeepViolet]
+      (current page.south west) rectangle (current page.north east);
+    \fill[DRAGGONGreen]
+      (current page.south west) rectangle ([xshift=5pt]current page.north west);
+  \end{tikzpicture}
+  \centering
+  \vfill
+  {\color{white}\LARGE\bfseries Questions?\par}
+  \vfill
+\end{frame}
+
+\end{document}

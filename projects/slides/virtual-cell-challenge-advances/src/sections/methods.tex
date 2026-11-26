@@ -1,0 +1,129 @@
+\section{Data and training strategy}
+
+\begin{frame}{The data landscape has three distinct evidence roles}
+  \small
+  \begin{tabular}{@{}L{0.23\textwidth}L{0.31\textwidth}L{0.39\textwidth}@{}}
+    \toprule
+    \textbf{Evidence role} & \textbf{Examples} & \textbf{Allowed use} \\
+    \midrule
+    Interventional labels & VCC 2025 H1; Replogle CRISPRi; curated scPerturb CRISPRi & Learn target-specific response and cross-context transfer \\
+    Observational context & CELLxGENE; expression atlases; DepMap & Learn basal-state representations; never substitute for perturbation labels \\
+    Mechanistic priors & STRING, GO, Reactome, UniProt, ENCODE, ESM-2, AlphaGenome & Encode proteins, pathways, graph edges, and regulatory plausibility \\
+    Official 2026 controls & Opaque cell lines A/B/C, later D/E/F & Inference-only description of the target context \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  scPerturb harmonizes 44 public perturbation-response datasets, while the
+  Replogle study contains more than 2.5 million CRISPRi-profiled cells
+  \textsuperscript{[3,4]}.
+\end{frame}
+
+\begin{frame}{Validation and final test answer the same question on different panels}
+  \small
+  \begin{tabular}{@{}L{0.23\textwidth}L{0.34\textwidth}L{0.34\textwidth}@{}}
+    \toprule
+    \textbf{Comparison axis} & \textbf{Validation phase} & \textbf{Final-test phase} \\
+    \midrule
+    Scientific task & Zero-shot CRISPRi response in unseen cell lines & Zero-shot CRISPRi response in unseen cell lines \\
+    Context labels & A, B, C & D, E, F \\
+    Context input & 18,400 control cells per context & Control bundle; exact count pending release \\
+    Target panel & 300 genes in current manifest & Different panel; exact targets pending release \\
+    Output per target & 400 cells $\times$ 18,533 genes & 400 cells $\times$ 18,533 genes \\
+    Response truth & Withheld; live leaderboard & Withheld; final winner selection \\
+    Score comparability & Within validation panel only & Within final panel only \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.45em}
+  \footnotesize\textit{Descriptive, unmatched comparison:} cell lines and target
+  panels differ, so validation and final scores must not be interpreted as a
+  causal before/after comparison\textsuperscript{[2]}.
+\end{frame}
+
+\begin{frame}{Dataset expansion should increase context coverage, not just cell count}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Curate and harmonize}
+        \begin{enumerate}
+          \item Prioritize CRISPRi with matched non-targeting controls
+          \item Map gene identifiers to the 18,533-gene axis
+          \item Retain cell line, tissue, technology, time, dose, and modality
+          \item Build perturbation pseudobulk effects plus cell-level residuals
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Quality and leakage gates}
+        \begin{itemize}
+          \item Deduplicate studies and biological samples
+          \item Require control depth and perturbation efficacy thresholds
+          \item Split by context before fitting PCA, graphs, or calibrators
+          \item Track licenses, versions, checksums, and missingness masks
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  Expansion is accepted only when it improves matched leave-one-context-out
+  evaluation; naive pooling is a hypothesis, not an assumed benefit.
+\end{frame}
+
+\begin{frame}{A teacher model can supply structured targets without leaking challenge truth}
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.55cm and 0.55cm,
+    box/.style={draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!8,
+      minimum height=0.9cm,text width=2.55cm,align=center,font=\small},
+    green/.style={box,draw=DRAGGONGreen!70!black,fill=DRAGGONGreen!15},
+    flow/.style={->,thick,draw=DRAGGONDeepViolet}
+  ]
+    \node[box] (source) {Public labeled\\source contexts};
+    \node[box,right=of source] (teacher) {Frozen teacher\\e.g. STATE / PRiMeFlow};
+    \node[green,right=of teacher] (targets) {Soft effect, DE,\\and uncertainty targets};
+    \node[box,below=of teacher] (student) {Our compact\\context-adaptive student};
+    \node[green,right=of student] (eval) {Outer held-out\\context evaluation};
+    \draw[flow] (source) -- (teacher);
+    \draw[flow] (teacher) -- (targets);
+    \draw[flow] (source) -- (student);
+    \draw[flow] (targets) -- (student);
+    \draw[flow] (student) -- (eval);
+  \end{tikzpicture}
+
+  \vspace{0.7em}
+  \[
+    \mathcal{L}=\lambda_y\mathcal{L}_{\mathrm{observed}}
+      +\lambda_\Delta\lVert\hat\Delta_s-\hat\Delta_t\rVert_1
+      +\lambda_{\mathrm{DE}}\,\mathrm{KL}(q_t\Vert q_s)
+      +\lambda_u\mathcal{L}_{\mathrm{uncertainty}}.
+  \]
+  \footnotesize Teacher outputs are cached only for permissible inputs. Promotion
+  requires the student to beat both its empirical anchor and the teacher under
+  the same outer folds\textsuperscript{[5,6]}.
+\end{frame}
+
+\begin{frame}{Model selection mirrors the zero-shot deployment setting}
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.52cm,
+    stage/.style={draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!8,
+      minimum width=8.8cm,minimum height=0.72cm,align=center},
+    hold/.style={stage,draw=DRAGGONOrange,fill=DRAGGONOrange!12},
+    flow/.style={->,thick,draw=DRAGGONDeepViolet}
+  ]
+    \node[stage] (outer) {Outer fold: hold out every perturbed cell from one context};
+    \node[stage,below=of outer] (inner) {Inner context folds: tune features, hyperparameters, and expert weights};
+    \node[stage,below=of inner] (refit) {Refit on permitted source contexts; expose held-out controls only at inference};
+    \node[hold,below=of refit] (score) {Score held-out perturbations with the official six-component preset};
+    \draw[flow] (outer) -- (inner);
+    \draw[flow] (inner) -- (refit);
+    \draw[flow] (refit) -- (score);
+  \end{tikzpicture}
+
+  \vspace{0.5em}
+  \begin{alertblock}{Non-negotiable leakage rule}
+    Held-out responses cannot fit normalization, feature selection, graphs,
+    early stopping, source weights, calibration, or ensemble gates.
+  \end{alertblock}
+\end{frame}

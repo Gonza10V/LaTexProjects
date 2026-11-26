@@ -1,0 +1,48 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.multipart}
+\usepackage{caption}
+\usepackage{pdflscape}
+\usepackage[colorlinks=true,allcolors=violet]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{listings}
+\definecolor{plum}{HTML}{55347C}
+\definecolor{teal}{HTML}{16867C}
+\definecolor{light}{HTML}{F5F2F8}
+\captionsetup{font=small,labelfont=bf}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,rulecolor=\color{plum!30},backgroundcolor=\color{light},columns=fullflexible,keepspaces=true}
+\graphicspath{{../figures/generated/}{../figures/}}
+\newcommand{\api}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\input{numbers}
+\input{convergence-rows}
+\title{LOICA 2: A Compositional Abstraction for Genetic Networks,\newline Cellular Communities, and Reproducible Assays}
+\author{Working manuscript --- authorship and affiliations pending}
+\date{21 September 2026 \quad | \quad Software snapshot: 2.0.0a1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Reusable models of engineered biological systems require explicit distinctions between molecular identity, biological function, cellular context, and experimental state. We describe LOICA 2, an alpha redesign of Logical Operators for Integrated Cell Algorithms that organizes these distinctions into a hierarchy of molecular components, attached functions, genetic networks, strains, communities, environments, samples, and assays. Biological definitions are reusable; samples specify initialization and interventions; each execution allocates fresh numerical state. A shared compiler resolves this hierarchy into namespaced states, reaction channels, equations, and observations used by deterministic and restricted stochastic simulation, inspection, and standards adapters. Implemented advances include typed molecular functions, explicit population-scaled intercompartmental transport, separate growth and expression capacity, calibrated observations, and model digests linked to run provenance. Analytical production--decay and closed-system transport experiments establish numerical agreement and conservation for the tested cases. A three-strain signaling example illustrates composition across cellular boundaries without asserting biological synchronization. A descriptive comparison with the preserved LOICA 1 implementation identifies changes in modeling semantics rather than claiming a measured performance gain. LOICA 2 provides an executable foundation for context-aware genetic design; empirical predictive validation, spatial dynamics, exact delays, and formal certification remain future work.
+\end{abstract}
+\noindent\textbf{Keywords:} genetic design automation; biological abstraction; synthetic communities; model compilation; reproducible simulation
+
+\input{sections/introduction}
+\input{sections/abstraction}
+\input{sections/mathematics}
+\input{sections/advances}
+\input{sections/results}
+\input{sections/methods}
+\input{sections/discussion}
+\appendix
+\input{sections/class-diagram}
+\input{sections/references}
+\end{document}

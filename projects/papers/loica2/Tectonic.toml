@@ -1,0 +1,9 @@
+[doc]
+name = "loica2"
+bundle = "https://data1.fullyjustified.net/tlextras-2022.0r0.tar"
+
+[[output]]
+name = "paper"
+type = "pdf"
+index = "main.tex"
+shell_escape = false

@@ -1,0 +1,72 @@
+\textbf{Vision and opportunity.}
+Modern biological laboratories contain liquid handlers, incubators, plate readers,
+imaging systems and cytometers, yet these remain islands of automation. Researchers
+still transport samples, load instruments, bridge incompatible formats and coordinate
+experimental steps. This project will create a modular autonomous laboratory in which
+specialised workstations retain responsibility for precise, high-throughput operations,
+while a general-purpose mobile manipulator supplies the missing physical interoperability
+between them. Because laboratory instruments and consumables are already designed for
+human manipulation, one embodied interface could connect many otherwise incompatible
+systems without bespoke integration for every instrument pair. The central hypothesis
+is that general-purpose embodied robotics can act as a reusable physical application
+programming interface between heterogeneous automated laboratory systems, enabling
+traceable, closed-loop experimentation while preserving the precision of dedicated
+automation.
+
+\textbf{Research programme.}
+WP1 will create a machine-readable representation linking biological designs, samples,
+protocols, instruments, locations, executable actions and experimental states. Synthetic
+Biology Open Language (SBOL) and Findable, Accessible, Interoperable and Reusable (FAIR)
+data principles will underpin design representation and provenance, giving planning,
+execution and reasoning a common information layer. WP2 will establish interoperable
+workstations for DNA assembly, sample preparation, transformation, cultivation, liquid
+handling and quantitative characterisation. Dedicated systems will continue to provide
+precision and throughput, while standard software and physical interfaces will allow
+stations to remain modular rather than forming a single monolithic facility.
+
+WP3 will enable a mobile manipulator to transport samples and operate equipment designed
+for human users. Research will address perception, object localisation, manipulation,
+navigation, instrument loading and unloading, state verification, and recovery from
+defined failures. Biological applications will issue laboratory-level commands---for
+example, transferring a specified sample from an incubator to a measurement instrument---
+rather than low-level robot instructions. WP4 will compile biological workflows into
+coordinated tasks across workstations and the mobile robot while preserving sample
+identity, experimental state and provenance. Existing foundations for protocol
+abstraction (LOICA), design-to-robot compilation (PUDU/BuildCompiler), data exchange
+(XDC), design repositories (SynBioHub) and experimental data (Flapjack) will connect
+computational design, physical execution, structured results and model-guided decisions.
+
+\textbf{Biological demonstration and evaluation.}
+WP5 will benchmark the complete Design--Build--Test--Learn (DBTL) architecture through
+two complementary challenges. Directed evolution of anticancer peptides will test a
+repeated autonomous loop in which candidate variants are designed, constructed,
+experimentally evaluated and used to select the next generation. A programme based on
+characterised genetic oscillators and switches will test nested DBTL loops: inner loops
+will construct and characterise individual modules and update their models, while outer
+loops will select, compose and optimise those modules to produce higher-order dynamic
+functions. These demonstrators intentionally address different biological objectives and
+control structures; they are a progression in autonomous complexity, not a causal
+head-to-head comparison.
+
+Evaluation will distinguish scientific evidence---successful DBTL decisions and resulting
+biological measurements---from operational evidence such as robotic task completion,
+verified instrument interaction, traceability, human intervention, sample or provenance
+errors, cycle completion and recovery from defined failures. Measures and numerical
+thresholds will be specified once protocols and platforms are selected. Directed
+evolution will test whether the laboratory can sustain reliable closed-loop optimisation
+across generations, while the oscillator-and-switch programme will test whether the same
+architecture can coordinate interacting experimental loops in which knowledge generated
+at one level changes design decisions at another.
+
+\textbf{Outcome, impact and independence.}
+The principal output will be a general architecture in which specialised automation
+supplies precision, machine-readable standards supply digital interoperability, and
+embodied robotics supplies physical interoperability. The project will therefore deliver
+more than a single automated workflow or robotic installation: it will provide a reusable
+framework for connecting heterogeneous equipment into adaptable autonomous experimental
+systems. This extends established contributions to standards-enabled DBTL workflows,
+biological design automation and laboratory software into physical autonomy. It will
+establish an independent programme in biological software engineering and autonomous
+engineering biology, with a pathway from partially automated laboratories to reproducible
+systems that compile biological specifications into genetic constructs and autonomous
+experiments.

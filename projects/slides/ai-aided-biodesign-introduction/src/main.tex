@@ -1,0 +1,347 @@
+% Eight research and project slides; the toehold figure and supplied SVG rendering are raster assets.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usetheme{DRAGGON}
+\setsansfont{Arial}
+\usetikzlibrary{positioning}
+\input{metadata}
+\setbeamerfont{frametitle}{size=\fontsize{20}{23}\selectfont,series=\bfseries}
+\setbeamerfont{footline}{size=\fontsize{8.5}{10}\selectfont}
+\tikzset{
+  arrow/.style={->,>=stealth,line width=1.1pt,draw=DRAGGONDeepViolet},
+  future/.style={arrow,dashed},
+  card/.style={rounded corners=2mm,draw=DRAGGONDeepViolet,line width=.75pt,fill=white,align=center,inner sep=5pt}
+}
+% Compact vector flags for the four career milestones.
+\definecolor{FlagRed}{HTML}{C8102E}
+\definecolor{FlagBlue}{HTML}{012169}
+\newcommand{\flagborder}{\draw[DRAGGONDeepViolet,line width=.9pt] (0,0) circle (.35);}
+\newcommand{\chileflag}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \begin{scope}
+      \clip (0,0) circle (.35);
+      \fill[white] (-.35,-.35) rectangle (.35,.35);
+      \fill[FlagRed] (-.35,-.35) rectangle (.35,0);
+      \fill[FlagBlue] (-.35,0) rectangle (0,.35);
+      \fill[white] (-.17,.265)--(-.146,.196)--(-.073,.196)--
+        (-.132,.153)--(-.109,.082)--(-.17,.125)--
+        (-.231,.082)--(-.208,.153)--(-.267,.196)--(-.194,.196)--cycle;
+    \end{scope}
+    \flagborder
+  \end{scope}}
+\newcommand{\ukflag}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \begin{scope}
+      \clip (0,0) circle (.35);
+      \fill[FlagBlue] (-.35,-.35) rectangle (.35,.35);
+      \draw[white,line width=4pt] (-.42,-.42)--(.42,.42);
+      \draw[white,line width=4pt] (-.42,.42)--(.42,-.42);
+      \draw[FlagRed,line width=1.55pt] (-.42,-.42)--(.42,.42);
+      \draw[FlagRed,line width=1.55pt] (-.42,.42)--(.42,-.42);
+      \draw[white,line width=5.5pt] (-.42,0)--(.42,0);
+      \draw[white,line width=5.5pt] (0,-.42)--(0,.42);
+      \draw[FlagRed,line width=2.7pt] (-.42,0)--(.42,0);
+      \draw[FlagRed,line width=2.7pt] (0,-.42)--(0,.42);
+    \end{scope}
+    \flagborder
+  \end{scope}}
+\newcommand{\usflag}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \begin{scope}
+      \clip (0,0) circle (.35);
+      \fill[white] (-.35,-.35) rectangle (.35,.35);
+      \foreach \row in {0,2,...,12}
+        \fill[FlagRed] (-.35,{.35-(\row+1)*.7/13}) rectangle (.35,{.35-\row*.7/13});
+      \fill[FlagBlue] (-.35,-.027) rectangle (-.055,.35);
+      \foreach \col in {0,...,3}
+        \foreach \row in {0,...,3}
+          \fill[white] ({-.31+\col*.07},{.30-\row*.085}) circle (.007);
+    \end{scope}
+    \flagborder
+  \end{scope}}
+\newcommand{\presenterfooter}{%
+  \draw[white!42,line width=.6pt]
+    ([xshift=12mm,yshift=15mm]current page.south west) --
+    ([xshift=-12mm,yshift=15mm]current page.south east);
+  \draw[DRAGGONGreen,line width=2pt]
+    ([xshift=12mm,yshift=15mm]current page.south west) --
+    ([xshift=38mm,yshift=15mm]current page.south west);
+  \node[anchor=south west,text=white,font=\bfseries\fontsize{9.5}{11}\selectfont]
+    at ([xshift=12mm,yshift=4mm]current page.south west) {Gonzalo Vidal};
+  \node[anchor=south west,text=white!92,font=\fontsize{9}{11}\selectfont]
+    at ([xshift=41mm,yshift=4mm]current page.south west) {Lecturer in Engineering Biology};
+  \node[anchor=south west,text=white!92,font=\fontsize{9}{11}\selectfont]
+    at ([xshift=91mm,yshift=4mm]current page.south west) {University of Bristol};
+  \node[anchor=south east,text=DRAGGONGreen,font=\bfseries\fontsize{9.5}{11}\selectfont]
+    at ([xshift=-12mm,yshift=4mm]current page.south east) {draggonlab.org};%
+}
+\begin{document}
+
+% 1. A single DNA helix supports the two-line introduction title.
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[DRAGGONDeepViolet] (current page.south west) rectangle (current page.north east);
+  \fill[DRAGGONViolet] (current page.south west) rectangle ([xshift=7pt]current page.north west);
+  \fill[DRAGGONGreen] ([xshift=7pt]current page.south west) rectangle ([xshift=11pt]current page.north west);
+  \fill[DRAGGONOrange] ([xshift=-5pt]current page.south east) rectangle (current page.north east);
+  \node[anchor=north west,text=DRAGGONGreen,font=\bfseries\fontsize{11}{13}\selectfont]
+    at ([xshift=12mm,yshift=-10mm]current page.north west) {Introduction and innovation project};
+  \node[anchor=west,text=white,align=left,text width=11.6cm,
+    font=\bfseries\fontsize{23}{28}\selectfont]
+    at ([xshift=34mm,yshift=7mm]current page.west)
+    {Engineering biology project:\\ from sequence to signal};
+  \begin{scope}[shift={([xshift=20mm,yshift=7mm]current page.west)},scale=.92]
+    \draw[DRAGGONGreen,line width=2.2pt,samples=60,smooth,domain=-1.4:1.4]
+      plot ({.34*sin(220*\x)},\x);
+    \draw[white,line width=2.2pt,samples=60,smooth,domain=-1.4:1.4]
+      plot ({-.34*sin(220*\x)},\x);
+    \foreach \y in {-1.2,-.8,-.4,0,.4,.8,1.2}
+      \draw[white!75,line width=.8pt] ({.34*sin(220*\y)},\y)--({-.34*sin(220*\y)},\y);
+  \end{scope}
+  \presenterfooter
+\end{tikzpicture}
+\end{frame}
+
+% 2. Career timeline: wording follows the presenter-supplied brief.
+\begin{frame}{Who am I?}
+\vspace{7mm}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[DRAGGONViolet,line width=2pt] (.7,4.0)--(13.4,4.0);
+  \foreach \x/\place/\description in {
+    1.7/Chile/{Biochemistry;\\Biological and Medical\\ Engineering},
+    5.0/Newcastle/{Computer Science\\PhD; Genetic Network\\Engineering},
+    8.3/Colorado Boulder/{Synthetic Biology\\Software, Standards\\and AI},
+    11.6/Bristol/{Lecturer in\\Engineering Biology\\DRAGGON Lab}}
+  {
+    \node[anchor=north,align=center,text width=3.15cm,font=\bfseries\fontsize{12}{15}\selectfont]
+      at (\x,3.52) {\place};
+    \node[anchor=north,align=center,text width=3.15cm,font=\fontsize{10}{13}\selectfont]
+      at (\x,2.36) {\description};
+  }
+  \chileflag{1.7}{4.0}
+  \ukflag{5.0}{4.0}
+  \usflag{8.3}{4.0}
+  \ukflag{11.6}{4.0}
+  \foreach \x/\label in {2.1/{Synthetic Biology},6.7/{Computation and\\Artificial Intelligence},11.3/{Engineering\\workflows}}
+    \node[draw=DRAGGONGreen,fill=DRAGGONGreen!18,rounded corners=2mm,
+      minimum width=4.0cm,minimum height=1.15cm,text width=3.7cm,
+      align=center,font=\bfseries\fontsize{12}{15}\selectfont]
+      at (\x,.1) {\label};
+  \node[font=\bfseries\fontsize{14}{16}\selectfont,text=DRAGGONDeepViolet] at (4.4,.1) {×};
+  \node[font=\bfseries\fontsize{14}{16}\selectfont,text=DRAGGONDeepViolet] at (9.0,.1) {×};
+\end{tikzpicture}
+\end{frame}
+
+% 3. A large five-band triangle is the background for equal-sized aim labels.
+\begin{frame}{My research: Programming living systems}
+\centering
+\vspace{1mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}
+    \clip (-7,.28)--(0,5.85)--(7,.28)--cycle;
+    \fill[DRAGGONGreen!37] (-7,.28) rectangle (7,1.39);
+    \fill[DRAGGONGreen!19] (-7,1.39) rectangle (7,2.50);
+    \fill[DRAGGONViolet!11] (-7,2.50) rectangle (7,3.61);
+    \fill[DRAGGONViolet!20] (-7,3.61) rectangle (7,4.72);
+    \fill[DRAGGONViolet!29] (-7,4.72) rectangle (7,5.85);
+  \end{scope}
+  \draw[DRAGGONDeepViolet!60,line width=.8pt] (-7,.28)--(0,5.85)--(7,.28)--cycle;
+  \foreach \name/\height in {
+    {Biological Software Foundations}/.84,
+    {Autonomous Laboratories}/1.95,
+    {AI-Aided Biodesign}/3.06,
+    {Digital Twins of Living Systems}/4.17,
+    {Intelligent Genetic \& Genomic Networks}/5.27}
+    \node[align=center,text=DRAGGONInk,font=\bfseries\fontsize{14}{17}\selectfont]
+      at (0,\height) {\name};
+  \node[anchor=north,align=center,font=\fontsize{9}{11}\selectfont,text=DRAGGONMuted]
+    at (0,.17) {Conceptual research architecture · from genetic parts to cells, communities and ecosystems};
+\end{tikzpicture}
+\end{frame}
+
+% 4. Published illustration of RNA-triggered opening of a toehold switch.
+\begin{frame}{How does an RNA toehold switch work?}
+\centering
+\vspace{1mm}
+\includegraphics[width=13.3cm]{../figures/generated/toehold-switch-nature-2014-fig1.png}\par
+\vspace{1mm}
+\begin{minipage}{13.3cm}
+  {\fontsize{9}{11}\selectfont \textbf{Figure 1.} A matching trigger RNA opens the hairpin, exposing the ribosome-binding site (RBS) for translation.\par}
+\end{minipage}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south east,text=DRAGGONMuted,font=\fontsize{7}{8.4}\selectfont]
+    at ([xshift=-12mm,yshift=4mm]current page.south east)
+    {Source: Ausländer and Fussenegger, \textit{Nature} \textbf{516}, 333–334 (2014). \href{https://doi.org/10.1038/516333a}{doi:10.1038/516333a}.};
+\end{tikzpicture}
+\end{frame}
+
+% 5. Includes a rendered copy of the presenter-supplied innovationproject.svg.
+\begin{frame}{Sequence-to-Signal: RNA biosensors}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west,font=\bfseries\fontsize{10}{12}\selectfont,text=DRAGGONDeepViolet]
+    at (.3,5.75) {SEMTM0003 · Innovation in Engineering Biology};
+  \draw[rounded corners=2mm,fill=white,draw=DRAGGONViolet!55,line width=.7pt]
+    (.3,.55) rectangle (5.95,5.48);
+  \node[inner sep=0pt] at (3.13,3.18)
+    {\includegraphics[width=4.5cm]{../figures/generated/innovationproject.svg.png}};
+  \node[anchor=north,align=center,text width=5.05cm,
+    font=\fontsize{8}{9}\selectfont,text=DRAGGONMuted]
+    at (3.13,1.55) {\textbf{Figure 2.} SBOL Visual diagram\\of a genetic circuit to develop\\RNA Biosensors};
+  \foreach \bottom/\top/\color in {3.91/5.48/DRAGGONOrange,2.41/3.77/DRAGGONViolet,.91/2.27/DRAGGONGreen}
+    \draw[rounded corners=2mm,fill=\color!9,draw=\color!80!black,line width=.7pt]
+      (6.25,\bottom) rectangle (14.08,\top);
+  \node[anchor=west,font=\bfseries\fontsize{11}{13}\selectfont,text=DRAGGONDeepViolet]
+    at (6.55,5.20) {1 · Produce the RNA trigger};
+  \node[anchor=north west,align=left,text width=7.1cm,font=\fontsize{8.5}{9.5}\selectfont]
+    at (6.55,5.00) {Students choose a safe viral sequence\\with professor approval (125--500 bp);\\for example a section of PVY.};
+  \node[anchor=west,font=\bfseries\fontsize{11}{13}\selectfont,text=DRAGGONDeepViolet]
+    at (6.55,3.41) {2 · Recognise a target region};
+  \node[anchor=north west,align=left,text width=7.1cm,font=\fontsize{9}{11}\selectfont]
+    at (6.55,3.26) {Matching RNA opens a toehold switch and exposes its ribosome-binding site.};
+  \node[anchor=west,font=\bfseries\fontsize{11}{13}\selectfont,text=DRAGGONDeepViolet]
+    at (6.55,1.91) {3 · Read out the response};
+  \node[anchor=north west,align=left,text width=7.1cm,font=\fontsize{9}{11}\selectfont]
+    at (6.55,1.76) {The exposed RBS now drives the translation of a\\fluorescent reporter that we can measure experimentally.};
+  \node[anchor=west,font=\fontsize{8.5}{10}\selectfont,text=DRAGGONMuted]
+    at (6.3,.60) {Synthetic RNA in laboratory \textit{E. coli}; no infection testing.};
+\end{tikzpicture}
+\end{frame}
+
+% 6. The proposed four-week DBTL study and its evidence boundaries.
+\begin{frame}{A four-week design–build–test–learn project}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[rounded corners=2mm,fill=DRAGGONGreen!21,draw=DRAGGONGreen!70!black,line width=.8pt]
+    (.3,5.15) rectangle (14.05,5.95);
+  \node[align=center,font=\bfseries\fontsize{12}{15}\selectfont]
+    at (7.18,5.55) {3 promoter strengths × 3 switches × 2 reporters → 18 planned circuits};
+  \foreach \left/\right in {.3/3.6,3.8/7.1,7.3/10.6,10.8/14.1}
+    \draw[rounded corners=2mm,fill=white,draw=DRAGGONDeepViolet,line width=.8pt]
+      (\left,2.08) rectangle (\right,4.85);
+  \node[font=\bfseries\fontsize{13}{15}\selectfont,text=DRAGGONDeepViolet] at (1.95,4.43) {DESIGN};
+  \node[anchor=north,align=center,text width=2.95cm,font=\fontsize{9.5}{12}\selectfont]
+    at (1.95,4.04) {Three target sites\\ViennaRNA · NUPACK\\IntaRNA\\Toehold-VISTA};
+  \node[font=\bfseries\fontsize{13}{15}\selectfont,text=DRAGGONDeepViolet] at (5.45,4.43) {BUILD};
+  \node[anchor=north,align=center,text width=2.95cm,font=\fontsize{9.5}{12}\selectfont]
+    at (5.45,4.04) {MoClo or Loop\\18 circuits\\Whole-plasmid\\Nanopore sequencing};
+  \node[font=\bfseries\fontsize{13}{15}\selectfont,text=DRAGGONDeepViolet] at (8.95,4.43) {TEST};
+  \node[anchor=north,align=center,text width=2.95cm,font=\fontsize{9.5}{12}\selectfont]
+    at (8.95,4.04) {Plate-reader Kinetics\\RT-qPCR\\Direct RNA seq\\if feasible};
+  \node[font=\bfseries\fontsize{13}{15}\selectfont,text=DRAGGONDeepViolet] at (12.45,4.43) {LEARN};
+  \node[anchor=north,align=center,text width=2.95cm,font=\fontsize{9}{10.5}\selectfont]
+    at (12.45,4.04) {Expression model\\Characterize\\dose-response\\Propose revised\\sensor design};
+  \draw[arrow] (3.62,3.47)--(3.76,3.47);
+  \draw[arrow] (7.12,3.47)--(7.26,3.47);
+  \draw[arrow] (10.62,3.47)--(10.76,3.47);
+  \draw[rounded corners=2mm,fill=DRAGGONViolet!9,draw=DRAGGONViolet!65,line width=.7pt]
+    (.3,.78) rectangle (14.05,1.70);
+  \node[font=\bfseries\fontsize{10.5}{13}\selectfont,align=center,text width=13.2cm]
+    at (7.18,1.24) {Verified DNA → RNA abundance → fluorescence → model-guided redesign};
+  \node[font=\fontsize{8.5}{10}\selectfont,text=DRAGGONMuted,align=center]
+    at (7.18,.42) {Porting the circuit to cell-free is optional.};
+\end{tikzpicture}
+\end{frame}
+
+% 7. Published burden estimates with explicit, unmatched scopes.
+\begin{frame}{Where programmable RNA sensing could matter}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west,font=\bfseries\fontsize{10}{12}\selectfont,text=DRAGGONDeepViolet]
+    at (.3,5.72) {CROP MONITORING · VIRAL DISEASES};
+  \draw[rounded corners=2mm,fill=DRAGGONOrange!8,draw=DRAGGONOrange!85,line width=.75pt]
+    (.3,3.60) rectangle (14.08,5.48);
+  \draw[DRAGGONOrange!35,line width=.6pt] (4.77,3.80)--(4.77,5.20);
+  \draw[DRAGGONOrange!35,line width=.6pt] (9.20,3.80)--(9.20,5.20);
+  \node[anchor=west,font=\bfseries\fontsize{18}{21}\selectfont,text=DRAGGONInk]
+    at (.60,4.93) {US\$19.6m};
+  \node[anchor=west,font=\fontsize{9}{11}\selectfont,text=DRAGGONInk]
+    at (.60,4.48) {Idaho: direct PVY impact};
+  \node[anchor=west,font=\fontsize{8.5}{10}\selectfont,text=DRAGGONInk]
+    at (.60,4.20) {Modelled annual output};
+  \node[anchor=west,font=\fontsize{7.8}{9}\selectfont,text=DRAGGONMuted]
+    at (.60,3.83) {\href{https://paperzz.com/doc/8340616/on-the-economics-of-pvy-christopher-s.-mcintosh}{Source: McIntosh (2014)}};
+  \node[anchor=west,font=\bfseries\fontsize{19}{22}\selectfont,text=DRAGGONOrange]
+    at (5.02,4.93) {£43m};
+  \node[anchor=west,font=\fontsize{9}{11}\selectfont,text=DRAGGONInk]
+    at (5.02,4.48) {UK sugar beet: virus yellows};
+  \node[anchor=west,font=\fontsize{8.5}{10}\selectfont,text=DRAGGONInk]
+    at (5.02,4.20) {Grower loss, 2020 outbreak};
+  \node[anchor=west,font=\fontsize{7.8}{9}\selectfont,text=DRAGGONMuted]
+    at (5.02,3.83) {\href{https://assets.publishing.service.gov.uk/media/65a7be44ed27ca001327b0fe/Defra_economic_analysis_report_yellows_virus_2024.pdf}{Source: Defra (2024)}};
+  \node[anchor=west,font=\bfseries\fontsize{18}{21}\selectfont,text=DRAGGONInk]
+    at (9.45,4.93) {€187m};
+  \node[anchor=west,font=\fontsize{9}{11}\selectfont,text=DRAGGONInk]
+    at (9.45,4.48) {EU: PVY potato-sector loss};
+  \node[anchor=west,font=\fontsize{8.5}{10}\selectfont,text=DRAGGONInk]
+    at (9.45,4.20) {Annual model estimate};
+  \node[anchor=west,font=\fontsize{7.8}{9}\selectfont,text=DRAGGONMuted]
+    at (9.45,3.83) {\href{https://doi.org/10.1007/s11540-023-09623-x}{Source: Dupuis et al. (2024)}};
+  \node[anchor=west,font=\bfseries\fontsize{10}{12}\selectfont,text=DRAGGONDeepViolet]
+    at (.3,3.32) {OTHER POTENTIAL TARGETS};
+  \foreach \left/\right in {3.80/7.12,7.30/10.62,10.80/14.08}
+    \draw[rounded corners=2mm,fill=DRAGGONViolet!8,draw=DRAGGONViolet!75,line width=.75pt]
+      (\left,1.02) rectangle (\right,3.08);
+  \draw[rounded corners=2mm,fill=DRAGGONGreen!11,draw=DRAGGONGreen!70!black,line width=.75pt]
+    (.3,1.02) rectangle (3.62,3.08);
+  \node[anchor=west,font=\bfseries\fontsize{9.5}{11}\selectfont,text=DRAGGONDeepViolet]
+    at (.53,2.79) {BACTERIAL RNA};
+  \node[anchor=west,font=\bfseries\fontsize{16}{19}\selectfont,text=DRAGGONInk]
+    at (.53,2.29) {€46m / year};
+  \node[anchor=west,font=\fontsize{8}{10}\selectfont,text=DRAGGONInk]
+    at (.53,1.91) {EU potato blackleg};
+  \node[anchor=west,font=\fontsize{8}{10}\selectfont,text=DRAGGONInk]
+    at (.53,1.70) {and soft-rot losses};
+  \node[anchor=west,font=\fontsize{7.2}{9}\selectfont,text=DRAGGONMuted]
+    at (.53,1.31) {\href{https://doi.org/10.1007/978-3-030-61459-1_8}{Source: Dupuis et al. (2021)}};
+  \node[anchor=west,font=\bfseries\fontsize{9.5}{11}\selectfont,text=DRAGGONDeepViolet]
+    at (4.03,2.79) {COVID-19};
+  \node[anchor=west,font=\bfseries\fontsize{16}{19}\selectfont,text=DRAGGONInk]
+    at (4.03,2.29) {≈£2.3tn*};
+  \node[anchor=west,font=\fontsize{8}{10}\selectfont,text=DRAGGONInk]
+    at (4.03,1.91) {−3.3\% world output, 2020};
+  \node[anchor=west,font=\fontsize{7.2}{9}\selectfont,text=DRAGGONInk]
+    at (4.03,1.70) {Illustrative equivalent};
+  \node[anchor=west,font=\fontsize{6.5}{8}\selectfont,text=DRAGGONMuted]
+    at (4.03,1.31) {Sources: \href{https://www.imf.org/en/Blogs/Articles/2021/04/06/Blog-WEO-Ch1-Global-Prospects-Policies}{IMF} · \href{https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?end=2019&start=2019}{World Bank} · \href{https://www.bankofengland.co.uk/boeapps/database/fromshowcolumns.asp?CSVF=TT&DAT=RNG&FD=1&FM=Jan&FNY=Y&FY=2020&Filter=N&FromSeries=1&SeriesCodes=XUAAUSS&TD=31&TM=Jul&TY=2025&ToSeries=50&Travel=NIxAZxSUx&UsingCodes=Y&VPD=Y&html.x=66&html.y=26&title=XUAAUSS}{BoE}};
+  \node[anchor=west,font=\bfseries\fontsize{9.5}{11}\selectfont,text=DRAGGONDeepViolet]
+    at (7.53,2.79) {ZIKA};
+  \node[anchor=west,font=\bfseries\fontsize{16}{19}\selectfont,text=DRAGGONInk]
+    at (7.53,2.29) {US\$3.5bn};
+  \node[anchor=west,font=\fontsize{8}{10}\selectfont,text=DRAGGONInk]
+    at (7.53,1.91) {Projected loss in 2016};
+  \node[anchor=west,font=\fontsize{8}{10}\selectfont,text=DRAGGONInk]
+    at (7.53,1.70) {Latin America/Caribbean};
+  \node[anchor=west,font=\fontsize{7.2}{9}\selectfont,text=DRAGGONMuted]
+    at (7.53,1.31) {\href{https://blogs.worldbank.org/en/health/look-back-and-look-ahead-world-bank-groups-health-nutrition-and-population-global-practice}{Source: World Bank (2016)}};
+  \node[anchor=west,font=\bfseries\fontsize{9.5}{11}\selectfont,text=DRAGGONDeepViolet]
+    at (11.03,2.79) {EBOLA};
+  \node[anchor=west,font=\bfseries\fontsize{16}{19}\selectfont,text=DRAGGONInk]
+    at (11.03,2.29) {US\$2.2bn};
+  \node[anchor=west,font=\fontsize{8}{10}\selectfont,text=DRAGGONInk]
+    at (11.03,1.91) {2015 GDP loss};
+  \node[anchor=west,font=\fontsize{8}{10}\selectfont,text=DRAGGONInk]
+    at (11.03,1.70) {3 West African countries};
+  \node[anchor=west,font=\fontsize{7.2}{9}\selectfont,text=DRAGGONMuted]
+    at (11.03,1.31) {\href{https://stacks.cdc.gov/view/cdc/40043}{Source: CDC (2016; WB data)}};
+  \node[anchor=west,font=\fontsize{8.3}{10}\selectfont,text=DRAGGONMuted]
+    at (.3,.52) {*COVID = 3.3\% × 2019 nominal world GDP ÷ 2020 GBP/USD; illustrative. Figures differ in scope and method.};
+\end{tikzpicture}
+\end{frame}
+
+% 8. A restrained closing slide with the same presenter footer as the opener.
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[DRAGGONDeepViolet] (current page.south west) rectangle (current page.north east);
+  \fill[DRAGGONGreen] (current page.south west) rectangle ([xshift=6pt]current page.north west);
+  \fill[DRAGGONOrange] ([xshift=-5pt]current page.south east) rectangle (current page.north east);
+  \node[anchor=north west,text=DRAGGONGreen,font=\bfseries\fontsize{11}{13}\selectfont]
+    at ([xshift=14mm,yshift=-11mm]current page.north west) {DRAGGON LAB};
+  \node[text=white,font=\bfseries\fontsize{43}{48}\selectfont]
+    at ([yshift=6mm]current page.center) {Thank you.};
+  \draw[DRAGGONGreen,line width=2pt]
+    ([xshift=-22mm,yshift=-13mm]current page.center) --
+    ([xshift=22mm,yshift=-13mm]current page.center);
+  \presenterfooter
+\end{tikzpicture}
+\end{frame}
+\end{document}

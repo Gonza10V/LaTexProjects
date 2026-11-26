@@ -1,0 +1,21 @@
+flowchart TB
+  DATA["Canonical contexts × targets × program families"]
+  OUTER["Outer leave-one-context-out\nheld-out context perturbations inaccessible"]
+  INNER["Inner context folds\nmodel / hyperparameter / η selection"]
+  D1["D1: target in ≥3 contexts\nprimary training"]
+  D2["D2: target in 1–2 contexts\nevaluation first; controlled augmentation second"]
+  D3["D3: all outcomes removed for one well-covered target\ntarget-level zero-shot"]
+  MC["MC0–MC3 mechanistic coverage strata"]
+  CTRL["degree/sign/expression-matched randomized graphs"]
+  BOOT["hierarchical context→target bootstrap"]
+  SEED["3 seeds for promising learned models"]
+  RULE["Advance only if majority of contexts and\n≥2/3 families or prespecified strong D3 benefit"]
+  DATA --> OUTER --> INNER
+  INNER --> D1
+  OUTER --> D2
+  OUTER --> D3
+  D1 --> MC
+  D2 --> MC
+  D3 --> MC
+  MC --> CTRL --> BOOT --> SEED --> RULE
+

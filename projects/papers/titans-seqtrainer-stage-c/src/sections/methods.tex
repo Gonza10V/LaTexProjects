@@ -1,0 +1,67 @@
+\section{Generation and analysis methods}
+\label{sec:methods}
+
+\subsection{Conditional decoding}
+
+Next-token logits $r_j$ were transformed into probabilities
+
+\begin{equation}
+\pi_j(T)=\frac{\exp(r_j/T)}{\sum_{m\in\mathcal A}\exp(r_m/T)},
+\label{eq:softmax}
+\end{equation}
+
+where $T>0$ is temperature; $\mathcal A$ is the allowed candidate set; $m$
+indexes candidates; and $\pi_j(T)$ is the sampling probability. Top-$k$
+retains the $k$ largest logits. Nucleus sampling retains the smallest
+probability-ranked set whose cumulative mass reaches $p$. Nine C16 policies
+varied $T$, $k$, and $p$ on the same checkpoint; the ranking was exploratory,
+not tested on an independent selection set.
+
+\subsection{Composition and sequence organization}
+
+GC fraction is the proportion of G or C bases. Nucleotide entropy is
+$H=-\sum_{b\in\{A,C,G,T\}} f_b\log_2 f_b$, where $f_b$ is observed base
+frequency; 2 bits is maximal for four equally frequent bases. For reference
+and generated $q$-mer distributions $P_q$ and $Q_q$,
+
+\begin{align}
+R_q&=\tfrac12(P_q+Q_q),\\
+\operatorname{JSD}(P_q,Q_q)&=\tfrac12\operatorname{KL}(P_q\Vert R_q)
++\tfrac12\operatorname{KL}(Q_q\Vert R_q).
+\label{eq:jsd}
+\end{align}
+
+Jensen--Shannon divergence is zero for identical distributions and increases
+with compositional mismatch. Prodigal was run with the same metagenomic policy
+on reference and generated short fragments \parencite{hyatt2010prodigal}.
+Calls per 10 kb, called-gene length, coding density, and intergenic spacing test
+for coding-like organization. These are gene-caller diagnostics, not evidence
+of transcription, translation, function, viability, or safety.
+
+\subsection{Memory probes and PCA}
+
+The controlled association probe reports
+$100(\ell_{\mathrm{before}}-\ell_{\mathrm{after}})/\ell_{\mathrm{before}}$
+using \cref{eq:association-loss}. A positive value means the tested write
+stored the association; it does not show improved held-out language modeling.
+PCA centered an exported feature matrix and projected it onto covariance
+eigenvectors. C16 memory PCA used 206 segment observations and embedding PCA
+used eight stream means, all from one accession; neither can test taxonomic
+separation.
+
+\subsection{Configurations and evidence policy}
+
+C16 used four blocks, width 128, four heads, FP32 activations, 2,518,144 slow
+parameters, and a Tesla T4. C19 uses 12 blocks, width 256, eight heads, BF16
+attention activations, and an A100-SXM4-40GB. Both preserve depth-two,
+four-times-expanded exact neural memory, width-four projections, normalized
+queries/keys, and a three-segment outer-gradient horizon. C19 adds
+96-segment stateful-rotation bursts and checkpoints every 250 steps
+\parencite{c16run2026,stagecprotocol2026,c19cumulative2026}.
+
+C19 training metrics assess optimization on the ordered training panel only.
+Scientific comparison requires the dedicated held-out panel. The registered
+step-32,000 checkpoint is trusted full-state, but its first smoke produced no
+scores because pair selection raised an exception. The selector defect was
+subsequently corrected; a checkpoint-indexed rerun remains pending
+\parencite{c19eval2026,c19cumulative2026}.

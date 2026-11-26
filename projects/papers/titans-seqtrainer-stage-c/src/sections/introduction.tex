@@ -1,0 +1,28 @@
+% Establish the scientific question and evidence gap.
+\section{Introduction}
+\label{sec:introduction}
+
+Genome language models must learn regularities over several scales. Plausible
+short-range composition can coexist with incorrect genes or chromosome
+organization, and low token loss does not show that an explicit memory
+mechanism caused the gain. Titans introduces a train-time-learned neural
+memory whose fast weights change while a sequence is processed, potentially
+supplying state beyond local attention \parencite{behrouz2025titans}.
+
+The C16 experiment asked a deliberately bounded question: after a small
+exploratory run, did the system show stable learning, active associative
+memory, and enough non-collapsed generative structure to justify a broader
+study? C16 was not a validated genome generator. Its training exposure was
+small, generation was evaluated on short fragments, Prodigal calls were
+statistical diagnostics rather than laboratory validation, and no matched
+no-memory model was trained at the same scale \parencite{c16article2026}.
+
+C19 follows the recommended progression rather than merely continuing C16.
+It expands model capacity, rotates through an accession-balanced complete
+\textit{E. coli} panel, and registers checkpoints for held-out evaluation
+\parencite{stagecprotocol2026}. This article therefore has two evidence levels:
+it reproduces the complete C16 scientific foundation and results, then reports
+C19 only to the level justified by the cumulative 8 August review. C19 training
+BPB is not compared with C16 held-out BPB, and the unmatched generation smokes
+are treated as descriptive diagnostics rather than an improvement test
+\parencite{c19cumulative2026}.

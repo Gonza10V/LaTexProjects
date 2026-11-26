@@ -1,0 +1,3 @@
+method,max_abs_error_count_per_cell,relative_total_residual
+RK45,9.10567621303926e-09,7.275957614183426e-16
+BDF,2.7623880782812194e-07,5.820766091346741e-16

@@ -1,0 +1,504 @@
+{
+  "src/loica/hierarchy.py": {
+    "identifier": [
+      10,
+      13
+    ],
+    "Reviewable": [
+      16,
+      40
+    ],
+    "Replicon": [
+      44,
+      53
+    ],
+    "MolecularComponent": [
+      56,
+      111
+    ],
+    "DNA": [
+      114,
+      121
+    ],
+    "RNA": [
+      124,
+      125
+    ],
+    "Pro": [
+      128,
+      129
+    ],
+    "Chemical": [
+      132,
+      133
+    ],
+    "Complex": [
+      136,
+      149
+    ],
+    "unique": [
+      152,
+      160
+    ],
+    "GeneticNetwork": [
+      163,
+      186
+    ],
+    "Permeability": [
+      190,
+      201
+    ],
+    "Port": [
+      205,
+      207
+    ],
+    "Strain": [
+      210,
+      263
+    ],
+    "GenomicNetwork": [
+      266,
+      272
+    ],
+    "Medium": [
+      276,
+      278
+    ],
+    "Environment": [
+      281,
+      332
+    ],
+    "Conditions": [
+      336,
+      341
+    ],
+    "Intervention": [
+      345,
+      355
+    ],
+    "Sample": [
+      358,
+      395
+    ]
+  },
+  "src/loica/functions.py": {
+    "Model": [
+      9,
+      49
+    ],
+    "Constitutive": [
+      52,
+      63
+    ],
+    "Hill": [
+      66,
+      77
+    ],
+    "Hill2": [
+      80,
+      113
+    ],
+    "HillSum": [
+      116,
+      149
+    ],
+    "EnzymeProduction": [
+      152,
+      164
+    ],
+    "MichaelisMenten": [
+      167,
+      189
+    ],
+    "CatalyticMassAction": [
+      192,
+      224
+    ],
+    "Binding": [
+      227,
+      251
+    ],
+    "Assembly": [
+      254,
+      285
+    ],
+    "Degradation": [
+      288,
+      308
+    ],
+    "Fluorescence": [
+      311,
+      324
+    ],
+    "Delay": [
+      327,
+      351
+    ],
+    "Function": [
+      355,
+      394
+    ]
+  },
+  "src/loica/compiler.py": {
+    "json_value": [
+      24,
+      31
+    ],
+    "canonical": [
+      34,
+      35
+    ],
+    "Issue": [
+      39,
+      45
+    ],
+    "ValidationError": [
+      48,
+      51
+    ],
+    "networks": [
+      54,
+      65
+    ],
+    "validate_component": [
+      68,
+      104
+    ],
+    "validate": [
+      107,
+      150
+    ],
+    "describe": [
+      153,
+      158
+    ],
+    "CompiledModel": [
+      161,
+      271
+    ],
+    "Builder": [
+      274,
+      364
+    ],
+    "FunctionContext": [
+      367,
+      422
+    ],
+    "compile_sample": [
+      425,
+      682
+    ]
+  },
+  "src/loica/simulation.py": {
+    "SimulationError": [
+      34,
+      35
+    ],
+    "CancelledError": [
+      38,
+      39
+    ],
+    "Simulation": [
+      43,
+      84
+    ],
+    "Run": [
+      88,
+      101
+    ],
+    "check_cancel": [
+      104,
+      106
+    ],
+    "ode": [
+      109,
+      198
+    ],
+    "ssa": [
+      201,
+      263
+    ],
+    "Assay": [
+      266,
+      356
+    ],
+    "legacy_columns": [
+      359,
+      369
+    ]
+  },
+  "src/loica/standards.py": {
+    "dependency": [
+      14,
+      18
+    ],
+    "sid": [
+      21,
+      23
+    ],
+    "errors": [
+      26,
+      31
+    ],
+    "MathWriter": [
+      34,
+      167
+    ],
+    "export_sbml": [
+      170,
+      270
+    ],
+    "export_sbol": [
+      273,
+      392
+    ],
+    "export_context_sbol": [
+      395,
+      528
+    ],
+    "export_sedml": [
+      531,
+      605
+    ],
+    "export_omex": [
+      608,
+      669
+    ]
+  },
+  "src/loica/analysis.py": {
+    "StructuralEvidence": [
+      12,
+      24
+    ],
+    "reaction_structure": [
+      27,
+      49
+    ],
+    "regulatory_subset": [
+      52,
+      70
+    ]
+  },
+  "src/loica/clients.py": {
+    "DesignSession": [
+      14,
+      52
+    ],
+    "RunHandle": [
+      56,
+      82
+    ],
+    "RunManager": [
+      85,
+      108
+    ],
+    "evaluate_candidates": [
+      111,
+      114
+    ]
+  },
+  "src/loica/project.py": {
+    "to_project": [
+      12,
+      38
+    ],
+    "value": [
+      41,
+      47
+    ],
+    "load_model": [
+      50,
+      86
+    ],
+    "attach": [
+      89,
+      99
+    ],
+    "components_from_dict": [
+      102,
+      146
+    ],
+    "from_project": [
+      149,
+      237
+    ]
+  },
+  "src/loica/legacy/assay.py": {
+    "Assay": [
+      8,
+      155
+    ]
+  },
+  "src/loica/legacy/genetic_network.py": {
+    "GeneticNetwork": [
+      13,
+      443
+    ]
+  },
+  "src/loica/legacy/geneproduct.py": {
+    "GeneProduct": [
+      3,
+      50
+    ],
+    "Regulator": [
+      52,
+      59
+    ],
+    "Reporter": [
+      61,
+      76
+    ]
+  },
+  "src/loica/legacy/sample.py": {
+    "Sample": [
+      1,
+      75
+    ]
+  },
+  "tests/test_v2.py": {
+    "production": [
+      11,
+      17
+    ],
+    "run": [
+      20,
+      21
+    ],
+    "signal": [
+      24,
+      25
+    ],
+    "test_production_decay": [
+      29,
+      33
+    ],
+    "test_stiffness": [
+      36,
+      38
+    ],
+    "test_samples_independent_parallel_and_repeated": [
+      41,
+      50
+    ],
+    "test_order_independence_and_roundtrip": [
+      53,
+      62
+    ],
+    "test_growth_dilution_once_and_capacity": [
+      65,
+      73
+    ],
+    "test_gompertz_convention_and_derivative": [
+      76,
+      82
+    ],
+    "test_validation_and_override": [
+      85,
+      94
+    ],
+    "test_delays_inspect_but_reject": [
+      97,
+      104
+    ],
+    "test_binding_and_catalyst_accounting": [
+      107,
+      134
+    ],
+    "test_impossible_ssa_and_zero_propensity": [
+      137,
+      144
+    ],
+    "test_ssa_statistics_seed_and_horizon": [
+      147,
+      158
+    ],
+    "test_integer_and_growing_ssa_rejected": [
+      161,
+      167
+    ],
+    "community": [
+      170,
+      186
+    ],
+    "test_conservative_transport_and_growth": [
+      189,
+      194
+    ],
+    "test_interventions_feed_washout_and_observation_grid": [
+      197,
+      212
+    ],
+    "test_sensing_is_read_only": [
+      215,
+      224
+    ],
+    "test_units_conflicts_and_shared_replicon": [
+      227,
+      239
+    ],
+    "test_monod_resource_accounting": [
+      242,
+      254
+    ],
+    "test_observations_do_not_change_state_and_provenance": [
+      257,
+      270
+    ],
+    "test_review_graphs": [
+      273,
+      277
+    ]
+  },
+  "tests/test_standards_v2.py": {
+    "test_sbml_independent_execution": [
+      12,
+      44
+    ],
+    "test_sbol_sedml_and_omex": [
+      47,
+      65
+    ],
+    "test_sbml_units_and_observations": [
+      68,
+      81
+    ],
+    "test_export_capability_rejections": [
+      84,
+      95
+    ],
+    "test_extended_export_math": [
+      99,
+      138
+    ],
+    "test_sedml_tasks_execute_resolved_sample_models": [
+      141,
+      169
+    ],
+    "test_context_sbol_preserves_explicit_ports": [
+      172,
+      188
+    ],
+    "test_omex_sbol_links_actual_sample_math": [
+      191,
+      208
+    ]
+  },
+  "examples/gallery_models.py": {
+    "repressilator_samples": [
+      6,
+      34
+    ],
+    "toggle_samples": [
+      37,
+      67
+    ],
+    "danino_samples": [
+      70,
+      137
+    ],
+    "distributed_samples": [
+      140,
+      213
+    ]
+  }
+}

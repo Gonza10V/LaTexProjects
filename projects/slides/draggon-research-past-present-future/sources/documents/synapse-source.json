@@ -1,0 +1,13 @@
+{
+  "source": "/Users/gonzalovidal/Downloads/BBSRC NIA one pager GV.docx",
+  "source_sha256": "8550eb13c2d7b1d4a5a1d5e8fda5d0b89249fce330a746438791bebe9044a521",
+  "title": "SYNAPSE: Engineering synthetic computing organelles in bacteria",
+  "acronym": "Synthetic Neural Architectures through Programmable Spatial Engineering",
+  "status": "Five-year research concept, not funded-award or demonstrated-result evidence",
+  "claims": [
+    "Compare equivalent networks free in cytoplasm, on scaffolds and in synthetic membraneless organelles",
+    "Balance molecular enrichment, mobility and exchange",
+    "Measure fidelity, responsiveness, robustness and cellular burden"
+  ],
+  "received": "2026-11-11"
+}

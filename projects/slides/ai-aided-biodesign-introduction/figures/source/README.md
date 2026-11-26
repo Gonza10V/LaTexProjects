@@ -1,0 +1,3 @@
+# Figure sources
+
+The title DNA helix (frame 1), career timeline (frame 2), five-band research triangle (frame 3), project explanation cards (frame 5), design–build–test–learn workflow (frame 6), and sourced economic-context cards (frame 7) are editable TikZ in `src/main.tex`. Frame 4 embeds the cited Nature toehold figure. Frame 5 also embeds a rendered copy of the presenter-supplied `sources/images/innovationproject.svg`; its PNG derivative is in `figures/generated/`. The closing frame uses a typography-led presenter footer. Frame 7 contains published estimates, not measurements from the sensor project.

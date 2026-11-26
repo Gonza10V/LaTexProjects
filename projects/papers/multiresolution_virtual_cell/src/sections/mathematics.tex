@@ -1,0 +1,79 @@
+\section{Mathematical formulation}
+
+\subsection{General representation}
+
+The multiresolution form is a provenance contract. A predicted phenotype may be decomposed into contributions from a DNA-to-RNA model, molecular interactions, program aggregation, and an emission head. The schema records whether a relation is curated, empirically estimated, or learned. Context conditioning changes $W_c^{(r)}$, not relation identity, so unmatched protocols remain visible.
+
+\subsection{P0 reduction}
+
+P0 retains gene nodes and fixed program outputs. Indices $i,j$ denote genes, $p$ is the perturbation target, $c$ is the target context, $s$ is a source context, $f$ is a program family, $m$ is a program within that family, and $K$ is propagation depth.
+
+\subsubsection{Intervention and signed graph}
+
+For knockdown strength $0\le\kappa\le1$,
+\begin{equation}
+u_{p,\kappa}=-\kappa e_p,\qquad h^{(0)}=u_{p,\kappa}.
+\end{equation}
+For a curated edge $i\to j$,
+\begin{equation}
+w_{ij,c}=s_{ij}m_{ij,c}a_{ij,c},
+\end{equation}
+where $s_{ij}\in\{-1,+1\}$ is immutable, $m_{ij,c}\ge0$ is fixed evidence magnitude, and $a_{ij,c}>0$ is a learned context-conditioned gate. Incoming-degree normalization is
+\begin{equation}
+d_j^-=\max\!\left(1,\sum_i1[(i,j)\in E]\right),\qquad
+P_{c,ji}=w_{ij,c}/d_j^-.
+\end{equation}
+Thus column $i$ sends the state of source gene $i$ into row $j$, the target gene.
+
+The exact update is
+\begin{equation}
+\widetilde h^{(k+1)}=(1-\beta)h^{(k)}+\beta\tanh(\gamma P_ch^{(k)}),
+\end{equation}
+followed by a persistent intervention clamp,
+\begin{equation}
+h^{(k+1)}=\mathcal C_{p,\kappa}(\widetilde h^{(k+1)}),
+\end{equation}
+where $\mathcal C_{p,\kappa}$ replaces the target coordinate with $-\kappa$. The post-update clamp is essential: an initialization-only intervention could decay or reverse during propagation and would not represent persistent CRISPRi.
+
+\subsubsection{Mechanistic gate}
+
+For evidence/context features $r_{ijc}$,
+\begin{equation}
+a_{ij,c}=2\sigma(f_\theta(r_{ijc})).
+\end{equation}
+The shared MLP is $\mathrm{input}\to32\to\mathrm{SiLU}\to16\to\mathrm{SiLU}\to1\to2\sigma$. P0 has no gene-ID or edge-ID embeddings and no per-edge free parameters. Zero output logits initialize $a_{ij,c}=1$. The scalar penalty is
+\begin{equation}
+L_{gate}=\operatorname{mean}[(a-1)^2],\qquad \lambda_{gate}=0.01.
+\end{equation}
+
+\subsubsection{Functional programs}
+
+The experimental target and mechanistic prediction are
+\begin{equation}
+y_{f,p,c}=\Psi_f(\delta x_{p,c}),\qquad
+\widehat y_{f,p,c}=\lambda_fB_fh_{p,c}^{(K)},\qquad
+\lambda_f=\exp(\ell_f)>0.
+\end{equation}
+$B_f\in\mathbb R^{M_f\times n}$ is fixed. There is one positive scale per family, no bias, and no target- or context-specific calibration. PROGENy represents inferred signaling footprints \cite{progeny}; CollecTRI represents inferred transcription-factor activity from signed regulons \cite{collectri}, with compatible inference methods in decoupleR \cite{decoupler}; Reactome represents transcriptional response associated with curated processes \cite{reactome}. These constructs remain separate and are not all called pathway activation.
+
+For family-balanced mean squared error,
+\begin{equation}
+L_{data}=\frac{1}{|\mathcal T|}\sum_{(p,c)\in\mathcal T}\sum_f
+\frac{1}{M_f}\|\widehat y_{f,p,c}-y_{f,p,c}\|_2^2,
+\qquad L=L_{data}+0.01L_{gate}.
+\end{equation}
+Missing programs are masked before each family mean; every loss is scalar.
+
+\subsection{Mathematical properties}
+
+Positive gates preserve the sign of every nonzero mechanistic edge. Zero gate logits give identity scaling. If $0\le\beta,\kappa\le1$, convex mixing with bounded $\tanh$ and the replacement clamp keeps $h^{(k)}\in[-1,1]^n$. The clamp fixes $h_p^{(k)}=-\kappa$ at every step. Setting $\kappa=0$ gives $h^{(K)}=0$ and, because the readout has no bias, zero mechanistic response. Positive $\lambda_f$ cannot reverse a program sign.
+
+For a local interpretation, define $C_p=I-e_pe_p^\top$ and
+\begin{equation}
+A_c=C_p[(1-\beta)I+\beta\gamma P_c].
+\end{equation}
+Using $\tanh(z)\approx z$ near zero and writing the clamp as $C_pz+u$ gives
+\begin{equation}
+h^{(K)}\approx A_c^Ku+\sum_{t=0}^{K-1}A_c^tu.
+\end{equation}
+This local linearization gives $K$ a repeated-walk or path-length interpretation. It does not establish convergence to an equilibrium or equate graph walks with biochemical reaction paths.

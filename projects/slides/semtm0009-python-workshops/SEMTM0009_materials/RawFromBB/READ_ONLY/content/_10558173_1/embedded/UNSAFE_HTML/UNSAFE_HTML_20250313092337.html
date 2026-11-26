@@ -1,0 +1,14 @@
+<script class="bb-embedded-html bb-auto-resize" type="text/javascript">
+  document.documentElement.style.height = 0;
+  var resizeFunc = () => {
+    var height = document.documentElement.scrollHeight;
+    var source = new URL(document.referrer).origin;
+    var w = window;
+    while (w !== top) {
+      w = w.parent;
+      w.postMessage({ type: 'bb-auto-resize', height }, source);
+    }
+  }
+  window.addEventListener('load', resizeFunc);
+  window.addEventListener('resize', resizeFunc);
+</script><iframe title="Use Blackboard course templates (video)" width="900" height="600" frameborder="0" scrolling="auto" marginheight="0" marginwidth="0" src="https://mediasite.bris.ac.uk/Mediasite/Play/93e4ae65eb0b49c7be3f44b07cb7c07f1d" allowfullscreen msallowfullscreen allow="fullscreen"></iframe>

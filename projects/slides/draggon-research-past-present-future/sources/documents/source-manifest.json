@@ -1,0 +1,21 @@
+{
+  "../LOICA/README.md": "3746144d644c2850321b6c42a3963f74a7b689d9e876267936622f2b6918db92",
+  "../LOICA/images/loica2/repressilator.png": "08af425d77e4856d7b1fe46428b14703ab0753c161ead05ad6dab7fbcb335533",
+  "../LOICA/images/loica2/distributed_control.png": "af88644a044a6c4bcf9c2e1e2d7088a1a97ab139b6bfcf3ceb095da31ba117d6",
+  "../SBOLInventory/README.md": "130f96f7f04347b49472f830b1570643870fe078b3309220f2ab16c006e44327",
+  "../BuildCompiler/README.md": "b9e13d8f564916903a27c1eaa086448fb1fa5b2898bab8795ce0c163ddfa6e10",
+  "../BuildCompiler/docs/protocols.rst": "7348c75c1942f4140f5b17cc47b431ae5bd284e2c0db389ce75d2dc78cedda75",
+  "../MicroSimulator/README.md": "4c5368014ca991803cd4489c3a0a6e9436c73e4def1fa4067c8533971b34ec77",
+  "../SeqTrainer/README.md": "567a30e2dfc7a16d9dda938e21fd16399b828a4ccebf2c845c3eaef3d3175866",
+  "../SimBOL/README.md": "b87ec8cecbaf4b0e444e580658428510fdeb71faf3d109ad3ab3f1b863decfc2",
+  "../ATCG-FM/README.md": "f32e51af05cb88115385935d1b759efed4a4c9fb25de6dcf74db27a0886eb6e6",
+  "projects/papers/loica2/sources/verification.md": "0e2ba5f15c40544cb8e5f9eeaea7170a699f715bac4db816a7ec40232a887b6f",
+  "projects/papers/loica2/figures/generated/verification.png": "2b7bc663eadff5c3793c51c8e7cf8c80a6e5b2a799c5a299cc291e4911f76b24",
+  "../draggon-lab.github.io/src/data/publications.generated.json": "94ee30e4509244f75cb1782278e5b8ee4055220434c533423603baa596aef972",
+  "projects/slides/draggon-research-past-present-future/sources/documents/crossref-metadata.json": "6c4be64e16a7dce2ae0cbd2e3a36ab17c3e797588cef853f8d639f7aa6dedfb2",
+  "projects/slides/draggon-research-past-present-future/sources/documents/../images/research-artwork.json": "66aa68f5ba52accdbf95a3a4b5afa7f4b7f925afc9bbbbc79b805b7080d5f9bd",
+  "projects/slides/draggon-research-past-present-future/sources/images/research-artwork.json": "b4de7574265c091046e465fcd666c37f9a4f2cdd0b91745c7b7a64d8e6986894",
+  "projects/slides/draggon-research-past-present-future/sources/images/ebugs-figure4.json": "d14e861fcac3c65233aaad9568071f1336a53204cca27af4c2f2ad051d6da7da",
+  "projects/slides/draggon-research-past-present-future/figures/source/extract_ebugs_figure4.py": "30fa0dbe3867009af9073f24ab0a038e98a88b19b05406d5e457b92fe0a79633",
+  "projects/slides/draggon-research-past-present-future/figures/source/buildcompiler-workflow.tex": "7ec19586ecd2a1a185cfc83a0bdeb98cfebedc47c2ca33cdbd96c39e51d157d7"
+}

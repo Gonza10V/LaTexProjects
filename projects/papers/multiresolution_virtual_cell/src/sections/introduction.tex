@@ -1,0 +1,44 @@
+\section{Introduction}
+
+A useful virtual cell should answer an interventional question: given a cellular context and a perturbation that has not been measured in that context, what biological response should be expected? Genetic perturbation followed by transcriptomic profiling makes that question experimentally accessible at scale, while exposing its difficulty. The same intervention can have different consequences across cell types and states, and destructive assays prevent paired observation of the same cell before and after intervention. The Virtual Cell Challenge (VCC) 2026 therefore centers zero-shot prediction across cellular contexts, providing basal measurements of a target context while withholding its perturbational outcomes \cite{vcc2026}. This is not merely a harder benchmark. It approximates the scientific setting in which experiments are available in tractable systems but predictions are needed in rare, primary, diseased, or otherwise inaccessible contexts.
+
+The 2025 challenge supplied a complementary lesson. Its official retrospective reported that sophisticated neural systems did not consistently dominate naive or statistical baselines across all metrics; leading entries included hybrid, pseudobulk, residual-delta, summary-statistical, and flow-matching strategies \cite{arc2025wrap}. The comparison is descriptive because entries used different data, architectures, and objectives. It nevertheless establishes a design requirement: a proposed biological mechanism must be tested against a strong empirical transfer comparator on the same targets, contexts, outputs, and held-out folds. Engineering scale or generative realism cannot substitute for that matched scientific comparison.
+
+We therefore begin with perturbational change rather than full absolute state. Let $\delta x_{p,c}$ denote the transcriptomic difference associated with CRISPR interference (CRISPRi) of target gene $p$ in target cellular context $c$, relative to a context-matched non-targeting control. Modeling this delta does not make the effect causal by itself, nor eliminate confounding. It does separate the intervention-associated estimand from the large basal-expression component that can dominate absolute-state metrics. GEARS predicts post-perturbation expression through learned gene and perturbation representations, while CellOracle propagates expression shifts through context-dependent regulatory networks \cite{gears,celloracle}. Systema further shows that common reference-based metrics can reward systematic differences between perturbed and control cells rather than perturbation-specific structure \cite{systema}. Together, these observations motivate effect-centered prediction and evaluation before reconstruction of full cell populations.
+
+Graph priors are attractive when a target has no measured response in training. They allow a target to share statistical strength through known or inferred relationships rather than through a target-specific response parameter. GEARS demonstrated this principle with coexpression and Gene Ontology graphs; CellOracle used multimodal and expression-derived regulatory networks for in silico transcription-factor perturbation \cite{gears,celloracle}. These results do not imply that a curated graph is complete or quantitatively kinetic. They motivate a narrower question: does signed, explicitly typed prior structure contribute information beyond empirical cross-context transfer when both are evaluated on the same functional outputs?
+
+Cellular context must be a first-class input rather than an incidental batch label. State models heterogeneity within and across experiments and explicitly targets context-dependent perturbation response \cite{state}. X-Cell combines a large interventional atlas with multimodal priors and test-time adaptation to unlabeled control cells \cite{xcell}. These systems illustrate the value of context and rich perturbation representations, but their capacity makes it difficult to isolate which ingredient supports a prediction. P0 therefore restricts context dependence to a shared gate over evidence-derived relation features, with no gene-ID or edge-ID trainable embeddings and no per-edge free parameters.
+
+Generative models remain important because a mean transcriptomic effect does not describe cell-to-cell heterogeneity. PRiMeFlow models perturbed expression distributions with flow matching; State and X-Cell also treat population structure as central \cite{primeflow,state,xcell}. Here, however, emission is downstream of biological-effect estimation. A model should first demonstrate that it predicts a held-out functional-program response; an emission model may then map that effect into a heterogeneous population. This separation prevents a realistic-looking distribution from obscuring a weak or incorrect perturbational effect.
+
+\begin{figure}[t]
+\centering
+\input{../figures/fig1_landscape}
+\caption{\textbf{Literature and design synthesis.} Each branch identifies a distinct ingredient motivated by prior work and routes it into the proposed separation. This is a conceptual diagram, not a measured comparison.}
+\label{fig:landscape}
+\end{figure}
+
+These considerations motivate an explicit multiresolution representation (\cref{fig:landscape}). We propose to keep curated mechanism, observed total effects, functional programs, learned context dependence, and phenotype/emission models as separate objects. The long-term graph spans molecular and functional scales, while P0 is specified to implement only the mechanistic core from CRISPRi through a signed causal-prior gene graph to named functional programs. ``Genome-wide'' refers to the gene universe on which inputs and outputs are indexed; it does not assert dense genome-wide mechanistic coverage.
+
+\subsection{Prior-work synthesis}
+
+\small
+\begin{tabularx}{\linewidth}{P{0.16\linewidth}YYY}
+\toprule
+\textbf{Prior work} & \textbf{Lesson} & \textbf{Adopted component} & \textbf{Changed or deferred} \\
+\midrule
+VCC 2025 & Statistical and hybrid comparators remain necessary. & Empirical transfer as primary comparator. & No inference that one winner architecture generalizes to P0. \\
+GEARS & Graph structure can support unmeasured targets. & Shared structure across gene perturbations. & No learned gene-ID embeddings or gene-specific output heads. \\
+CellOracle & Context-specific networks and delta propagation can support interpretable analysis. & Propagation of intervention-associated change. & Curated signed prior, not a reconstructed quantitative GRN or cell-fate field. \\
+State & Context and population heterogeneity matter. & Target-context features as inputs. & Program-level mean effects in P0; population generation deferred. \\
+PRiMeFlow & Distributional generation can represent heterogeneous outcomes. & Future downstream emission layer. & Flow matching excluded from P0's effect model. \\
+X-Cell & Interventional scale and multimodal priors extend scope. & Long-term multimodal target interface. & Diffusion generation and unrestricted scaling deferred. \\
+AlphaGenome & DNA sequence can predict regulatory outputs and variant effects. & Future DNA/regulatory compiler component. & Not used as a CRISPRi-effect predictor. \\
+scGPT \cite{scgpt} & Foundation models can provide cellular representations. & Candidate future context encoder. & No foundation embedding required for P0. \\
+Systema & Systematic variation can inflate evaluation. & Perturbation-specific, baseline-aware evaluation. & No single metric treated as sufficient evidence. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+Every row answers the same architectural question. The table does not compare performance numbers because datasets, denominators, and protocols differ.

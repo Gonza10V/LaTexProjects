@@ -1,0 +1,114 @@
+[
+  {
+    "file": "ebugs-fig4-ag.pdf",
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      52,
+      528,
+      311
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector bounding crop; native TeX L-shaped clipping in ebugs-fig4-ag.tex omits i/j",
+    "sha256": "90cb4a19e38120edcb3afa8f20599a4223eba36125042e8f105816a43e3e72d7"
+  },
+  {
+    "file": "ebugs-fig4-ad.pdf",
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      52,
+      528,
+      101
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "2c2085831f076bbd811cabeb1ae89016a2430fe70e4884ed8e590eb5f0ca6174"
+  },
+  {
+    "file": "ebugs-fig4-ef.pdf",
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      153,
+      528,
+      100
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "3aa2e15de1cf10b219f6ecc233cb900e21ff4323ae670c44306f736c77591ec4"
+  },
+  {
+    "file": "ebugs-fig4-g.pdf",
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      255,
+      132,
+      108
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "b5e87130b79913aa34c48755ce5219a94ecf8971b1ef838a59f28f50641cb607"
+  },
+  {
+    "file": "ebugs-fig4-h.pdf",
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      363,
+      528,
+      202
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "16c6a80c13675037502bc65cc486963328cf17ee741f28d13357eeb64f13da59"
+  },
+  {
+    "file": "ebugs-fig4-ij.pdf",
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      171,
+      254,
+      195,
+      109
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "1df37e0e9e13aa97493dca64ef1bc7f0825179917dbc23b9b57cecaaefd48774"
+  },
+  {
+    "file": "ebugs-fig4-af.pdf",
+    "source": "/Users/gonzalovidal/Downloads/s41587-025-02622-y.pdf",
+    "source_sha256": "937b0268c56ee525394542d0b6e22dde7de12eac33b14d64250d045372b273e4",
+    "doi": "10.1038/s41587-025-02622-y",
+    "pdf_page": 7,
+    "crop_top_left_pdf_points": [
+      39,
+      52,
+      528,
+      201
+    ],
+    "page_height_points": 790.866,
+    "modification": "vector-preserving panel crop; no data or labels altered",
+    "sha256": "f1e8c88f3b6f919cf80504e1e4f09a3942d536ff4c3f91c68243ff2f8174edf3"
+  }
+]

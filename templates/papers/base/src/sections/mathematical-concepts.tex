@@ -1,0 +1,195 @@
+% Replace the illustrative chain below with the paper's complete mathematical
+% specification. Define every function before Results uses it.
+\section{Mathematical concepts and mental model}
+\label{sec:mathematical-concepts}
+
+This section gives the reader the minimum mathematical model needed to
+interpret the results. It must present every function used by the model,
+training objective, analysis, and reported metric. For each function, state
+its domain and codomain, define every term, give the operational intuition,
+and specify an evaluation rule that could reveal an incorrect implementation
+or unsupported interpretation.
+
+\subsection{The system as a sequence of functions}
+
+For observations
+$\mathcal D=\{(\vect{x}_i,y_i)\}_{i=1}^{n}$, an illustrative analysis chain is
+
+\begin{equation}
+  \label{eq:function-chain}
+  \vect{x}_i
+  \xrightarrow{\,g_{\vect{\phi}}\,}
+  \vect{h}_i
+  \xrightarrow{\,f_{\vect{\theta}}\,}
+  \hat y_i
+  \xrightarrow{\,\ell(y_i,\hat y_i)\,}
+  \ell_i
+  \xrightarrow{\,A\,}
+  \widehat R.
+\end{equation}
+
+Here $i$ indexes an observation; $n$ is the number of observations;
+$\vect{x}_i\in\mathcal X$ is an input; $y_i\in\mathcal Y$ is its target;
+$g_{\vect{\phi}}:\mathcal X\rightarrow\mathcal H$ is a representation
+function with parameters $\vect{\phi}$; $\vect{h}_i\in\mathcal H$ is the
+resulting representation; $f_{\vect{\theta}}:\mathcal H\rightarrow
+\widehat{\mathcal Y}$ is the predictor with parameters $\vect{\theta}$;
+$\hat y_i$ is its prediction; $\ell:\mathcal Y\times
+\widehat{\mathcal Y}\rightarrow\mathbb R_{\geq0}$ is the per-observation
+loss; and $A$ is an aggregation rule that produces the reported estimate
+$\widehat R$.
+
+\paragraph{Mental model.}
+Think of \cref{eq:function-chain} as an auditable pipeline: encode the input,
+make a prediction, score the prediction, and summarize scores. An arrow is a
+function contract, not decorative notation.
+
+\paragraph{Evaluation rule.}
+For every arrow, record at least one shape or unit test, one deterministic
+worked example, and one held-out behavioral check. A reported result is not
+interpretable until the entire chain producing it has passed those checks.
+
+\subsection{Representation, prediction, and optional state}
+
+The first two contracts in the illustrative chain are
+
+\begin{align}
+  \vect{h}_i &= g_{\vect{\phi}}(\vect{x}_i),
+    \label{eq:representation}\\
+  \hat y_i &= f_{\vect{\theta}}(\vect{h}_i,\vect{s}_{i-1}),
+    \label{eq:prediction}\\
+  \vect{s}_i &= u_{\vect{\psi}}(\vect{s}_{i-1},\vect{h}_i).
+    \label{eq:state-update}
+\end{align}
+
+In \cref{eq:representation}, $g_{\vect{\phi}}$ converts a raw observation
+$\vect{x}_i$ into features $\vect{h}_i$ useful to the predictor. In
+\cref{eq:prediction}, $f_{\vect{\theta}}$ maps those features and optional
+incoming state $\vect{s}_{i-1}\in\mathcal S$ to a prediction $\hat y_i$. In
+\cref{eq:state-update}, $u_{\vect{\psi}}:\mathcal S\times\mathcal H
+\rightarrow\mathcal S$ updates the state using parameters $\vect{\psi}$.
+For a stateless model, remove $\vect{s}_{i-1}$ and
+\cref{eq:state-update}; do not retain unused notation.
+
+\paragraph{Mental model.}
+$g$ decides what information is visible, $f$ decides what output follows from
+that information, and $u$ describes what persists to the next observation.
+Slow learned parameters and rapidly changing state must be named separately.
+
+\paragraph{Evaluation rule.}
+Verify tensor shapes and numerical finiteness, test state reset and isolation
+between independent samples, and perturb an input that should be causally
+unavailable. The output must remain unchanged under the forbidden
+perturbation. Compare stateful and stateless or frozen-state variants before
+attributing an improvement to state or memory.
+
+\subsection{Loss, regularization, and parameter estimation}
+
+An illustrative empirical objective is
+
+\begin{align}
+  \mathcal L(\vect{\Theta})
+    &= \frac{1}{n_{\mathrm{train}}}
+       \sum_{i\in\mathcal I_{\mathrm{train}}}
+       w_i\,\ell\!\left(y_i,\hat y_i\right)
+       + \lambda\,\Omega(\vect{\Theta}),
+       \label{eq:training-objective}\\
+  \widehat{\vect{\Theta}}
+    &= \arg\min_{\vect{\Theta}}\mathcal L(\vect{\Theta}),
+       \qquad
+       \vect{\Theta}=(\vect{\phi},\vect{\theta},\vect{\psi}).
+       \label{eq:estimator}
+\end{align}
+
+$\mathcal I_{\mathrm{train}}$ is the training-index set and
+$n_{\mathrm{train}}=|\mathcal I_{\mathrm{train}}|$; $w_i\geq0$ is an
+optional observation weight; $\ell(y_i,\hat y_i)$ measures prediction error;
+$\Omega(\vect{\Theta})$ is a declared regularizer; $\lambda\geq0$ controls
+its strength; $\vect{\Theta}$ collects all optimized parameters; and
+$\widehat{\vect{\Theta}}$ denotes the fitted estimate. State variables are
+not included in $\vect{\Theta}$ unless the implementation actually optimizes
+them as parameters.
+
+\paragraph{Mental model.}
+The loss defines what counts as a mistake, the regularizer expresses a
+preference among solutions, and the optimizer searches rather than proves
+that the global minimizer was found.
+
+\paragraph{Evaluation rule.}
+Evaluate the objective on a hand-computable example, check that a deliberately
+better prediction lowers $\ell$, and compare analytic or automatic gradients
+with finite differences where practical. Report optimization failures and
+the gap between training and held-out loss. If $w_i$ or $\lambda$ changes the
+scientific estimand, justify and ablate it.
+
+\subsection{Held-out metrics and uncertainty}
+
+Training loss and evidence are different quantities. For metric function
+$m:\mathcal Y\times\widehat{\mathcal Y}\rightarrow\mathbb R$, report
+
+\begin{align}
+  \widehat R_m
+    &= \frac{1}{n_{\mathrm{test}}}
+       \sum_{i\in\mathcal I_{\mathrm{test}}}
+       m(y_i,\hat y_i),
+       \label{eq:heldout-metric}\\
+  \widehat{\operatorname{SE}}(\widehat R_m)
+    &= \sqrt{\frac{1}{n_{\mathrm{test}}(n_{\mathrm{test}}-1)}
+       \sum_{i\in\mathcal I_{\mathrm{test}}}
+       \left[m(y_i,\hat y_i)-\widehat R_m\right]^2}.
+       \label{eq:standard-error}
+\end{align}
+
+$\mathcal I_{\mathrm{test}}$ is a frozen held-out index set;
+$n_{\mathrm{test}}=|\mathcal I_{\mathrm{test}}|$; $m(y_i,\hat y_i)$ is the
+per-observation metric contribution; $\widehat R_m$ is its sample mean; and
+$\widehat{\operatorname{SE}}$ is the ordinary independent-observation
+standard error. Replace \cref{eq:standard-error} with a paired, clustered,
+blocked, bootstrap, or model-based estimator whenever the sampling design
+makes observations dependent.
+
+\paragraph{Mental model.}
+$\widehat R_m$ estimates performance on a declared population; uncertainty
+describes how precisely the evaluation sample supports that estimate. More
+model outputs do not create more independent biological or experimental
+units.
+
+\paragraph{Evaluation rule.}
+Freeze the split and metric before final comparison, verify the direction of
+``better,'' compare against a meaningful baseline, and report uncertainty at
+the independent-unit level. Never compare a live training statistic with a
+held-out metric as if they measured the same estimand.
+
+\subsection{Required function inventory}
+
+Replace \cref{tab:function-inventory} with the paper's complete inventory.
+Every symbol appearing in Results must be defined here or in a clearly cited
+standard definition.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Function contracts required before presenting results.}
+  \label{tab:function-inventory}
+  \small
+  \begin{tabular}{@{}
+    >{\raggedright\arraybackslash}p{0.16\textwidth}
+    >{\raggedright\arraybackslash}p{0.25\textwidth}
+    >{\raggedright\arraybackslash}p{0.22\textwidth}
+    >{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+    \toprule
+    Function & Input $\rightarrow$ output & Scientific role & Required evaluation \\
+    \midrule
+    $g_{\vect{\phi}}$ & $\mathcal X\rightarrow\mathcal H$ & representation & shape, units, perturbation \\
+    $f_{\vect{\theta}}$ & $\mathcal H\times\mathcal S\rightarrow\widehat{\mathcal Y}$ & prediction & baseline and held-out check \\
+    $u_{\vect{\psi}}$ & $\mathcal S\times\mathcal H\rightarrow\mathcal S$ & state update & reset, isolation, ablation \\
+    $\ell$ & $\mathcal Y\times\widehat{\mathcal Y}\rightarrow\mathbb R_{\geq0}$ & training error & worked value and gradient \\
+    $A$ or $m$ & scores $\rightarrow\widehat R$ & reported evidence & split, uncertainty, failure rule \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The final manuscript should also state limiting cases and failure conditions.
+For example: what happens when a gate is zero, state is reset, regularization
+vanishes, predictions are uniform, or the model sees a shuffled control?
+These rules turn equations into testable scientific claims rather than a
+notation glossary.

@@ -1,0 +1,28 @@
+# Comments start with #
+# brusselator.ode
+
+# ODEs are written pretty much as you would expect
+x' = a + x^2*y - (b+1)*x
+y' = b*x - x^2*y
+
+# Parameters are denoted with par
+par a=1, b=1
+
+# Optionally, you can set initial conditions with init
+init x=1, y=1
+
+# Some optional settings; note you need a space after the @
+
+# total time of integration
+@ total=60
+@ maxstor=500000
+@ bounds=1e3
+@ dt=.05
+
+# Optional: set up the initial screen view
+# xp = x-axis variable (here, time t)
+# yp = y-axis variable (here, state x)
+# xhi, ylo, etc. = axis limits
+@ xp=t, yp=x, xlo=0, xhi=60, ylo=0, yhi=5
+
+done

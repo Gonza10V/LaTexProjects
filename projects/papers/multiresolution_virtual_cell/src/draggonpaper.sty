@@ -1,0 +1,67 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{draggonpaper}[2026/09/30 DRAGGON Lab internal paper style]
+
+\RequirePackage{draggonlab}
+\RequirePackage[margin=0.82in,headheight=22pt]{geometry}
+\RequirePackage{tabularx,longtable,multirow}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric,shapes.multipart}
+\RequirePackage{caption}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[colorlinks=true]{hyperref}
+\RequirePackage[nameinlink,noabbrev]{cleveref}
+
+% Local semantic aliases inherit the canonical palette from tex/draggonlab.sty.
+\colorlet{DraggonPurple}{DRAGGONDeepViolet}
+\colorlet{DraggonViolet}{DRAGGONViolet}
+\colorlet{DraggonGreen}{DRAGGONGreen}
+\colorlet{DraggonOrange}{DRAGGONOrange}
+\colorlet{DraggonInk}{DRAGGONInk}
+\colorlet{DraggonTeal}{DRAGGONBullet}
+\colorlet{DraggonPlum}{DRAGGONDeepViolet}
+\colorlet{DraggonLight}{DRAGGONPaper}
+\colorlet{DraggonMist}{DRAGGONDeepViolet!12}
+\colorlet{DraggonGray}{DRAGGONMuted}
+
+\color{DraggonInk}
+\hypersetup{allcolors=DraggonViolet,pdftitle={Toward a Genome-Wide Multiresolution Virtual Cell}}
+\captionsetup{font=small,labelfont={bf,color=DraggonPurple},labelsep=period}
+\titleformat{\section}{\Large\bfseries\color{DraggonPurple}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{DraggonTeal}}{\thesubsection}{0.65em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{DraggonInk}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.8ex plus .3ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.35ex plus .2ex}{0.55ex}
+\setlist{nosep,leftmargin=1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em plus 0.12em minus 0.08em}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{DraggonPurple}\textbf{DRAGGON Lab} \textbar\ Internal concept-and-methods paper}
+\fancyhead[R]{\small\color{DraggonGray}Multiresolution virtual cell}
+\fancyfoot[L]{\scriptsize\color{DraggonGray}Proposed study; no P0 experimental results reported}
+\fancyfoot[R]{\small\color{DraggonPurple}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{DraggonMist}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\statuspill}[1]{\tikz[baseline=(n.base)]\node[rounded corners=2pt,fill=DraggonLight,draw=DraggonPurple!30,inner xsep=5pt,inner ysep=2pt,text=DraggonPurple,font=\scriptsize\bfseries] (n) {#1};}
+\newcommand{\conceptnote}[1]{\begin{center}\begin{minipage}{0.94\linewidth}\color{DraggonGray}\small\textbf{Interpretive boundary.} #1\end{minipage}\end{center}}
+\newcommand{\keybox}[2]{\begin{center}\begin{tikzpicture}\node[rounded corners=4pt,fill=#1!8,draw=#1!55,line width=.6pt,inner sep=8pt,text width=.92\linewidth] {#2};\end{tikzpicture}\end{center}}
+
+\tikzset{
+  drnode/.style={rounded corners=3pt,draw=DraggonPurple!70,fill=DraggonLight,very thick,align=center,inner sep=5pt,font=\small},
+  drmech/.style={drnode,draw=DraggonPurple,fill=DraggonPurple!9},
+  dremp/.style={drnode,draw=DraggonTeal,fill=DraggonTeal!9},
+  drprog/.style={drnode,draw=DraggonGreen!80!black,fill=DraggonGreen!10},
+  drfuture/.style={drnode,draw=DraggonOrange,fill=DraggonOrange!10,dashed},
+  drarrow/.style={-{Latex[length=2.2mm]},very thick,draw=DraggonPurple!85},
+  drarrowteal/.style={-{Latex[length=2.2mm]},very thick,draw=DraggonTeal},
+  drarrowgreen/.style={-{Latex[length=2.2mm]},very thick,draw=DraggonGreen!75!black},
+  drdash/.style={-{Latex[length=2.2mm]},thick,dashed,draw=DraggonOrange}
+}

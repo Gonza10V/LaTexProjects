@@ -1,0 +1,125 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeDRAGGON}[2026/08/10 v0.1.4 DRAGGON Lab Beamer theme]
+
+\RequirePackage{draggonlab}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning}
+
+\mode<presentation>
+
+\usefonttheme{professionalfonts}
+% One public margin value controls the content area and the title-rule accent.
+% The violet segment ends exactly at the right content boundary; green marks
+% only the page area in which normal frame content is not allowed.
+\newlength{\DRAGGONSlideMargin}
+\newcommand{\DRAGGONSetSlideMargin}[1]{%
+  \setlength{\DRAGGONSlideMargin}{#1}%
+  \setbeamersize{text margin left=#1,text margin right=#1}%
+}
+\DRAGGONSetSlideMargin{8mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
+
+\setbeamercolor{normal text}{fg=DRAGGONInk,bg=DRAGGONPaper}
+\setbeamercolor{structure}{fg=DRAGGONViolet}
+\newcommand{\DRAGGONSetMarkerColor}[1]{%
+  \setbeamercolor{itemize item}{fg=#1}%
+  \setbeamercolor{itemize subitem}{fg=#1}%
+  \setbeamercolor{itemize subsubitem}{fg=#1}%
+  \setbeamercolor{enumerate item}{fg=#1}%
+  \setbeamercolor{enumerate subitem}{fg=#1}%
+}
+\DRAGGONSetMarkerColor{DRAGGONBullet}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{author}{fg=white}
+\setbeamercolor{institute}{fg=white}
+\setbeamercolor{date}{fg=white}
+\setbeamercolor{frametitle}{fg=DRAGGONInk,bg=DRAGGONPaper}
+\setbeamercolor{alerted text}{fg=DRAGGONDeepViolet}
+\setbeamercolor{block title}{fg=white,bg=DRAGGONViolet}
+\setbeamercolor{block body}{fg=DRAGGONInk,bg=DRAGGONViolet!10!white}
+\setbeamercolor{block title alerted}{fg=DRAGGONInk,bg=DRAGGONGreen}
+\setbeamercolor{block body alerted}{fg=DRAGGONInk,bg=DRAGGONGreen!12!white}
+\setbeamercolor{block title example}{fg=white,bg=DRAGGONOrange}
+\setbeamercolor{block body example}{fg=DRAGGONInk,bg=DRAGGONOrange!10!white}
+\setbeamercolor{footline}{fg=DRAGGONMuted,bg=DRAGGONPaper}
+
+% Marker colors follow the containing box. These assignments remain local to
+% the block group, so markers in ordinary frame content keep DRAGGONBullet.
+\addtobeamertemplate{block begin}{\DRAGGONSetMarkerColor{DRAGGONViolet}}{}
+\addtobeamertemplate{block alerted begin}{\DRAGGONSetMarkerColor{DRAGGONGreen}}{}
+\addtobeamertemplate{block example begin}{\DRAGGONSetMarkerColor{DRAGGONOrange}}{}
+
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{footline}{size=\tiny}
+
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[DRAGGONDeepViolet]
+      (current page.south west) rectangle (current page.north east);
+    \fill[DRAGGONViolet]
+      (current page.south west) rectangle
+      ([xshift=7pt]current page.north west);
+    \fill[DRAGGONGreen]
+      ([xshift=7pt]current page.south west) rectangle
+      ([xshift=11pt]current page.north west);
+    \fill[DRAGGONOrange]
+      (current page.south east) rectangle
+      ([xshift=-5pt]current page.north east);
+  \end{tikzpicture}%
+  \vspace{0.12\paperheight}
+  \begin{beamercolorbox}[wd=0.88\paperwidth,sep=0pt]{title}
+    \usebeamerfont{title}\inserttitle\par
+    \ifx\insertsubtitle\@empty\else
+      \vspace{0.6em}\usebeamerfont{subtitle}\insertsubtitle\par
+    \fi
+  \end{beamercolorbox}
+  \vfill
+  \begin{beamercolorbox}[wd=0.88\paperwidth,sep=0pt]{author}
+    \usebeamerfont{author}\insertauthor\par
+    \vspace{0.25em}\usebeamerfont{institute}\insertinstitute\par
+    \vspace{0.8em}\usebeamerfont{date}\insertdate\par
+  \end{beamercolorbox}
+  \vspace{0.08\paperheight}
+}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=\DRAGGONSlideMargin,
+    rightskip=\DRAGGONSlideMargin,sep=0.55em]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.6pt,dp=0pt,sep=0pt]{normal text}
+    \color{DRAGGONViolet}%
+    \rule{\dimexpr\paperwidth-\DRAGGONSlideMargin\relax}{0.6pt}%
+    \color{DRAGGONGreen}\rule{\DRAGGONSlideMargin}{0.6pt}%
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.8ex,dp=1.2ex,
+    leftskip=\DRAGGONSlideMargin,rightskip=\DRAGGONSlideMargin]{footline}
+    \usebeamerfont{footline}%
+    \insertshorttitle\hfill\DRAGGONLabName\hfill
+    \insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}%
+}
+
+\AtBeginSection[]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[DRAGGONDeepViolet]
+        (current page.south west) rectangle (current page.north east);
+    \end{tikzpicture}
+    \centering
+    \color{white}\LARGE\bfseries\insertsectionhead
+  \end{frame}
+}
+
+\mode<all>
+\endinput

@@ -1,0 +1,174 @@
+\section{Experimental results}
+
+\begin{frame}{C16 learned a modest held-out signal}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \centering
+      {\Huge\bfseries\color{DRAGGONViolet}1.9828}\par held-out BPB
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      {\Huge\bfseries\color{DRAGGONViolet}8,839}\par optimizer steps
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      {\Huge\bfseries\color{DRAGGONViolet}38,926}\par validation bases
+    \end{column}
+  \end{columns}
+  \vspace{1em}
+  \begin{block}{Supported}
+    Finite, non-random predictive learning: 0.0172 BPB below the uniform
+    four-base reference.
+  \end{block}
+  \begin{alertblock}{Boundary}
+    Eight streams came from one accession and ANI99 clade. This is not broad
+    \textit{E. coli} generalization evidence.
+  \end{alertblock}
+  \vfill
+  {\tiny \parencite{c16article2026,c16run2026}}
+\end{frame}
+
+\begin{frame}{C16 fast memory improved its controlled objective in 4/4 blocks}
+  \centering
+  \includegraphics[width=0.88\textwidth]{figure_5_memory_probe.png}
+  \vspace{-0.2em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      Immediate improvement: 9.60--11.31\%.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      Delayed margins: 0.00147--0.00174, all positive.
+    \end{column}
+  \end{columns}
+  \vfill
+  {\tiny Mechanism activity, not held-out memory benefit:
+  \parencite{c16memory2026}}
+\end{frame}
+
+\begin{frame}{Decoder restrictions can hide model capability}
+  \centering
+  \includegraphics[width=0.88\textwidth]{figure_3_topk_ablation.png}
+  \vspace{-0.2em}
+  \begin{block}{Descriptively preferred policy}
+    $T=0.8$, no top-$k$, $p=1.0$: aligned diversity $0.988\times$ reference,
+    GC error 0.0470, 3-mer JSD 0.0192, 6-mer JSD 0.3261.
+  \end{block}
+  \vfill
+  {\tiny Same ablation selected and evaluated the policy; exploratory only.
+  \parencite{c16decoding2026}}
+\end{frame}
+
+\begin{frame}{Local coding-like cues did not become genome organization}
+  \centering
+  \includegraphics[width=0.78\textwidth]{figure_4_biological_calibration.png}
+  \vspace{-0.25em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{Encouraging local signals}
+      \begin{itemize}
+        \item near-reference entropy/diversity
+        \item matched median gene calls per 10 kb
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Organization gaps}
+      \begin{itemize}
+        \item GC $-0.0470$
+        \item coding density $0.668\times$
+        \item intergenic distance $7.03\times$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{C16 PCA validates a diagnostic pipeline, not taxonomy}
+  \centering
+  \includegraphics[width=0.96\textwidth]{figure_7_pca_diagnostics.png}
+  \vspace{-0.2em}
+  \begin{alertblock}{One-accession limit}
+    All observations derive from \texttt{GCA\_000249155.2}. Memory PC1 tracked
+    stream position ($r=0.683$) more than GC ($r=0.079$); there is no
+    between-species or between-ANI contrast.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{C19 is now 81.72\% through the E25 panel}
+  \centering
+  \begin{tikzpicture}
+    \fill[DRAGGONMuted!20] (0,0) rectangle (10,0.75);
+    \fill[DRAGGONViolet] (0,0) rectangle (8.1725,0.75);
+    \fill[DRAGGONGreen] (8.08,0) rectangle (8.1725,0.75);
+    \node[above] at (8.1725,0.75) {81.72\%};
+  \end{tikzpicture}
+  \vspace{1em}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \centering {\LARGE\bfseries 21.30 M}\par processed bases
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering {\LARGE\bfseries 36,979}\par optimizer steps
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering {\LARGE\bfseries 53.92}\par bases/s, recent mean
+    \end{column}
+  \end{columns}
+  \vfill
+  Latest 500-step mean: 1.92380 BPB; best: 1.92125.
+  \alert{Training telemetry; not held-out performance.}
+  {\tiny \parencite{c19cumulative2026}}
+\end{frame}
+
+\begin{frame}{C19 generation smoke: finite, with calibration warnings}
+  \small
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.60\textwidth}
+      \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        $T$ & 6-mer JSD & diversity/ref. & GC error & max run \\
+        \midrule
+        0.6 & 0.4599 & 0.451 & 0.1077 & 6.00 \\
+        0.8 & 0.4413 & 0.503 & 0.0884 & 6.00 \\
+        1.0 & 0.4322 & 0.451 & 0.0814 & 6.25 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{block}{Local genetic cues}
+        Prodigal completed. Calls were 9.77--13.02 genes/10 kb versus 8.14 in
+        reference; at $T=0.8$, median predicted-gene length was 526.5 versus
+        507 bases.
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.7em}
+  \begin{alertblock}{Genome organization remains miscalibrated}
+    Prodigal coding density was 0.920--0.933 versus 0.643 in reference: a
+    GC-rich, over-called coding regime rather than mature genomic structure.
+    Predicted genes do not establish function, expression, or viability; the
+    unmatched smoke cannot establish C16--C19 improvement.
+  \end{alertblock}
+  \vfill
+  {
+    \tiny Diversity is aligned distinct 6-mers divided by its reference value;
+    max run is the longest homopolymer in bases. \parencite{c19generation2026}
+  }
+\end{frame}
+
+\begin{frame}{C19 learning improves near the current frontier}
+  \centering
+  \includegraphics[height=0.74\textheight,keepaspectratio]{c19_learning_dynamics.png}
+  \vfill
+  {\scriptsize Latest 500-step mean: 1.92380 BPB; best window: 1.92125 ending
+  at step 36,809. The trend supports learning of training-panel structure,
+  not held-out generalization. \parencite{c19cumulative2026}}
+\end{frame}
+
+\begin{frame}{C19 memory shows rare severe transients}
+  \centering
+  \includegraphics[height=0.74\textheight,keepaspectratio]{c19_memory_dynamics.png}
+  \vfill
+  {\scriptsize Step 29,207 reached update norm 2,010.72 and surprise 119.23,
+  then recovered. Memory limiters were ``null''; zero interventions are
+  not a passed safety test. \parencite{c19cumulative2026}}
+\end{frame}

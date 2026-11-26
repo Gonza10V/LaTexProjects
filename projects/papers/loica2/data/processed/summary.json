@@ -1,0 +1,73 @@
+{
+  "production": [
+    {
+      "method": "RK45",
+      "rtol": 1e-05,
+      "atol": 1.0000000000000001e-07,
+      "max_abs_error_count_per_cell": 0.00014243831559923592,
+      "error_over_50": 2.8487663119847186e-06
+    },
+    {
+      "method": "RK45",
+      "rtol": 1e-07,
+      "atol": 9.999999999999999e-10,
+      "max_abs_error_count_per_cell": 1.5737903638068929e-06,
+      "error_over_50": 3.1475807276137854e-08
+    },
+    {
+      "method": "RK45",
+      "rtol": 1e-09,
+      "atol": 1.0000000000000001e-11,
+      "max_abs_error_count_per_cell": 1.6729060803299944e-08,
+      "error_over_50": 3.345812160659989e-10
+    },
+    {
+      "method": "BDF",
+      "rtol": 1e-05,
+      "atol": 1.0000000000000001e-07,
+      "max_abs_error_count_per_cell": 0.0004963044285943852,
+      "error_over_50": 9.926088571887703e-06
+    },
+    {
+      "method": "BDF",
+      "rtol": 1e-07,
+      "atol": 9.999999999999999e-10,
+      "max_abs_error_count_per_cell": 1.2696291918246061e-05,
+      "error_over_50": 2.539258383649212e-07
+    },
+    {
+      "method": "BDF",
+      "rtol": 1e-09,
+      "atol": 1.0000000000000001e-11,
+      "max_abs_error_count_per_cell": 3.1299977365506493e-07,
+      "error_over_50": 6.259995473101299e-09
+    }
+  ],
+  "transport": [
+    {
+      "method": "RK45",
+      "max_abs_error_count_per_cell": 9.10567621303926e-09,
+      "relative_total_residual": 7.275957614183426e-16
+    },
+    {
+      "method": "BDF",
+      "max_abs_error_count_per_cell": 2.7623880782812194e-07,
+      "relative_total_residual": 5.820766091346741e-16
+    }
+  ],
+  "reuse_passed": true,
+  "native_digest_roundtrip": true,
+  "roadrunner_max_absolute_reference_error": 4.152958865688561e-08,
+  "roadrunner_max_absolute_BDF_difference": 2.9031814108293474e-07,
+  "distributed": [
+    {
+      "sample": "connected",
+      "max_signal_normalized_solver_difference": 2.584008695756713e-07
+    },
+    {
+      "sample": "broken_link",
+      "max_signal_normalized_solver_difference": 1.1531841613376784e-07
+    }
+  ],
+  "source_manifest_digest": "18af201ff7ca8f3d95deec75c71eca104627af8959b8461dac624987e0ec09e4"
+}

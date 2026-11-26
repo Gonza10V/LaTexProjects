@@ -1,0 +1,28 @@
+\section{Advances relative to LOICA 1}
+\Cref{tab:comparison} compares the preserved LOICA 1 implementation and the evaluated LOICA 2 snapshot along explicit architectural axes. Both columns address the same modeling question in each row. The comparison is descriptive: the releases use different APIs and numerical contracts, and no matched speed, predictive-accuracy, or biological-success benchmark was conducted. Source locations supporting the rows are supplied in the accompanying evidence map.
+
+\begin{table}[!htbp]
+\caption{Descriptive architecture comparison. LOICA 1 denotes the preserved legacy implementation in the evaluated repository; LOICA 2 denotes the recorded 2.0.0a1 working tree. These are implementation observations, not measured causal improvements.}
+\label{tab:comparison}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}YY@{}}
+\toprule
+Comparison axis & LOICA 1 & LOICA 2 \\
+\midrule
+Biological function ownership & Standalone operators map regulators to gene-product production. & Typed functions attach to molecular owners with named ports. \\
+Molecular state ownership & Gene-product objects store evolving concentrations; samples reference a circuit. & Definitions carry defaults; samples initialize pools; runs allocate numerical state. \\
+Cellular context & Sample metadata includes strain/media labels and a metabolism object. & Strain, community, environment, and port bindings are explicit model objects. \\
+Deterministic time integration & Fixed-step circuit updates driven by assay intervals and substeps. & Adaptive RK45/BDF with independently specified observations. \\
+Stochastic execution scope & Production/degradation stepping uses shared NumPy randomness and legacy state. & Restricted direct molecular SSA validates integer feasibility and separates replicate streams. \\
+Measurement semantics & Reporter abundance is coupled to biomass in assay measurement. & Explicit observation expressions and calibration; counts retain their stated meaning. \\
+Biological interchange & SBOL3 network descriptions. & SBOL3 components and hierarchy, including explicit interfaces. \\
+Executable interchange & SBML/SED-ML/OMEX export is not implemented in the inspected legacy API. & Sample-specific SBML and a bounded SED-ML/OMEX execution profile. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The abstraction changes which distinctions a model can express directly. Component ownership locates a mechanism on a biological entity. Sample-local initialization permits alternative experiments to share a design without sharing dynamic state. Explicit volume and population terms turn intercellular communication into amount balances rather than name-based coupling. A common representation also exposes stoichiometry and equations to inspection instead of relying solely on the visual topology of a regulatory graph.
+
+Standards support separates biological design from executable mathematics. SBOL represents designs \cite{sbol}; the adapter retains supplied identities, hierarchy, interactions, and complex composition without inventing DNA sequences or cassette order. Systems Biology Markup Language (SBML) Level 3 Version 2 represents sample-resolved models with compartments, amounts, reactions, rate rules, observations, and molecular events \cite{sbml}. The Simulation Experiment Description Markup Language (SED-ML) describes tasks and observation outputs \cite{sedml}. LOICA 2 currently exports a single-replicate deterministic profile with uniform observation times. Its Open Modeling EXchange (OMEX) archives package linked designs, mathematical models, native companions, and optional results. These export capabilities do not imply that every LOICA concept is representable by every standard.
+
+Operational advances include a local graphical workbench, background run management, native project round trips, dependency locks, and persisted run provenance. These support reproducibility and use, but do not constitute evidence of better biological predictions. Likewise, the original LOICA publication's Flapjack characterization workflow is prior functionality \cite{vidal2022}; a newly validated LOICA 2 parameter-fitting workflow is not established by the evidence reported here.

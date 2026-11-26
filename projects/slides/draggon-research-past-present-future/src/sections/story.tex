@@ -1,0 +1,752 @@
+\begin{frame}[plain]\begin{tikzpicture}[remember picture,overlay]
+\fill[DRAGGONDeepViolet] (current page.south west) rectangle (current page.north east);
+\fill[DRAGGONViolet] (current page.south west) rectangle ([xshift=7pt]current page.north west);
+\fill[DRAGGONGreen] ([xshift=7pt]current page.south west) rectangle ([xshift=11pt]current page.north west);
+\fill[DRAGGONOrange] ([xshift=-5pt]current page.south east) rectangle (current page.north east);
+\node[anchor=north west,text=DRAGGONGreen,font=\bfseries\fontsize{10}{12}\selectfont] at ([xshift=12mm,yshift=-10mm]current page.north west) {DRAGGON LAB / RESEARCH SEMINAR};
+\node[anchor=west,text=white,text width=11.5cm,align=left,font=\bfseries\fontsize{23}{27}\selectfont] at ([xshift=12mm,yshift=3mm]current page.west) {\inserttitle};
+\node[anchor=south west,text=white!90,text width=12.7cm,align=left,font=\fontsize{10}{13}\selectfont] at ([xshift=12mm,yshift=9mm]current page.south west) {Past, present and future of DRAGGON Lab\\[5pt]Gonzalo Vidal · Lecturer in Engineering Biology\\University of Bristol · draggonlab.org};
+\node at ([xshift=-15mm,yshift=1mm]current page.east) {\dnaart};
+\end{tikzpicture}\end{frame}
+
+\begin{frame}{Engineering biology needs shared foundations}
+\researchlayout{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=3.6cm,minimum height=1.8cm] (a) at (-2.1,3.9) {\textbf{Standards}\\Shared designs, data\\and protocols};
+\node[concept,text width=3.6cm,minimum height=1.8cm] (b) at (2.1,3.9) {\textbf{Software tools}\\Interoperable workflows};
+\node[concept,fill=DRAGGONGreen!15,text width=3.6cm,minimum height=1.8cm] (c) at (-2.1,.3) {\textbf{Measurements}\\Comparable readouts,\\units and context};
+% Align the taller calibration box by its top edge; it extends slightly lower.
+
+\node[concept,fill=DRAGGONGreen!15,text width=3.6cm,minimum height=1.8cm,anchor=north] (d) at (c.north -| b.center) {\textbf{Calibration}\\Reference materials\\and instrument responses};
+\node[concept,fill=DRAGGONDeepViolet,text=white,text width=5.3cm] (e) at (0,2.1) {\textbf{A cohesive community}};
+% Symmetric edge anchors give all four connectors the same length.
+\draw[link] ([xshift=.9cm]a.south)--([xshift=-.65cm]e.north);
+\draw[link] ([xshift=-.9cm]b.south)--([xshift=.65cm]e.north);
+\draw[link] ([xshift=.9cm]c.north)--([xshift=-.65cm]e.south);
+\draw[link] ([xshift=-.9cm]d.north)--([xshift=.65cm]e.south);
+\end{tikzpicture}}{\storyrow{Still developing}{The field is building the shared foundations that mature engineering disciplines rely on.}\storyrow[alertblock]{Community challenge}{Exchange designs, compare results and build on one another's work.}}{replicability}
+\end{frame}
+
+\begin{frame}{Four places shaped one research programme}
+\vspace{2mm}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=.93,transform shape]
+  \draw[DRAGGONViolet,line width=2pt] (.7,4.0)--(13.4,4.0);
+  \foreach \x/\place/\description in {
+    1.7/Chile/{Biochemistry;\\Biological and Medical\\ Engineering},
+    5.0/Newcastle/{Computer Science\\PhD; Genetic Network\\Engineering},
+    8.3/Colorado Boulder/{Synthetic Biology\\Software, Standards\\and AI},
+    11.6/Bristol/{Lecturer in\\Engineering Biology\\DRAGGON Lab}}
+  {
+    \node[anchor=north,align=center,text width=3.15cm,font=\bfseries\fontsize{12}{15}\selectfont]
+      at (\x,3.52) {\place};
+    \node[anchor=north,align=center,text width=3.15cm,font=\fontsize{10}{13}\selectfont]
+      at (\x,2.36) {\description};
+  }
+  \chileflag{1.7}{4.0}
+  \ukflag{5.0}{4.0}
+  \usflag{8.3}{4.0}
+  \ukflag{11.6}{4.0}
+  \foreach \x/\label in {2.1/{Synthetic Biology},6.7/{Computation and\\Artificial Intelligence},11.3/{Engineering\\workflows}}
+    \node[draw=DRAGGONGreen,fill=DRAGGONGreen!18,rounded corners=2mm,
+      minimum width=4.0cm,minimum height=1.15cm,text width=3.7cm,
+      align=center,font=\bfseries\fontsize{12}{15}\selectfont]
+      at (\x,.1) {\label};
+  \node[font=\bfseries\fontsize{14}{16}\selectfont,text=DRAGGONDeepViolet] at (4.4,.1) {×};
+  \node[font=\bfseries\fontsize{14}{16}\selectfont,text=DRAGGONDeepViolet] at (9.0,.1) {×};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Standards turn drawings into reusable designs}
+\researchlayout{\begin{minipage}{.43\linewidth}\centering\includegraphics[width=\linewidth,height=5.7cm,keepaspectratio]{../figures/generated/sbol-visual-drawing.png}\end{minipage}\hfill\begin{minipage}{.54\linewidth}\centering\includegraphics[width=\linewidth,height=5.7cm,keepaspectratio]{../figures/generated/sbol-visual-adoption.png}\end{minipage}}{\storyrow{Flexible drawing}{The same glyphs work in sketches and software.}\storyrow[alertblock]{Measured adoption}{Eligible genetic-design figures in ACS Synthetic Biology, 2012--2023.}\storyrow[exampleblock]{Two checks}{Mandatory-rule compliance and recommended best practices are distinct.}}{visual}
+\end{frame}
+
+\begin{frame}{Colony growth can turn time into spatial patterns}
+\researchlayout{\includegraphics[width=\linewidth,height=5.7cm,keepaspectratio]{../figures/generated/patterns-paper.png}}{
+\storyrow{Question}{How does growth reshape a simulated oscillator?}\storyrow[alertblock]{Insight}{Dilution links local dynamics to spatial waves.}
+\storyrow[exampleblock]{Mechanical coupling}{Mechanical constraints create travelling waves of gene expression.}
+}{patterns}
+\end{frame}
+
+\begin{frame}{Inference recovers dynamics from noisy measurements}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0pt,text width=\textwidth] at ([xshift=8mm,yshift=-11mm]current page.north west) {
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}\centering\includegraphics[width=\linewidth,height=4.1cm,keepaspectratio]{../figures/generated/rates-growth.png}\end{column}
+\begin{column}{.49\textwidth}\centering\includegraphics[width=\linewidth,height=4.1cm,keepaspectratio]{../figures/generated/rates-paper.png}\end{column}
+\end{columns}
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}\storyrow{Growth}{Recover lag, the growth-rate peak and stationary phase.}\end{column}
+\begin{column}{.49\textwidth}\storyrow[alertblock]{Expression}{Recover profile timing and shape from noisy measurements.}\end{column}
+\end{columns}
+
+};\end{tikzpicture}\sources{rates}
+\end{frame}
+
+\begin{frame}{LOICA connects models, designs and experiments}
+\researchlayout{\includegraphics[width=\linewidth,height=5.7cm,keepaspectratio]{../figures/generated/loica-paper.png}}{\storyrow{LOICA}{Logical Operators for Integrated Cell Algorithms}\storyrow[alertblock]{Connect}{Compose genetic networks; link SBOL designs to Flapjack measurements.}\storyrow[exampleblock]{Goal}{Code biological behaviours as composable genetic networks.}}{loica}
+\end{frame}
+
+\begin{frame}{LOICA turns code into networks and simulations}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0pt,text width=\textwidth] at ([xshift=8mm,yshift=-13mm]current page.north west) {
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.40\textwidth}\centering\textbf{Python code}\par\vspace{2mm}\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../figures/generated/loica-code-ab.png}\end{column}
+\begin{column}{.27\textwidth}\centering\textbf{Genetic networks}\par\vspace{2mm}\includegraphics[width=\linewidth,height=2.55cm,keepaspectratio]{../figures/generated/loica-network-c.png}\par\includegraphics[width=\linewidth,height=2.55cm,keepaspectratio]{../figures/generated/loica-network-d.png}\end{column}
+\begin{column}{.29\textwidth}\centering\textbf{Simulations}\par\vspace{2mm}\includegraphics[width=\linewidth]{../figures/generated/loica-simulations.png}\par\vspace{2mm}{\scriptsize A: Deterministic (ODE)\\B: Stochastic (SSA)}\end{column}
+\end{columns}};
+\draw[link] ([xshift=66mm,yshift=-18mm]current page.north west)--++(3mm,0);
+\draw[link] ([xshift=107mm,yshift=-18mm]current page.north west)--++(3mm,0);
+\end{tikzpicture}\sources{loica}
+\end{frame}
+
+\begin{frame}{Shared evidence makes experiments reusable}
+\researchlayout{\includegraphics[width=\linewidth,height=6.5cm,keepaspectratio]{../figures/generated/dbtl-thesis.png}}{
+\storyrow{Capture}{Measurements and their context}\storyrow[alertblock]{Reuse}{Standards link data, models and the next design.}
+\briefnote{Historical workflow illustration from the presenter’s thesis.}}{flapjack,xdc,fair}
+\end{frame}
+
+\begin{frame}{EBUGS biosensors turn chemical signals into remote readouts}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0pt,text width=\textwidth] at ([xshift=8mm,yshift=-11mm]current page.north west) {
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.76\textwidth}\centering\includegraphics[width=\linewidth,height=3.85cm,keepaspectratio]{../figures/generated/ebugs-fig4-af.pdf}\end{column}
+\begin{column}{.22\textwidth}\centering\includegraphics[width=\linewidth,height=3.85cm,keepaspectratio]{../figures/generated/ebugs-fig4-g.pdf}\end{column}
+\end{columns}\par\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}\storyrow{Chemical input}{Sensor circuits couple chemical signals to pigment reporters.}\end{column}
+\begin{column}{.49\textwidth}\storyrow[alertblock]{Remote output}{Hyperspectral imaging recovers location and dose response from 54\,m.}\end{column}
+\end{columns}\par\vspace{1mm}
+{\fontsize{8}{9}\selectfont\color{DRAGGONMuted}EBUGS partner output · CU contribution: workflow infrastructure and data integration.}
+};\end{tikzpicture}\sources{hsr}
+\end{frame}
+
+\begin{frame}{Hyperspectral imaging reads biosensors outdoors}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0pt,text width=\textwidth] at ([xshift=8mm,yshift=-11mm]current page.north west) {
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.70\textwidth}\centering\includegraphics[width=\linewidth,height=3.85cm,keepaspectratio]{../figures/generated/ebugs-fig4-h.pdf}\end{column}
+\begin{column}{.27\textwidth}\centering\includegraphics[width=\linewidth,height=3.85cm,keepaspectratio]{../figures/generated/ebugs-fig4-ij.pdf}\end{column}
+\end{columns}\par\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}\storyrow{Outdoor readout}{90\,m standoff over approximately 4,000\,m\textsuperscript{2}; contained outdoor proof of concept.}\end{column}
+\begin{column}{.49\textwidth}\storyrow[alertblock]{Signal discrimination}{12-fold induced/control signal. AUROC: 0.99 for classification; 0.23 at 865\,nm.}\end{column}
+\end{columns}
+};\end{tikzpicture}\sources{hsr}
+\end{frame}
+
+\begin{frame}{CHARMME extends engineering to unfamiliar microbes}
+\researchlayout{\includegraphics[width=\linewidth,height=5.7cm,keepaspectratio]{../figures/generated/charmme-team.jpeg}}{\storyrow{Consortium}{MIT, Caltech, Columbia and CU Boulder}\storyrow[alertblock]{Shared goal}{Discover and engineer microbes and consortia in challenging environments}\storyrow[exampleblock]{My contribution}{Standards-enabled infrastructure and CU project coordination}\briefnote{Center for Harnessing Microbiota from Military Environments}}{}
+\end{frame}
+
+\begin{frame}{Mentoring strengthens the research infrastructure}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0pt,text width=\textwidth]
+ at ([xshift=8mm,yshift=-14mm]current page.north west) {
+\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[DRAGGONViolet,line width=2pt] (0,3.2)--(14,3.2);
+\foreach \x/\year in {2/2024,7/2025,12/2026}{\fill[DRAGGONGreen] (\x,3.2) circle (.13);\node[above,font=\bfseries\large,text=DRAGGONDeepViolet] at (\x,3.4) {\year};}
+\node[anchor=north,align=center,text width=4cm,font=\fontsize{11}{14}\selectfont] at (2,2.8) {\textbf{Johan Guillén}\\[5pt]Synthesizability checks};
+\node[anchor=north,align=center,text width=4.5cm,font=\fontsize{11}{14}\selectfont] at (7,2.8) {\textbf{Harsh Sharma}\\SBOL conversion\\[5pt]\textbf{Sai Wong}\\SeqTrainer};
+\node[anchor=north,align=center,text width=4cm,font=\fontsize{11}{14}\selectfont] at (12,2.8) {\textbf{Shreeya Gupta}\\[5pt]DNA annotation + ML};
+\end{tikzpicture}\par\vspace{4mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}\storyrow{Mentoring}{Google Summer of Code projects strengthen open-source research tools.}\end{column}
+\begin{column}{.49\textwidth}\storyrow[alertblock]{Recognition}{Best Postdoc Mentor, CU Boulder, 2025}\end{column}
+\end{columns}};
+\end{tikzpicture}\sources{gsoc,cv}
+\end{frame}
+
+\begin{frame}{SynBioSuite connects tools through a shared study}
+\researchlayout{\includegraphics[width=\linewidth,height=6.5cm,keepaspectratio]{../figures/generated/synbiosuite-workflow.png}}{
+\storyrow{Connected tools}{Resource, design, model, build, test and learn in one workflow.}
+\storyrow[alertblock]{Shared study}{SynBioHub links designs, models, measurements and study context.}
+\storyrow[exampleblock]{Standards}{SBOL, SBML and experimental metadata connect the stages.}
+}{synbiosuite}
+\end{frame}
+
+\section{Connecting the platform}
+
+\begin{frame}{Five research directions share one platform}
+\vspace{2mm}
+\centering\fitvisual{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\clip (0,0)--(3.4,5.4)--(6.8,0)--cycle;
+\fill[DRAGGONGreen!37] (0,0) rectangle (6.8,1.08);
+\fill[DRAGGONGreen!19] (0,1.08) rectangle (6.8,2.16);
+\fill[DRAGGONViolet!11] (0,2.16) rectangle (6.8,3.24);
+\fill[DRAGGONViolet!20] (0,3.24) rectangle (6.8,4.32);
+\fill[DRAGGONViolet!29] (0,4.32) rectangle (6.8,5.4);
+\end{scope}
+\draw[DRAGGONDeepViolet!60,line width=.8pt] (0,0)--(3.4,5.4)--(6.8,0)--cycle;
+\foreach \number/\height/\edge/\name in {
+1/.54/6.46/{Biological Software\\Foundations},
+2/1.62/5.78/{Autonomous Laboratories},
+3/2.70/5.10/{AI-Aided Biodesign},
+4/3.78/4.42/{Digital Twins of Living Systems},
+5/4.86/3.74/{Intelligent Genetic \&\\Genomic Networks}}
+{
+\node[text=DRAGGONDeepViolet,font=\bfseries\fontsize{12}{14}\selectfont] at (3.4,\height) {\number};
+\draw[DRAGGONViolet!55,line width=.6pt] (\edge,\height)--(7.2,\height);
+\node[concept,anchor=west,text width=5.0cm,minimum height=.82cm,font=\bfseries\fontsize{11}{13}\selectfont] at (7.2,\height) {\name};
+}
+
+\end{tikzpicture}}
+\sources{lab}
+\end{frame}
+
+\begin{frame}{Design, model, build, test and learn on one platform}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0pt] at ([xshift=8mm,yshift=-15mm]current page.north west) {\begin{minipage}{\textwidth}\centering\fitvisual{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={anchor=center},
+ stage/.style={draw=DRAGGONViolet!55,fill=DRAGGONViolet!8,rounded corners=2mm,
+ text=DRAGGONDeepViolet,align=center,text width=2.45cm,minimum height=2.7cm,
+ font=\fontsize{9.5}{11.5}\selectfont,inner sep=2mm},
+ destination/.style={draw=DRAGGONViolet!55,rounded corners=2mm,align=center,
+ text=DRAGGONDeepViolet,font=\fontsize{12}{15}\selectfont,minimum height=1.6cm,inner sep=3mm}]
+\node[stage] (design) at (1.4,4.8) {\textbf{1 · Design}\\[5pt]Fenix\\Quiver};
+\node[stage] (model) at (4.4,4.8) {\textbf{2 · Model}\\[5pt]LOICA 2\\SimBOL\\MicroSimulator};
+\node[stage,fill=DRAGGONGreen!17] (build) at (7.4,4.8) {\textbf{3 · Build}\\[5pt]SBOLInventory\\BuildCompiler};
+\node[stage,fill=DRAGGONGreen!17] (test) at (10.4,4.8) {\textbf{4 · Test}\\[5pt]XDC\\Flapjack};
+\node[stage,fill=DRAGGONOrange!12] (learn) at (13.4,4.8) {\textbf{5 · Learn}\\[5pt]BOB\\SeqTrainer\\ATCG-FM · Ecole};
+\draw[link] (design)--(model);\draw[link] (model)--(build);
+\draw[link] (build)--(test);\draw[link] (test)--(learn);
+\draw[DRAGGONViolet!65,line width=.8pt] (1.4,3.35)--(1.4,3.15)--(13.4,3.15)--(13.4,3.35);
+\node[destination,fill=DRAGGONDeepViolet,text=white,text width=5.4cm] (platform) at (4.0,1.05) {\textbf{Platforms}\\[4pt]GG Circuit};
+\node[text=DRAGGONMuted,font=\fontsize{10}{12}\selectfont,text width=5.5cm,align=center,inner sep=2pt] at (7.5,2.65) {Planned integration\\across the workflow};
+
+\draw[link] (4,3.15)--(platform.north);
+\node[destination,fill=DRAGGONGreen!17,text width=5.4cm] (applications) at (11.0,1.05) {\textbf{Applications}\\[4pt]SYNAPSE · Agriculture\\Therapeutics};
+\draw[link] (11,3.15)--(applications.north);
+\draw[link] (platform)--(applications);
+\node[text=DRAGGONMuted,font=\fontsize{9}{11}\selectfont,align=center] at (7.4,-.4) {Shared designs, context and evidence · conceptual roadmap};
+\end{tikzpicture}}\end{minipage}};
+\end{tikzpicture}\sources{lab}
+\end{frame}
+
+\section{Design and dynamics}
+
+\begin{frame}{From cellular circuits to distributed biomolecular computation}
+\vspace{1mm}
+% Equal logo slots align the headings. The phoenix's taller canvas compensates
+% for its transparent margins, matching the LOICA bird's visible height.
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.31\textwidth}\centering
+\parbox[c][1.95cm][c]{\linewidth}{\centering\includegraphics[height=1.8cm,width=\linewidth,keepaspectratio]{../figures/generated/loica-bird.png}}\par\vspace{2mm}{\large\bfseries LOICA}\par
+\storyrow{Within one cell}{Computation within a single cell, evaluated across different experimental contexts.}
+\briefnote{Published foundation}
+\end{column}
+\begin{column}{.31\textwidth}\centering
+\parbox[c][1.95cm][c]{\linewidth}{\centering\includegraphics[height=1.8cm,width=\linewidth,keepaspectratio]{../figures/generated/loica-bird.png}}\par\vspace{2mm}{\large\bfseries LOICA 2}\par
+\storyrow[alertblock]{Across communities}{Aimed to distribute computation across interacting cells and microbial communities.}
+\briefnote{Community-computation direction}
+\end{column}
+\begin{column}{.31\textwidth}\centering
+\parbox[c][1.95cm][c]{\linewidth}{\centering\includegraphics[height=1.94cm,width=\linewidth,keepaspectratio]{../figures/generated/fenix-transparent-logotype.png}}\par\vspace{2mm}{\large\bfseries FENIX}\par
+\storyrow[exampleblock]{Molecules + communities}{Aims to compute with DNA, RNA, proteins and chemicals across communities.}
+\briefnote{Biomolecular and collective computation}
+\end{column}
+\end{columns}\sources{loica}
+\end{frame}
+
+\begin{frame}{One circuit can be reused across growth conditions}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0pt,text width=\textwidth] at ([xshift=8mm,yshift=-11mm]current page.north west) {
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.71\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.1cm,keepaspectratio]{../figures/generated/repressilator.png}
+\end{column}
+\begin{column}{.265\textwidth}
+\storyrow{Reuse the circuit}{Three repressors in one strain.}
+\storyrow[alertblock]{Change growth}{Compare $\mu=0$ and $0.6\,\mathrm{min}^{-1}$ in independent runs.}
+\end{column}
+\end{columns}\par\vspace{2mm}
+\begin{beamercolorbox}[sep=5pt,wd=\textwidth,rounded=true]{block body alerted}
+{\fontsize{10.5}{12.5}\selectfont\textbf{Next:} from regulation within one cell to communication between cells.}
+\end{beamercolorbox}
+};\end{tikzpicture}\sources{fenix}
+\end{frame}
+
+\begin{frame}{In a community model, disabling one link stops oscillations}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0pt,text width=\textwidth] at ([xshift=8mm,yshift=-11mm]current page.north west) {
+\centering
+\includegraphics[width=\textwidth,height=4.05cm,keepaspectratio]{../figures/generated/distributed_control.png}\par\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\storyrow{All links connected}{All three communication links active.\par\textbf{Dynamics:} sustained oscillations.}
+\end{column}
+\begin{column}{.49\textwidth}
+\storyrow[alertblock]{One link disabled}{Strain 1 secretion disabled.\par\textbf{Dynamics:} steady state after a transient.}
+\end{column}
+\end{columns}
+\briefnote{Illustrative simulations; numerical evidence, not biological validation.}
+};\end{tikzpicture}\sources{fenix}
+\end{frame}
+
+\section{Design}
+
+\begin{frame}{Quiver turns a target response into candidate circuits}
+\researchlayout{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=6cm] (target) at (0,4.8) {\textbf{Specify a target}\\Sensor response, switch or oscillator};
+\node[concept,text width=6cm,fill=DRAGGONGreen!15] (construct) at (0,3.1) {\textbf{Construct a circuit}\\Add components and links};
+\node[concept,text width=6cm] (score) at (0,1.4) {\textbf{Simulate and score}\\Match the behavior under perturbations};
+\node[concept,text width=6cm,fill=DRAGGONOrange!12] (sample) at (0,-.3) {\textbf{Sample a portfolio}\\Keep distinct candidate designs};
+\draw[link] (target)--(construct);\draw[link] (construct)--(score);\draw[link] (score)--(sample);
+\end{tikzpicture}}{
+\storyrow{GOAL}{Several promising designs for the same requested behavior}
+\storyrow[alertblock]{PARTS}{A characterized library can preserve component identity}
+\briefnote{Conceptual design workflow; simulation scores guide experimental candidates.}
+}{quiver}
+\end{frame}
+
+\begin{frame}{GFlowNets learn how to sample many rewarding designs}
+\researchlayout{\includegraphics[width=\linewidth,height=5.8cm,keepaspectratio]{../figures/generated/gflownet-flow-frame.png}}{
+\storyrow{STATES}{Partial designs become complete candidates}
+\storyrow[alertblock]{ACTIONS}{Each edge is one permitted construction step}
+\storyrow[exampleblock]{FLOW}{Sample completed designs approximately in proportion to reward}
+\briefnote{\raggedright Generative Flow Network (GFlowNet): generic construction-state diagram.}
+}{gfnfoundations,gfnillustration}
+\end{frame}
+
+\begin{frame}{Quiver carries a diverse portfolio into build and test}
+\researchlayout{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\bfseries\fontsize{12}{14}\selectfont,text=DRAGGONDeepViolet] at (0,5.0) {Same target · distinct candidate circuits};
+\foreach \idx/\y/\depth in {1/3.9/1,2/2.5/2,3/1.1/3}{
+\node[concept,text width=1cm,minimum height=.7cm,font=\fontsize{10}{12}\selectfont] (in\idx) at (-2.9,\y) {Input};
+\node[concept,text width=1.5cm,minimum height=.7cm,font=\fontsize{10}{12}\selectfont] (out\idx) at (2.9,\y) {Reporter};
+\foreach \g in {1,...,\depth}{
+\pgfmathsetmacro{\gx}{(\g-(\depth+1)/2)*1.45}
+\node[concept,text width=.7cm,minimum height=.7cm,font=\fontsize{9}{11}\selectfont,fill=DRAGGONGreen!15] (gate\idx-\g) at (\gx,\y) {G\g};
+\ifnum\g=1
+\draw[link] (in\idx)--(gate\idx-\g);
+\else
+\pgfmathtruncatemacro{\previousgate}{\g-1}
+\draw[link] (gate\idx-\previousgate)--(gate\idx-\g);
+\fi}
+\draw[link] (gate\idx-\depth)--(out\idx);
+}
+\node[concept,text width=7cm,minimum height=.9cm,fill=DRAGGONOrange!12] at (0,-.5) {LOICA + SBOL → build → measure};
+\end{tikzpicture}}{
+\storyrow{REWARD}{Behavioral robustness with a discount for expression burden}
+\storyrow[alertblock]{PORTFOLIO}{Preserve several distinct, scored designs}
+\storyrow[exampleblock]{TEST}{Experimental measurements decide which candidates work}
+\briefnote{Schematic candidates, not generated results. Current grounded examples use repressor cascades.}
+}{quiver}
+\end{frame}
+
+\section{Model}
+
+\begin{frame}{Explicit translation connects simulation contexts}
+\researchlayout{\includegraphics[width=\linewidth,height=5.7cm,keepaspectratio]{../figures/generated/simbol-figure2.pdf}}{\storyrow{Design}{A YES-gate circuit represented in SBOL3.}\storyrow[alertblock]{Translate}{A JSON bridge captures components and their interactions.}\storyrow[exampleblock]{Simulate}{A gro plugin generates an agent-based spatial simulation.}\briefnote{Illustrative simulation.}}{simbolpaper}
+\end{frame}
+
+\begin{frame}{Physical context shapes cellular behaviour}
+\researchlayout{\includegraphics[width=\linewidth,height=5.9cm,keepaspectratio]{../figures/generated/cellmodeller2-figure1.pdf}}{
+\storyrow{SHARED GEOMETRY}{One device description connects cells, solutes and flow.}
+\storyrow[alertblock]{COUPLING}{Growth, division, transport and washout interact.}
+\briefnote{CellModeller 2 → MicroSimulator\\Figure 1 from the internal manuscript.}
+}{cellmodellerpaper,micro}
+\end{frame}
+
+\begin{frame}{Measured flow and simulated colony effects}
+\researchlayout{\includegraphics[width=\linewidth,height=6.1cm,keepaspectratio]{../figures/generated/cellmodeller2-figure2.pdf}}{
+\storyrow{MEASURED FLOW}{Median directional difference: 5.9° over 467 vectors.}
+\storyrow[alertblock]{COLONY EFFECTS}{Simulated cells alter flow through the pillar channel.}
+\briefnote{Figure 2: a flow comparison and an illustrative colony simulation; no biological calibration.}
+}{cellmodellerpaper}
+\end{frame}
+
+\screenshotslide{MicroSimulator: inspect a growing colony}{micro-colony.png}{micro}
+
+\screenshotslide{MicroSimulator: place cells in a device}{micro-device.jpeg}{micro}
+
+\section{Build}
+
+\begin{frame}{A facility catalog makes laboratory context explicit}
+\researchlayout{ \begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=5.5cm] (a) at (0,4) {\textbf{Facility + zone}};
+\node[concept,text width=5.5cm] (b) at (0,2.2) {\textbf{Assets + capabilities}};
+\node[concept,fill=DRAGGONGreen!15,text width=5.5cm] (c) at (0,.4) {\textbf{Material lots + designs}};
+\draw[link] (a)--(b);\draw[link] (b)--(c);
+\end{tikzpicture}}{\storyrow{FACILITY}{Facilities and zones locate assets and material lots}\storyrow[alertblock]{CAPABILITY}{Installed assets offer qualified operations}\storyrow[exampleblock]{MATERIAL}{Physical lots link to their biological designs}\briefnote{Current SBOL 3 Profile 0.2 · a portable facility catalog}}{inventory}
+\end{frame}
+
+\begin{frame}{Traceability links designs, materials and evidence}
+\researchlayout{\begin{tikzpicture}[x=1.2cm,y=1.2cm,>=stealth,line join=round,
+  every node/.style={text=DRAGGONDeepViolet}]
+\input{../figures/source/design-inventory-inputs}
+\end{tikzpicture}}{
+\storyrow{DESIGN}{Biological information identifies the required DNA parts}
+\storyrow[exampleblock]{MATERIAL LOT}{Identified physical stocks link to those designs}
+\storyrow[alertblock]{TRACEABILITY}{Design → material lot → run → evidence}
+\briefnote{Next: extend these inputs into a reviewed build strategy.}
+}{inventory}
+\end{frame}
+
+\begin{frame}{BuildCompiler turns a design into a build strategy}
+\vspace{2mm}\centering\fitvisual{\input{../figures/source/buildcompiler-workflow}}\par
+\vspace{3mm}{\small\color{DRAGGONMuted}Extend the design + inventory into a reviewed assembly plan, then execute (conceptual workflow).}
+\sources{compiler}
+\end{frame}
+
+\begin{frame}{Build planning resolves material dependencies}
+\researchlayout{ \begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=4cm] (a) at (0,4) {\textbf{Target assembly}};
+\node[concept,fill=DRAGGONGreen!15,text width=2.3cm] (b) at (-1.8,2) {Available\\parts};
+\node[concept,fill=DRAGGONOrange!12,text width=2.3cm] (c) at (1.8,2) {Missing\\assembly};
+\node[concept,text width=2.3cm] (d) at (1.8,0) {Required\\inputs};
+\draw[link] (a)--(b);\draw[link] (a)--(c);\draw[link] (c)--(d);
+\end{tikzpicture}}{\storyrow{REUSE}{Identify available parts, backbones and products}\storyrow[alertblock]{RESOLVE}{Plan missing assemblies and report blocked inputs}\storyrow[exampleblock]{REVIEW}{Preserve identities, selected order and provenance}}{compiler}
+\end{frame}
+
+\section{Test}
+
+\begin{frame}{Interpretable measurements guide the next design}
+\researchlayout{ \begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=3.8cm] (a) at (0,4.1) {\textbf{Measure}};
+\node[concept,fill=DRAGGONGreen!15,text width=3.8cm] (b) at (0,2.4) {\textbf{Infer dynamics}};
+\node[concept,text width=3.8cm] (c) at (0,.7) {\textbf{Redesign}};
+\draw[link] (a)--(b);\draw[link] (b)--(c);
+\draw[link] (c.east)--(3,.7)--(3,4.1)--(a.east);
+\end{tikzpicture}}{\storyrow{CAPTURE}{XDC and Tricahue connect measurements and metadata}\storyrow[alertblock]{CHARACTERIZE}{Flapjack turns time series into interpretable profiles}\storyrow[exampleblock]{REUSE}{Link model inputs and inferred parameters to their evidence}}{xdc,fair}
+\end{frame}
+
+\section{Learn}
+
+\begin{frame}{BOB links characterization data to biological designs}
+\researchlayout{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={anchor=center}]
+\node[concept,text width=6.2cm] (raw) at (0,5.1) {\textbf{Plate-reader files}\\[3pt]Original instrument data retained};
+\node[concept,text width=6.2cm,fill=DRAGGONGreen!15] (study) at (0,3.1) {\textbf{Linked studies}\\[3pt]Measurements + samples + SBOL designs};
+\node[concept,text width=6.2cm,fill=DRAGGONOrange!12] (analysis) at (0,1.1) {\textbf{Analysis + reusable outputs}\\[3pt]Profiles, figures and study exports};
+\draw[link] (raw)--(study);\draw[link] (study)--(analysis);
+\node[text width=7.3cm,align=center,text=DRAGGONMuted,font=\fontsize{10}{12}\selectfont] at (0,-.2) {Biological Omnimodal Bank\\Intended Flapjack successor};
+\end{tikzpicture}}{
+\storyrow{Preserve}{Keep raw files unchanged and identifiable.}
+\storyrow[alertblock]{Connect}{Link measurements and sample context to biological designs.}
+\storyrow[exampleblock]{Reuse}{Analysis provenance and versioned study exports.}
+\briefnote{Current: plate readers.\\Roadmap: flow cytometry, omics and microscopy.}
+}{bob}
+\end{frame}
+
+\begin{frame}{Standardized designs support learnable datasets}
+\researchlayout{\includegraphics[width=\linewidth,height=6.2cm,keepaspectratio]{../figures/generated/seqtrainer-workflow.png}}{
+\storyrow{CONTRIBUTION}{Dataset construction is part of the model’s scientific definition.}
+\storyrow[alertblock]{LINK}{Connect expression measurements, standardized designs and sequence models.}
+}{seq}
+\end{frame}
+
+\begin{frame}{Biological models need evidence for a defined task}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north,inner sep=0pt] at ([yshift=-11mm]current page.north)
+ {\includegraphics[width=\textwidth,height=4.0cm,keepaspectratio]{../figures/generated/kaplan2020-figure1.pdf}};
+\node[anchor=north west,inner sep=0pt,text width=\textwidth,
+ font=\fontsize{9}{11}\selectfont,text=DRAGGONMuted]
+ at ([xshift=8mm,yshift=-52mm]current page.north west)
+ {Published language-model scaling (Kaplan et al., 2020); context for ATCG-FM research.};
+\node[anchor=north west,inner sep=0pt,text width=\textwidth]
+ at ([xshift=8mm,yshift=-56mm]current page.north west) {
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.315\textwidth}\storyrow{CURRENT}{Sequence models and memory architectures}\end{column}
+\begin{column}{.315\textwidth}\storyrow[alertblock]{TASKS}{Promoter recognition, annotation and expression}\end{column}
+\begin{column}{.315\textwidth}\storyrow[exampleblock]{EVALUATION}{Held-out splits and matched baselines}\end{column}
+\end{columns}};
+\end{tikzpicture}\sources{atcg,scaling}
+\end{frame}
+
+\begin{frame}{Ecole combines attention with adaptive neural memory}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north,inner sep=0pt] at ([yshift=-12mm]current page.north)
+ {\includegraphics[width=\textwidth,height=4.5cm,keepaspectratio]{../figures/generated/ecole-memory-architecture.png}};
+\node[anchor=north west,inner sep=0pt,text width=\textwidth]
+ at ([xshift=8mm,yshift=-59mm]current page.north west) {
+{\fontsize{8.5}{10}\selectfont
+\begin{tabular}{@{}p{.16\textwidth}p{.39\textwidth}p{.39\textwidth}@{}}
+\toprule
+\textbf{Axis} & \textbf{Global dense attention} & \textbf{Bounded attention + neural memory}\\
+\midrule
+Earlier context & Direct token interactions & Compressed state carried across segments\\
+Sequence work & Quadratic: $O(L^2)$ & Linear: $O(L)$, at fixed window and state size\\
+\bottomrule
+\end{tabular}\par\vspace{1mm}
+{\fontsize{8}{9}\selectfont $L$: sequence length. Memory carries history beyond the local attention window.}}};
+\end{tikzpicture}\sources{stagecevidence,titans}
+\end{frame}
+
+\begin{frame}{Ecole learns structure in a bacterial training stream}
+\researchlayout{\includegraphics[width=\linewidth,height=6.1cm,keepaspectratio]{../figures/generated/ecole-training-bpb.png}}{
+\storyrow{TRAINING LOSS}{1.9238 bits per base: latest 500-step mean, and steps below 1.85}
+\storyrow[alertblock]{REFERENCE}{2.0000 bits per base for uniform four-base prediction}
+\briefnote{\raggedright Larger-model run (C19). E25: nominal 25-million-base exposure target. Historical training telemetry.}
+}{stagecevidence}
+\end{frame}
+
+\begin{frame}{Ecole generates ORFs with some genome organization}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north,inner sep=0pt] at ([yshift=-12mm]current page.north)
+ {\includegraphics[width=\textwidth,height=5.1cm,keepaspectratio]{../figures/generated/ecole-generation-calibration.png}};
+\node[anchor=north west,inner sep=0pt,text width=\textwidth,
+ font=\fontsize{9}{11}\selectfont,text=DRAGGONMuted]
+ at ([xshift=8mm,yshift=-64mm]current page.north west)
+ {Coding-region candidates predicted with Prodigal (metagenomic mode).};
+\node[anchor=north west,inner sep=0pt,text width=\textwidth]
+ at ([xshift=8mm,yshift=-69mm]current page.north west)
+ {\fontsize{10}{12}\selectfont Compact-model study (C16): aligned 6-mer diversity $0.99\times$ reference;\\coding density $0.67\times$; median intergenic distance $7.03\times$.};
+\end{tikzpicture}\sources{stagecevidence,prodigal}
+\end{frame}
+
+\section{Platforms}
+
+\begin{frame}{GG Circuit brings code, simulation and AI into one workbench}
+\researchlayout{\input{../figures/source/gg-workbench}}{
+\storyrow{Code + simulate}{Edit scientific code and run Python locally.}
+\storyrow[alertblock]{AI assistance}{Work with project context, skills and external tools.}
+\storyrow[exampleblock]{Review + recover}{Inspect data; restore workspace history and backups.}
+}{gg}
+\end{frame}
+
+\screenshotslide{GG Circuit: design a biological network}{gg-circuit.png}{gg}
+
+\screenshotslide{GG Circuit: inspect the generated Python}{gg-code.png}{gg}
+
+\screenshotslide{GG Circuit: configure a simulation}{gg-simulation.png}{gg}
+
+\screenshotslide{GG Circuit: inspect reporter trajectories}{gg-reporter.png}{gg}
+
+\screenshotslide{GG Circuit: inspect oscillatory trajectories}{gg-oscillator.png}{gg}
+
+\screenshotslide{GG Circuit: characterize time-series data}{gg-characterization.png}{gg}
+
+\screenshotslide{GG Circuit: browse standardized biological data}{gg-data.png}{gg}
+
+\screenshotslide{GG Circuit: work in a Python session}{gg-python.png}{gg}
+
+\screenshotslide{GG Circuit: open the AI workspace}{gg-ai.png}{gg}
+
+\section{Applications}
+
+\begin{frame}{Neuromorphic genetic networks connect sensing and response}
+\researchlayout{\includegraphics[width=\linewidth,height=6.1cm,keepaspectratio]{../figures/generated/neuromorphic-genetic-networks.png}}{
+\storyrow{INPUTS}{Environmental signals provide multiple cues}
+\storyrow[alertblock]{COMPUTATION}{Regulatory interactions implement nonlinear signal processing}
+\storyrow[exampleblock]{OUTPUTS}{Gene expression connects computation to cellular responses}
+}{neuromorphic}
+\end{frame}
+
+\begin{frame}{Kolmogorov–Arnold networks learn nonlinear functions on edges}
+\researchlayout{\includegraphics[width=\linewidth,height=6.15cm,keepaspectratio]{../figures/generated/kan-figure01.pdf}}{
+\storyrow{MLP NONLINEARITY}{Fixed activation functions on nodes; learned linear edge weights}
+\storyrow[alertblock]{KAN NONLINEARITY}{Learnable one-variable functions on edges; summation at nodes}
+\briefnote{\raggedright Kolmogorov–Arnold Network (KAN). Biochemical response curves offer an analogy to investigate.}
+}{kan}
+\end{frame}
+
+\begin{frame}{SYNAPSE asks where molecular computation should occur}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0pt,text width=\textwidth,font=\fontsize{9}{11}\selectfont,text=DRAGGONMuted]
+ at ([xshift=8mm,yshift=-11mm]current page.north west)
+ {Synthetic Neural Architectures through Programmable Spatial Engineering};
+\node[anchor=north,inner sep=0pt] at ([yshift=-19mm]current page.north)
+ {\resizebox{.93\textwidth}{!}{\input{../figures/source/synapse-spatial-comparison}}};
+\node[anchor=north west,inner sep=0pt,text width=\textwidth]
+ at ([xshift=8mm,yshift=-55mm]current page.north west)
+ {\storyrow{HYPOTHESIS}{Enrichment may help interactions; restricted mobility and exchange may impair computation.}
+ {\fontsize{9}{11}\selectfont Matched task: measure fidelity, responsiveness, robustness and cellular burden.}};
+\end{tikzpicture}\sources{synapse}
+\end{frame}
+
+\begin{frame}{One platform could serve health and agriculture}
+\researchlayout{
+\IfFileExists{../figures/generated/future-application.png}{\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../figures/generated/future-application.png}}{
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=6.2cm,fill=DRAGGONDeepViolet,text=white] (a) at (0,4) {\textbf{Shared biodesign platform}};
+\node[concept,fill=DRAGGONGreen!15,text width=3.4cm] (b) at (-2.2,1.2) {\textbf{Human health}\\[5pt]Biosensors and\\host communities};
+\node[concept,fill=DRAGGONGreen!15,text width=3.4cm] (c) at (2.2,1.2) {\textbf{Agriculture}\\[5pt]Plant–microbiome\\systems and sensing};
+\draw[link] (a)--(b);\draw[link] (a)--(c);
+\node[font=\fontsize{9}{11}\selectfont,text=DRAGGONMuted] at (0,-.2) {Conceptual application map · future direction};
+\end{tikzpicture}}
+}{
+\storyrow{Common basis}{Reusable designs, calibrated models and traceable experiments}
+\storyrow[alertblock]{Long-term aim}{Human and planetary health}
+}{lab}
+\end{frame}
+
+\begin{frame}{Five research directions share one platform}
+\vspace{2mm}
+\centering\fitvisual{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\clip (0,0)--(3.4,5.4)--(6.8,0)--cycle;
+\fill[DRAGGONGreen!37] (0,0) rectangle (6.8,1.08);
+\fill[DRAGGONGreen!19] (0,1.08) rectangle (6.8,2.16);
+\fill[DRAGGONViolet!11] (0,2.16) rectangle (6.8,3.24);
+\fill[DRAGGONViolet!20] (0,3.24) rectangle (6.8,4.32);
+\fill[DRAGGONViolet!29] (0,4.32) rectangle (6.8,5.4);
+\end{scope}
+\draw[DRAGGONDeepViolet!60,line width=.8pt] (0,0)--(3.4,5.4)--(6.8,0)--cycle;
+\foreach \number/\height/\edge/\name in {
+1/.54/6.46/{Biological Software\\Foundations},
+2/1.62/5.78/{Autonomous Laboratories},
+3/2.70/5.10/{AI-Aided Biodesign},
+4/3.78/4.42/{Digital Twins of Living Systems},
+5/4.86/3.74/{Intelligent Genetic \&\\Genomic Networks}}
+{
+\node[text=DRAGGONDeepViolet,font=\bfseries\fontsize{12}{14}\selectfont] at (3.4,\height) {\number};
+\draw[DRAGGONViolet!55,line width=.6pt] (\edge,\height)--(7.2,\height);
+\node[concept,anchor=west,text width=5.0cm,minimum height=.82cm,font=\bfseries\fontsize{11}{13}\selectfont] at (7.2,\height) {\name};
+}
+
+\end{tikzpicture}}
+\sources{lab}
+\end{frame}
+
+\begin{frame}[plain]\begin{tikzpicture}[remember picture,overlay]
+\fill[DRAGGONDeepViolet] (current page.south west) rectangle (current page.north east);
+\fill[DRAGGONViolet] (current page.south west) rectangle ([xshift=7pt]current page.north west);
+\fill[DRAGGONGreen] ([xshift=7pt]current page.south west) rectangle ([xshift=11pt]current page.north west);
+\fill[DRAGGONOrange] ([xshift=-5pt]current page.south east) rectangle (current page.north east);
+\node[anchor=north west,text=DRAGGONGreen,font=\bfseries\fontsize{10}{12}\selectfont] at ([xshift=12mm,yshift=-10mm]current page.north west) {Questions / Discussion};
+\node[anchor=west,text=white,text width=13cm,align=left,font=\bfseries\fontsize{21}{25}\selectfont] at ([xshift=12mm,yshift=3mm]current page.west) {\resizebox{12.5cm}{!}{Shared tools can enable programmable biology}};
+\node[anchor=south west,text=white!90,text width=12.7cm,align=left,font=\fontsize{10}{13}\selectfont] at ([xshift=12mm,yshift=9mm]current page.south west) {With thanks to Tim Rudge, Chris Myers, collaborators, students and open-source contributors.\\draggonlab.org · github.com/DRAGGON-Lab};
+\node at ([xshift=-15mm,yshift=-20mm]current page.east) {\dnaart};
+\end{tikzpicture}\end{frame}
+
+\appendix
+
+\section{Backup discussion}
+
+\begin{frame}{Three questions connect the research programme}
+\researchlayout{ \begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=5.4cm] (a) at (0,4) {\textbf{Portability}\\[3pt]Preserve meaning};
+\node[concept,fill=DRAGGONGreen!15,text width=5.4cm] (b) at (0,2) {\textbf{Predictability}\\[3pt]Transfer across context};
+\node[concept,fill=DRAGGONOrange!12,text width=5.4cm] (c) at (0,0) {\textbf{Learning}\\[3pt]Improve the next design};
+\draw[link] (a)--(b);\draw[link] (b)--(c);
+\end{tikzpicture}}{\storyrow{PORTABILITY}{Does meaning survive standards and simulator boundaries?}\storyrow[alertblock]{PREDICTABILITY}{Do context-aware models transfer to new conditions?}\storyrow[exampleblock]{LEARNING}{Does each DBTL iteration improve the next design?}}{lab}
+\end{frame}
+
+\begin{frame}{A genetic oscillator can test the complete loop}
+\researchlayout{ \begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=2.6cm] (a) at (-1.8,3.4) {\textbf{Design}};
+\node[concept,text width=2.6cm] (b) at (1.8,3.4) {\textbf{Build}};
+\node[concept,fill=DRAGGONGreen!15,text width=2.6cm] (c) at (1.8,.8) {\textbf{Test}};
+\node[concept,fill=DRAGGONGreen!15,text width=2.6cm] (d) at (-1.8,.8) {\textbf{Learn}};
+\draw[link] (a)--(b);\draw[link] (b)--(c);\draw[link] (c)--(d);\draw[link] (d)--(a);
+\node[align=center,font=\fontsize{10}{12}\selectfont,text=DRAGGONDeepViolet] at (0,2.1) {Genetic\\oscillator};
+\node[font=\fontsize{9}{11}\selectfont,text=DRAGGONMuted] at (0,-.4) {Proposed prospective study · years 1–2};
+\end{tikzpicture}}{\storyrow{DESIGN + BUILD}{Specify circuit variants; compile and review assembly plans}\storyrow[alertblock]{TEST + LEARN}{Measure calibrated kinetics and reconstruct dynamics}\storyrow[exampleblock]{VALIDATE}{Predict a withheld condition before the next experiment}\briefnote{Near-term proposal: a traceable, prospective design–build–test–learn study}}{lab}
+\end{frame}
+
+\begin{frame}{Hybrid model transfer needs prospective testing}
+\researchlayout{ \begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=2.6cm] (a) at (-1.7,4) {\textbf{Mechanism}};
+\node[concept,text width=2.6cm] (b) at (1.7,4) {\textbf{Data}};
+\node[concept,fill=DRAGGONGreen!15,text width=5.4cm] (c) at (0,2.1) {\textbf{Hybrid prediction}};
+\node[concept,fill=DRAGGONOrange!12,text width=5.4cm] (d) at (0,.2) {\textbf{Prospective transfer test}};
+\draw[link] (a)--(c);\draw[link] (b)--(c);\draw[link] (c)--(d);
+\end{tikzpicture}}{\storyrow{MECHANISM}{Encode known biochemical relationships and context}\storyrow[alertblock]{LEARNING}{Use sequence and structured metadata to model residual variation}\storyrow[exampleblock]{EVALUATION}{Compare on the same data, split, target and uncertainty measures}\briefnote{Years 3–5 proposal: test whether hybrid models transfer across context}}{lab}
+\end{frame}
+
+\begin{frame}{Biological dynamics could support computation}
+\researchlayout{ \begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=2.5cm] (a) at (-1.7,3.6) {\textbf{Sense}};
+\node[concept,text width=2.5cm] (b) at (1.7,3.6) {\textbf{Compute}};
+\node[concept,fill=DRAGGONGreen!15,text width=2.5cm] (c) at (1.7,1) {\textbf{Act}};
+\node[concept,fill=DRAGGONGreen!15,text width=2.5cm] (d) at (-1.7,1) {\textbf{Report}};
+\draw[link] (a)--(b);\draw[link] (b)--(c);\draw[link] (c)--(d);\draw[link] (d)--(a);
+\node[font=\fontsize{9}{11}\selectfont,text=DRAGGONMuted] at (0,-.3) {Conceptual future direction};
+\end{tikzpicture}}{\storyrow{CELL → COMMUNITY}{Connect molecular mechanisms to spatial interactions}\storyrow[alertblock]{DYNAMICAL COMPUTATION}{Phase-based networks and reservoir-computing concepts}\storyrow[exampleblock]{CLOSED LOOP}{Sense → compute → act → report}}{lab}
+\end{frame}
+
+\begin{frame}{Publications establish complementary foundations}
+\researchlayout{\includegraphics[width=\linewidth,height=5cm,keepaspectratio]{../figures/generated/loica-paper.png}}{\storyrow{Dynamics}{Patterns (2020); characterization (2022)}\storyrow[alertblock]{Engineering}{LOICA (2022); build representation (2023)}\storyrow[exampleblock]{Infrastructure}{Flapjack; XDC (2023); FAIR workflow (2026)}}{patterns,rates,loica,xdc,fair}
+\end{frame}
+
+\begin{frame}{SBOL contributions connect standards, tools and service}
+\researchlayout{ \begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=5.0cm] (a) at (0,3.8) {\textbf{Biological intention}\\[3pt]Function and context};
+\node[concept,fill=DRAGGONGreen!15,text width=5.0cm] (b) at (0,1.9) {\textbf{SBOL}\\[3pt]Explicit identities and relationships};
+\node[concept,text width=5.0cm] (c) at (0,0) {\textbf{Reusable design}\\[3pt]Exchange · build · interpret};
+\draw[link] (a)--(b);\draw[link] (b)--(c);
+\end{tikzpicture}}{\storyrow{STANDARD}{SBOL 3.1; SBOL Visual; functional representation}\storyrow[alertblock]{TOOLS}{Design languages, converters and assembly representations}\storyrow[exampleblock]{SERVICE}{Editor 2020–2024; steering committee from 2024}}{sbol,buildpaper,visual}
+\end{frame}
+
+\begin{frame}{Collaboration depends on shared interfaces}
+\researchlayout{\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node[fill=DRAGGONDeepViolet,text=white,rounded corners=2mm,text width=3.4cm,minimum height=1.6cm,align=center] (core) at (0,0) {\textbf{CU Boulder}\\[4pt]\small Workflow infrastructure\\Data integration};
+\node[draw=DRAGGONViolet,rounded corners=2mm,align=center,text width=3.5cm,minimum height=1.5cm] (acad) at (-4.6,0) {\textbf{Academic partners}\\[4pt]\small Boston University · MIT\\NC State};
+\node[draw=DRAGGONViolet,rounded corners=2mm,align=center,text width=3.5cm,minimum height=1.5cm] (ind) at (4.6,0) {\textbf{Industrial partners}\\[4pt]\small Draper\\Raytheon BBN};
+\draw[<->,thick,DRAGGONViolet] (core)--(acad);\draw[<->,thick,DRAGGONViolet] (core)--(ind);
+\node[align=center,text width=12cm,font=\small] at (0,-1.6) {Shared goal: engineer microbial sensors for environmental monitoring.};
+\end{tikzpicture}}{\storyrow{ACADEMIA}{Biological experiments, models and methods}\storyrow[alertblock]{INDUSTRY}{Translation, engineering and integration expertise}\storyrow[exampleblock]{MY ROLE}{Standards-enabled workflows and CU coordination}}{collab,cv}
+\end{frame}
+
+\begin{frame}{Fenix development has explicit implementation limits}
+\researchlayout{\begin{tikzpicture}[>=stealth,scale=.86,transform shape]
+\node[draw=DRAGGONViolet,fill=DRAGGONViolet!8,rounded corners=2mm,text width=3.6cm,minimum height=3.0cm,align=center] (n0) at (0.0,0) {\textbf{LOICA}\\[7pt]\fontsize{11}{14}\selectfont Published foundation};
+\node[draw=DRAGGONViolet,fill=DRAGGONGreen!15,rounded corners=2mm,text width=3.6cm,minimum height=3.0cm,align=center] (n1) at (6.0,0) {\textbf{LOICA 2 alpha}\\[7pt]\fontsize{11}{14}\selectfont Implementation evidence};
+\draw[->,very thick,DRAGGONDeepViolet] (n0)--(n1);
+\node[draw=DRAGGONViolet,fill=DRAGGONViolet!8,rounded corners=2mm,text width=3.6cm,minimum height=3.0cm,align=center] (n2) at (12.0,0) {\textbf{Fenix}\\[7pt]\fontsize{11}{14}\selectfont Developing successor};
+\draw[->,very thick,DRAGGONDeepViolet] (n1)--(n2);
+\end{tikzpicture}}{\storyrow{IMPLEMENTED BASIS}{LOICA 2 alpha composition, assays and standards adapters}\storyrow[alertblock]{RESTRICTED}{SSA has fixed-volume constraints; exact delays rejected}\storyrow[exampleblock]{FUTURE}{Fenix naming, new interface and spatial integration}}{fenix}
+\end{frame}
+
+\begin{frame}{Numerical checks establish numerical agreement}
+\researchlayout{\includegraphics[width=\linewidth,height=5.7cm,keepaspectratio]{../figures/generated/verification.png}}{\storyrow{Evidence}{Agreement checks implementation.}\storyrow[exampleblock]{Boundary}{Biology needs its own evaluation.}\briefnote{Illustrative simulation; numerical evidence, not biological validation.}}{fenix}
+\end{frame}
+
+\begin{frame}{Build planning and inventory serve distinct roles}
+\researchlayout{\begin{tikzpicture}[>=stealth,scale=.86,transform shape]
+\node[draw=DRAGGONViolet,fill=DRAGGONViolet!8,rounded corners=2mm,text width=3.0cm,minimum height=3.0cm,align=center] (n0) at (0.0,0) {\textbf{Design}\\[7pt]\fontsize{11}{14}\selectfont Biological\\information};
+\node[draw=DRAGGONViolet,fill=DRAGGONGreen!15,rounded corners=2mm,text width=3.0cm,minimum height=3.0cm,align=center] (n1) at (4.0,0) {\textbf{Material lot}\\[7pt]\fontsize{11}{14}\selectfont Physical instance};
+\draw[->,very thick,DRAGGONDeepViolet] (n0)--(n1);
+\node[draw=DRAGGONViolet,fill=DRAGGONViolet!8,rounded corners=2mm,text width=3.0cm,minimum height=3.0cm,align=center] (n2) at (8.0,0) {\textbf{Run}\\[7pt]\fontsize{11}{14}\selectfont Activity + assets};
+\draw[->,very thick,DRAGGONDeepViolet] (n1)--(n2);
+\node[draw=DRAGGONViolet,fill=DRAGGONOrange!12,rounded corners=2mm,text width=3.0cm,minimum height=3.0cm,align=center] (n3) at (12.0,0) {\textbf{Evidence}\\[7pt]\fontsize{11}{14}\selectfont Outputs + files};
+\draw[->,very thick,DRAGGONDeepViolet] (n2)--(n3);
+\end{tikzpicture}}{\storyrow{BUILDCOMPILER}{Resolve designs and generate reviewed build artifacts}\storyrow[alertblock]{SBOLINVENTORY}{Describe assets, lots, capabilities and run evidence}\storyrow[exampleblock]{INTERFACE}{Explicit SBOL version and capability mappings}}{compiler,inventory}
+\end{frame}
+
+\begin{frame}{AI evidence must match the claim}
+\researchlayout{ \begin{tikzpicture}[x=1cm,y=1cm]
+\node[concept,text width=5.5cm] (a) at (0,4.0) {\textbf{Defined biological task}};
+\node[concept,text width=5.5cm] (b) at (0,2.1) {\textbf{Held-out evaluation}\\[3pt]Same split, target and baseline};
+\node[concept,fill=DRAGGONOrange!12,text width=5.5cm] (c) at (0,.2) {\textbf{Biological calibration}};
+\draw[link] (a)--(b);\draw[link] (b)--(c);
+\end{tikzpicture}}{\storyrow{PREDICTION}{Held-out task metrics with leakage-resistant splits}\storyrow[alertblock]{GENERATION}{Sequence diagnostics and biological calibration}\storyrow[exampleblock]{MECHANISM}{Matched controls for memory or architecture benefits}}{seq,atcg}
+\end{frame}
+
+\section{Sources}
+
+\begin{frame}{Sources — modelling and characterization}
+\vspace{2mm}
+{\raggedright\fontsize{8}{9.5}\selectfont\fullapareference{patterns}\fullapareference{rates}\fullapareference{loica}\fullapareference{flapjack}\fullapareference{hsr}\fullapareference{cellmodellerpaper}}
+\end{frame}
+
+\begin{frame}{Sources — standards and experimental data}
+\vspace{2mm}
+{\raggedright\fontsize{8}{9.5}\selectfont\fullapareference{xdc}\fullapareference{fair}\fullapareference{sbol}\fullapareference{buildpaper}\fullapareference{visual}}
+\end{frame}
+
+\begin{frame}{Sources — community and software}
+\vspace{2mm}
+{\raggedright\fontsize{8}{9.5}\selectfont\fullapareference{replicability}\fullapareference{lab}\fullapareference{collab}\fullapareference{gsoc}\fullapareference{compiler}\fullapareference{inventory}\fullapareference{gg}}
+\end{frame}
+
+\begin{frame}{Sources — research artifacts}
+\vspace{2mm}
+\begin{minipage}{.96\textwidth}\raggedright\fontsize{8}{9.5}\selectfont\fullapareference{micro}\fullapareference{simbol}\fullapareference{simbolpaper}\fullapareference{seq}\fullapareference{atcg}\fullapareference{cv}\fullapareference{fenix}\fullapareference{scaling}\end{minipage}
+\end{frame}
+
+\begin{frame}{Sources — memory and circuit generation}
+\vspace{2mm}
+{\raggedright\fontsize{8}{9.5}\selectfont\fullapareference{ecole}\fullapareference{stagecevidence}\fullapareference{quiver}\fullapareference{gfnfoundations}\fullapareference{gfnillustration}}
+\end{frame}
+
+\begin{frame}{Sources — neuromorphic and spatial computation}
+\vspace{2mm}
+{\raggedright\fontsize{8}{9.5}\selectfont\fullapareference{neuromorphic}\fullapareference{kan}\fullapareference{synapse}\fullapareference{titans}\fullapareference{prodigal}}
+\end{frame}
+
+\begin{frame}{Sources — workflow platforms}
+\vspace{2mm}
+{\raggedright\fontsize{8}{9.5}\selectfont\fullapareference{bob}\fullapareference{synbiosuite}}
+\end{frame}

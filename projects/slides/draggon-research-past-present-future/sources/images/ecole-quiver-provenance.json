@@ -1,0 +1,45 @@
+[
+  {
+    "source": "/Users/gonzalovidal/Gonzalo/DRAGGONLab/LaTexProjects/projects/slides/titans-seqtrainer-stage-c/figures/generated/figure_1_model_architecture.png",
+    "file": "ecole-memory-architecture.png",
+    "source_sha256": "3afd4da473b3c4737bc6b6f678ada4dd1a3095248cd27ffde8e42159aaac4120",
+    "sha256": "3afd4da473b3c4737bc6b6f678ada4dd1a3095248cd27ffde8e42159aaac4120",
+    "modification": "Copied unchanged",
+    "origin": "Presenter-selected historical Stage C / C16 package figure"
+  },
+  {
+    "source": "/Users/gonzalovidal/Gonzalo/DRAGGONLab/LaTexProjects/projects/slides/titans-seqtrainer-stage-c/figures/generated/figure_4_biological_calibration.png",
+    "file": "ecole-generation-calibration.png",
+    "source_sha256": "4ad0b7f42bbf4a0b734d74efd4c6d0b681937bf461d55ea4f05836eb2614a310",
+    "sha256": "4ad0b7f42bbf4a0b734d74efd4c6d0b681937bf461d55ea4f05836eb2614a310",
+    "modification": "Copied unchanged",
+    "origin": "Presenter-selected historical Stage C / C16 package figure"
+  },
+  {
+    "source": "/Users/gonzalovidal/Gonzalo/DRAGGONLab/LaTexProjects/projects/slides/titans-seqtrainer-stage-c/figures/generated/c19_learning_dynamics.png",
+    "file": "ecole-training-bpb.png",
+    "source_sha256": "4fa3501b41e252fbf8004ca844efe8708c3e511fcc6866eeb1ea1369df2432f8",
+    "sha256": "cfa96c453af3dc30c5aa21522ea3b595440e2b30770f50bdc1f3d9d301b4d393",
+    "crop_pixels": [
+      0,
+      70,
+      1390,
+      945
+    ],
+    "modification": "Top-left panel only, original axes/legend retained; global title and other panels excluded",
+    "origin": "Historical C19 cumulative review, 2026-08-08"
+  },
+  {
+    "source": "/Users/gonzalovidal/Downloads/gflownet_anim-1.gif",
+    "file": "gflownet-flow-frame.png",
+    "source_sha256": "88f4f26186c4e42819650a2a2bdf186b0801f8b0adf4fbf85b586c63ca4d1f16",
+    "sha256": "48b8a49f750b02def32d980b6dd75879935ce20138112de17f728b238ffd4000",
+    "archived_original": "sources/images/gflownet_anim-1.gif",
+    "frame_index": 167,
+    "frame_count": 334,
+    "modification": "Representative GIF frame converted to static RGB PNG for PDF",
+    "origin": "Presenter-supplied GFlowNet animation; matching state-flow illustration credited to Yoshua Bengio (2022)",
+    "source_page": "https://yoshuabengio.org/en/blog/generative-flow-networks",
+    "license": "Presenter-requested reproduction; no additional license asserted"
+  }
+]

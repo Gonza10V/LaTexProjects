@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-10-02T03:35:46.958636+00:00",
+  "status": "pass",
+  "python": "3.12.13",
+  "build_command": "uv build /Users/gonzalovidal/Gonzalo/DRAGGONLab/LaTexProjects/projects/slides/semtm0009-python-workshops/python --offline --no-sources --cache-dir /Users/gonzalovidal/Gonzalo/DRAGGONLab/LaTexProjects/projects/slides/semtm0009-python-workshops/.tools/uv-cache --out-dir /var/folders/65/dt4l3nw13q57n8x9nlly46640000gn/T/semtm0009-package-sbp39cvh/dist",
+  "build_network": "offline",
+  "environment_install": false,
+  "distribution": "pysemtm0009",
+  "import_package": "semtm0009",
+  "version": "0.1.0",
+  "wheel": {
+    "name": "pysemtm0009-0.1.0-py3-none-any.whl",
+    "sha256": "1fe7ebfbcfbf525bfaa339ea9eb8e2e4d8a706158f9e98c1f65ff16705fb4b46"
+  },
+  "sdist": {
+    "name": "pysemtm0009-0.1.0.tar.gz",
+    "sha256": "9d7034132ba6a9a40f02f86720003f2dd09ac380b22a6a70478bf6565d782ed2"
+  },
+  "wheel_members": [
+    "semtm0009/__init__.py",
+    "semtm0009/analysis.py",
+    "semtm0009/continuation.py",
+    "semtm0009/continuation_api.py",
+    "semtm0009/models.py",
+    "semtm0009/plotting.py",
+    "semtm0009/reduced_neuron.py",
+    "semtm0009/types.py"
+  ],
+  "license_member": "pysemtm0009-0.1.0.dist-info/licenses/LICENSE"
+}

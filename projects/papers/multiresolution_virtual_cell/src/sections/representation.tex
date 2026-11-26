@@ -1,0 +1,32 @@
+\section{Genome-wide multiresolution graph representation}
+
+For cellular context $c$, define the long-term representation
+\begin{equation}
+\mathcal G_c^{MR}=(V,\{E_r\},\{W_c^{(r)}\},\Pi),
+\end{equation}
+with typed nodes
+\begin{equation}
+V=V_{DNA}\cup V_{RNA}\cup V_{protein}\cup V_{module}\cup V_{phenotype}.
+\end{equation}
+$V_{DNA}$ contains sequence intervals, alleles, and regulatory elements; $V_{RNA}$ contains transcripts or gene-indexed RNA states; $V_{protein}$ contains proteins and complexes; $V_{module}$ contains named or learned functional programs; and $V_{phenotype}$ contains cellular or multicellular readouts. Node type $\tau(v)$ is distinct from program family $f$: the former is a scale in the representation, whereas the latter identifies one fixed P0 program system.
+
+Each $E_r$ is a relation-specific edge set. Relation types include regulatory influence, protein interaction, complex membership, biochemical conversion, program membership, empirical total effect, and phenotype association. Mechanistic edges, empirical total-effect edges, and module-membership edges are never collapsed into one adjacency matrix. $W_c^{(r)}$ stores context-conditioned relation weights, while $\Pi$ denotes explicit cross-scale projections.
+
+\begin{figure}[t]
+\centering
+\input{../figures/fig2_multiresolution_graph}
+\caption{\textbf{Complete multiresolution architecture.} Node scales, typed relations, context conditioning, and cross-scale projections remain explicit. The dashed boundary marks the long-term hypothesis; P0 uses only a gene-level reduction and named program outputs.}
+\label{fig:multiresolution}
+\end{figure}
+
+A generic relation-aware message at node $v$ is
+\begin{equation}
+m_v^{(t)}=\sum_r\sum_{u\in N_r^-(v)}
+\frac{w_{uv,c}^{(r)}}{Z_{v,r}}\phi_r(h_u^{(t)}),
+\end{equation}
+followed by
+\begin{equation}
+h_v^{(t+1)}=F_{\tau(v)}(h_v^{(t)},m_v^{(t)},u_v,c).
+\end{equation}
+The relation transform $\phi_r$, normalizer $Z_{v,r}$, type-specific update $F_{\tau(v)}$, and intervention $u_v$ are explicit. These equations are a long-term abstraction, not the implemented P0 equation. Most cross-scale relations and phenotype heads in \cref{fig:multiresolution} remain future work.
+

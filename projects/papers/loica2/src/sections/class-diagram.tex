@@ -1,0 +1,14 @@
+\clearpage
+\begin{landscape}
+\phantomsection
+\addcontentsline{toc}{section}{LOICA 2 UML class diagram}
+\label{sec:class-composition}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{loica2-class-diagram.pdf}
+\caption{Principal LOICA 2 UML class diagram. Filled diamonds identify composition by the owner nearest the diamond; cardinalities describe accepted object structure, and the dashed dependency identifies a produced run result. Genome information is metadata on \api{Strain}, not a sequence-level genome class. Observation functions attach to molecular components or strains and compile into identifiers selected by \api{Assay.observations}. The editable SVG preserves class cards, text, connectors, stereotypes, and level frames as vector objects for Figma.}
+\label{fig:class-diagram}
+\end{figure}
+\end{landscape}

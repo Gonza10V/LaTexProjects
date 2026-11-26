@@ -1,0 +1,27 @@
+% Lead with the result rather than the procedure.
+\section{Results}
+
+\begin{frame}{The evidence chain becomes reviewable}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}[x=1cm,y=0.7cm]
+        \draw[->,thick] (0,0) -- (5.4,0) node[right] {revision};
+        \draw[->,thick] (0,0) -- (0,4.2) node[above] {confidence};
+        \draw[very thick,DRAGGONViolet]
+          plot[smooth] coordinates {(0.2,0.5) (1.3,1.2) (2.3,1.6) (3.5,2.8) (5,3.7)};
+        \foreach \x/\y in {0.2/0.5,1.3/1.2,2.3/1.6,3.5/2.8,5/3.7}
+          \fill[DRAGGONCyan] (\x,\y) circle (2.6pt);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Each revision includes}
+        \begin{itemize}
+          \item source and citations,
+          \item evidence provenance,
+          \item generated figures,
+          \item a clean CI PDF.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}

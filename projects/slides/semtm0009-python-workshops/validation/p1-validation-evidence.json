@@ -1,0 +1,306 @@
+{
+  "timestamp_utc": "2026-10-04T04:49:15.005063+00:00",
+  "status": "pass",
+  "python": "3.12.13",
+  "source_notebook_sha256": "1c0c61699bdc441d8078f61528b810d965391dc5f2814a12bf27180825f09368",
+  "executed_notebook": "notebooks/executed/p1-reduced-neuron-foundation.executed.ipynb",
+  "executed_notebook_sha256": "96d6a748341ccf45db7be05b02edcabe20c31a0dc7dba43e1edee1b5047966e6",
+  "notebook_runtime_seconds": 14.270278960000724,
+  "temporary_execution_copy": true,
+  "source_notebook_unchanged": true,
+  "package_execution": {
+    "status": "pass",
+    "reported_origin": "Using semtm0009 0.1.0 from /Users/gonzalovidal/Gonzalo/DRAGGONLab/LaTexProjects/projects/slides/semtm0009-python-workshops/python/semtm0009/__init__.py",
+    "expected_package_root": null,
+    "git_ref": "4e8ae8d47ad1e2b2b578b4ce6617ea5e604a4aee"
+  },
+  "mathematics_to_code_sequence": {
+    "status": "pass",
+    "order": [
+      "LaTeX equations",
+      "visible reduced_neuron implementation",
+      "single-state numerical evaluation",
+      "time integration and visualization"
+    ],
+    "example_state": [
+      -65.0,
+      0.01
+    ],
+    "example_rate": [
+      -3.93531706,
+      -0.00966465
+    ]
+  },
+  "parameter_sweeps": {
+    "status": "pass",
+    "reduced_neuron": {
+      "detected_equilibrium_counts": [
+        1,
+        3
+      ],
+      "three_equilibrium_grid_points": 290
+    },
+    "fhn": {
+      "late_time_voltage_amplitudes": {
+        "0.0": 0.0,
+        "0.5": 3.8225,
+        "1.0": 3.8428
+      },
+      "stable_samples": 44,
+      "unstable_samples": 87,
+      "continuation_points": 90
+    }
+  },
+  "figure_rendering": {
+    "status": "pass",
+    "mode": "both",
+    "inline_figures": {
+      "p1-reduced-neuron-timeseries": {
+        "cell_id": "p1-2-simulations",
+        "png_bytes": 113911,
+        "png_sha256": "5f5287cd0d0c64c14fda8613d48240a8fb98252a26a9dcf3532fde6e3d0da3d1",
+        "png_dimensions": [
+          1420,
+          1172
+        ]
+      },
+      "p1-reduced-neuron-phase-portraits": {
+        "cell_id": "p1-3-phase",
+        "png_bytes": 324433,
+        "png_sha256": "b9c55f68e825ba89cb00469cbf74cfd06fed422b467db33f79d72cb2f8711bdb",
+        "png_dimensions": [
+          2036,
+          668
+        ]
+      },
+      "p1-reduced-neuron-nullclines-equilibria": {
+        "cell_id": "p1-4-nullclines",
+        "png_bytes": 235711,
+        "png_sha256": "5c64ac2781806a65832d0e8d8575efaa2a212771b77461a7d32344f00c675b90",
+        "png_dimensions": [
+          1983,
+          631
+        ]
+      },
+      "p1-reduced-neuron-stability": {
+        "cell_id": "p1-5-stability",
+        "png_bytes": 37078,
+        "png_sha256": "38b974fe5fbea0d8cb4bd19286454581a615fcc4f67363750e50eadac51dd3cc",
+        "png_dimensions": [
+          1277,
+          736
+        ]
+      },
+      "p1-reduced-neuron-natural-continuation-failure": {
+        "cell_id": "p1-6-natural",
+        "png_bytes": 53662,
+        "png_sha256": "afb5ab1ec7c1d9431ba36c5651d2a89d29437edcf0a73c768c8685a896ebf965",
+        "png_dimensions": [
+          1276,
+          738
+        ]
+      },
+      "p1-reduced-neuron-pseudo-arclength-recovery": {
+        "cell_id": "p1-7-pseudo",
+        "png_bytes": 68822,
+        "png_sha256": "45719e78d0424792bb2d35f9255bd78cddbb50e213292c3f7d9f74244d0724b5",
+        "png_dimensions": [
+          1276,
+          774
+        ]
+      },
+      "p1-reduced-neuron-parameter-sweep": {
+        "cell_id": "p1-7-parameter-sweep",
+        "png_bytes": 89217,
+        "png_sha256": "e5973d0cb920ebf753c642585040160af87d74f0eac6d66e99240877c31a2c0b",
+        "png_dimensions": [
+          2072,
+          812
+        ]
+      },
+      "p1-fhn-interactions": {
+        "cell_id": "p1-8-fhn-interactions",
+        "png_bytes": 27316,
+        "png_sha256": "641448ca906be1e61b71668fbf01617e5cd72c8a4b02ad78f210d6075584d315",
+        "png_dimensions": [
+          1172,
+          470
+        ]
+      },
+      "p1-fhn-timeseries": {
+        "cell_id": "p1-8-fhn-timeseries",
+        "png_bytes": 142212,
+        "png_sha256": "ca51cc29c1bb24b8c5203b04f783208d76c8f64b8aef1ffe508c34f8c0a914de",
+        "png_dimensions": [
+          1421,
+          1172
+        ]
+      },
+      "p1-fhn-phase-portraits": {
+        "cell_id": "p1-8-fhn-phase",
+        "png_bytes": 363549,
+        "png_sha256": "29725f2c2f61d367a3083309fdc8b3b10a759fa2ec815c1d6f17408faeabd93b",
+        "png_dimensions": [
+          2072,
+          704
+        ]
+      },
+      "p1-fhn-transfer-checkpoint": {
+        "cell_id": "p1-8-fhn-sweep",
+        "png_bytes": 122453,
+        "png_sha256": "6b5c38b259b8145acfc010c15458caffb8385c9050289c7f3334df810fc362d8",
+        "png_dimensions": [
+          1964,
+          776
+        ]
+      }
+    },
+    "file_figure_pairs": 11
+  },
+  "figures": {
+    "p1-reduced-neuron-timeseries": {
+      "pdf_bytes": 27176,
+      "pdf_sha256": "9145db3063b163be5495b8fba1b4aed909d1699fdedfed73db942613456f115c",
+      "png_bytes": 113911,
+      "png_sha256": "5f5287cd0d0c64c14fda8613d48240a8fb98252a26a9dcf3532fde6e3d0da3d1",
+      "png_dimensions": [
+        1420,
+        1172
+      ]
+    },
+    "p1-reduced-neuron-phase-portraits": {
+      "pdf_bytes": 156825,
+      "pdf_sha256": "65e230053ed3b437c06ed8452de6d707311cf9e71b041f1394cb4bb898d0ba32",
+      "png_bytes": 324433,
+      "png_sha256": "b9c55f68e825ba89cb00469cbf74cfd06fed422b467db33f79d72cb2f8711bdb",
+      "png_dimensions": [
+        2036,
+        668
+      ]
+    },
+    "p1-reduced-neuron-nullclines-equilibria": {
+      "pdf_bytes": 156949,
+      "pdf_sha256": "71986bb63416c25e292c8b4b7c0433ff53aeb51b6af570138518ce7e3d8c3dd3",
+      "png_bytes": 235711,
+      "png_sha256": "5c64ac2781806a65832d0e8d8575efaa2a212771b77461a7d32344f00c675b90",
+      "png_dimensions": [
+        1983,
+        631
+      ]
+    },
+    "p1-reduced-neuron-stability": {
+      "pdf_bytes": 17174,
+      "pdf_sha256": "f844ee2c551e64ac551b720a884019ba6999581b087c318191705db9552e7512",
+      "png_bytes": 37078,
+      "png_sha256": "38b974fe5fbea0d8cb4bd19286454581a615fcc4f67363750e50eadac51dd3cc",
+      "png_dimensions": [
+        1277,
+        736
+      ]
+    },
+    "p1-reduced-neuron-natural-continuation-failure": {
+      "pdf_bytes": 18554,
+      "pdf_sha256": "52140b37dc3a9019aeabd280a8403fe8eb7d579cd6d1f4b1e8c5426516ea0425",
+      "png_bytes": 53662,
+      "png_sha256": "afb5ab1ec7c1d9431ba36c5651d2a89d29437edcf0a73c768c8685a896ebf965",
+      "png_dimensions": [
+        1276,
+        738
+      ]
+    },
+    "p1-reduced-neuron-pseudo-arclength-recovery": {
+      "pdf_bytes": 21178,
+      "pdf_sha256": "732babe3a513b1129c1f56a85d56637362285b2d8704b819791b470db52a0a4a",
+      "png_bytes": 68822,
+      "png_sha256": "45719e78d0424792bb2d35f9255bd78cddbb50e213292c3f7d9f74244d0724b5",
+      "png_dimensions": [
+        1276,
+        774
+      ]
+    },
+    "p1-reduced-neuron-parameter-sweep": {
+      "pdf_bytes": 38082,
+      "pdf_sha256": "3ae8f193b1370aafb022f146581f4726da1265a341e302e1629988a0b223c458",
+      "png_bytes": 89217,
+      "png_sha256": "e5973d0cb920ebf753c642585040160af87d74f0eac6d66e99240877c31a2c0b",
+      "png_dimensions": [
+        2072,
+        812
+      ]
+    },
+    "p1-fhn-interactions": {
+      "pdf_bytes": 15058,
+      "pdf_sha256": "60973a46bf3ad8b6f55cfbe4a44fffde67deffb3aa427871d64beda22524e72d",
+      "png_bytes": 27316,
+      "png_sha256": "641448ca906be1e61b71668fbf01617e5cd72c8a4b02ad78f210d6075584d315",
+      "png_dimensions": [
+        1172,
+        470
+      ]
+    },
+    "p1-fhn-timeseries": {
+      "pdf_bytes": 24494,
+      "pdf_sha256": "e3c822139c72aed6d8c947627f70ee265a97f94d49b56f14f2b6870464321836",
+      "png_bytes": 142212,
+      "png_sha256": "ca51cc29c1bb24b8c5203b04f783208d76c8f64b8aef1ffe508c34f8c0a914de",
+      "png_dimensions": [
+        1421,
+        1172
+      ]
+    },
+    "p1-fhn-phase-portraits": {
+      "pdf_bytes": 193085,
+      "pdf_sha256": "c6749272c800d8a99bd74c4519307a5a32a22bb8f8f99ca2081fdb7dd09d3c57",
+      "png_bytes": 363549,
+      "png_sha256": "29725f2c2f61d367a3083309fdc8b3b10a759fa2ec815c1d6f17408faeabd93b",
+      "png_dimensions": [
+        2072,
+        704
+      ]
+    },
+    "p1-fhn-transfer-checkpoint": {
+      "pdf_bytes": 21128,
+      "pdf_sha256": "dc884d107c30490fbd49d185e55870f7fc372f8bbcf1866ef0a05aaecf8fb50a",
+      "png_bytes": 122453,
+      "png_sha256": "6b5c38b259b8145acfc010c15458caffb8385c9050289c7f3334df810fc362d8",
+      "png_dimensions": [
+        1964,
+        776
+      ]
+    }
+  },
+  "metrics": {
+    "resting_equilibrium": [
+      -65.9529512632311,
+      0.0002771733419158631
+    ],
+    "resting_residual_inf": 2.005340338229189e-14,
+    "fold_voltage_mV": -60.93251761376408,
+    "fold_current_uA_per_cm2": 4.5128676302964434,
+    "fold_residual_inf": 5.10702591327572e-14,
+    "I5_voltage_amplitude_mV": 86.4517884522838,
+    "I5_mean_period_ms": 15.100000000000001,
+    "I5_period_range_ms": [
+      15.099999999999966,
+      15.100000000000023
+    ],
+    "pseudo_points": 100,
+    "pseudo_max_current": 4.51181580329385,
+    "pseudo_stable_points": 48,
+    "pseudo_unstable_points": 52
+  },
+  "colab_structural": {
+    "status": "pass",
+    "checks": [
+      "reviewed full Git commit setup executable on Colab",
+      "public semtm0009 fa\u00e7ade imported",
+      "portable project-relative local fallback",
+      "Python 3 kernelspec",
+      "no pyoomph import"
+    ]
+  },
+  "colab_fresh_remote_execution": {
+    "status": "not_run",
+    "reason": "no remote Colab runtime exercised"
+  }
+}

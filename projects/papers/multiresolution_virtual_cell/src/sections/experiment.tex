@@ -1,0 +1,104 @@
+\section{P0 experimental design}
+
+\begin{figure}[t]
+\centering
+\input{../figures/fig3_p0_architecture}
+\caption{\textbf{P0 mechanistic and empirical architecture.} Both arms receive the same target and context and predict the same fixed program outputs. FUS-F0 is a restricted convex combination. All components are proposed; the figure contains no result.}
+\label{fig:p0}
+\end{figure}
+
+\subsection{Data and perturbation signatures}
+
+Each observation is a matched tuple $(p,c)$ with CRISPRi target $p$, canonical context $c$, perturbed cells, and context-matched non-targeting controls. A frozen preprocessing pipeline constructs $\delta x_{p,c}$. Any learned normalization, feature selection, nuisance model, or hyperparameter uses only the training portion of the outer fold. The held-out target context may contribute non-targeting controls because these are inference-time inputs; none of its perturbational measurements may enter preprocessing.
+
+Targets are partitioned by perturbational support:
+\begin{description}[style=nextline,leftmargin=1.15cm]
+\item[D1] targets measured in at least three contexts; the primary training set.
+\item[D2] targets measured in one or two contexts; evaluated first, followed by a separately reported D1+D2 augmentation experiment.
+\item[D3] a well-covered target for which all perturbational outcomes are artificially removed; a target-level zero-shot test.
+\end{description}
+These categories describe measurement coverage, not graph coverage.
+
+The inspected source repository contains a prototype builder that currently routes Replogle data to D1, Nadig data to D2, and VCC 2025 training data to D3. This is not a completed scientific dataset. Its status document reports that reviewed PROGENy, CollecTRI, Reactome, and graph tables are absent and that the full 392.9-GB build has not run. Training must wait for pinned versions, hashes, provenance, and a passing full-build receipt.
+
+\subsection{Functional program layer}
+
+Program maps are versioned independently. The gene axis, identifier mapping, duplicate-resolution rule, missing-gene rule, and weight normalization are frozen before outer-fold evaluation. Program scores are computed from the same $\delta x_{p,c}$ for every model. No model may choose program genes after observing a held-out context.
+
+Each family is reported separately, together with a prespecified family-balanced aggregate. This prevents the larger Reactome collection from supplying a hidden denominator advantage and respects the distinct constructs represented by signaling footprints, TF activity, and process-associated transcriptional response.
+
+\subsection{Empirical comparator}
+
+For program $m$, source $s$, perturbation $p$, and target context $c$, define
+\begin{equation}
+w_{s,p,c,m}=Q_{s,p}
+\frac{\exp(\rho S(c,s))}{\sigma_{s,p,m}^2+\tau_{p,m}^2+\epsilon}.
+\end{equation}
+$Q_{s,p}\in\{0,1\}$ is hard quality control, including minimum cells, guide agreement where available, target knockdown evidence, and finite program estimates. $S(c,s)$ is frozen similarity between non-targeting control populations. $\sigma_{s,p,m}^2$ is source measurement variance, $\tau_{p,m}^2$ is between-context heterogeneity estimated without the held-out target, $\rho$ is the empirical similarity temperature, and $\epsilon>0$ prevents division by zero. The empirical temperature $\rho$ is distinct from the mechanistic mixing coefficient $\beta$.
+
+Normalize over eligible sources:
+\begin{equation}
+\pi_{s,p,c,m}=\frac{w_{s,p,c,m}}{\sum_{s'}w_{s',p,c,m}},\qquad
+\widehat y^{EMP}_{p,c,m}=\sum_s\pi_{s,p,c,m}y_{p,s,m}.
+\end{equation}
+All weights are nonnegative. If one source passes QC, the normalized coefficients sum to one and the prediction is a convex combination of observed eligible effects. If none passes, the prediction is missing under a prespecified fallback analysis; it is never silently replaced by zero. EMP-E2-R2 is primary because it combines eligibility, context similarity, measurement uncertainty, and cross-context heterogeneity.
+
+\subsection{Mechanistic graph hierarchy and model ladder}
+
+Signed causal-prior edges are drawn from versioned resources such as SIGNOR and causal subsets exposed through OmniPath \cite{signor,omnipath}. Database evidence is incomplete and may not transfer across contexts. Conflicting signs, duplicated provenance, complexes, and indirect relations require a frozen curation policy.
+
+\small
+\begin{longtable}{@{}P{0.16\linewidth}P{0.20\linewidth}P{0.25\linewidth}P{0.27\linewidth}@{}}
+\toprule
+\textbf{Model} & \textbf{Comparison axis} & \textbf{Held fixed} & \textbf{Deliberate change} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Model} & \textbf{Comparison axis} & \textbf{Held fixed} & \textbf{Deliberate change} \\
+\midrule
+\endhead
+EMP-E0 & Empirical aggregation & Same source program effects & Equal weight across QC-passing sources. \\
+EMP-E1 & Context weighting & Same effects and QC & Adds frozen context similarity. \\
+EMP-E2-R2 & Reliability weighting & Same effects, contexts, programs & Adds measurement variance and heterogeneity; primary comparator. \\
+MECH-M0a & Topological mechanism & Same recurrence, clamp, readout & Unit evidence magnitude; identity gate. \\
+MECH-M0b-0 & Graph evidence & Same mechanistic architecture & SIGNOR signed relations. \\
+MECH-M0b-1 & Graph evidence & Same mechanistic architecture & OmniPath causal signed subset. \\
+MECH-M0b-2 & Graph evidence & Same mechanistic architecture & Conservative provenance-resolved union; conflicts excluded. \\
+MECH-M1 & Evidence-strength learning & Selected M0b graph and readout & Shared gate uses evidence features, without context features. \\
+MECH-M2 & Context dependence & M1 graph, loss, and capacity & Adds inference-time context features to the shared gate. \\
+FUS-F0 & Combination & Same EMP-E2-R2 and selected MECH prediction & Prespecified scalar convex fusion only. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+Architecture, loss, propagation depth, family maps, and evaluation folds remain identical when graph evidence changes. Because resource coverage and curation differ, M0b comparisons are descriptive and do not establish causal superiority of a database.
+
+\subsection{Context conditioning}
+
+Context features are derived only from non-targeting target-context cells and versioned covariates available at inference. Examples include pseudobulk expression, variance summaries, cell-cycle composition, and consistently defined tissue or lineage descriptors. Features are reduced through a transformation fitted within the outer training fold. The gate input $r_{ijc}$ concatenates context features with fixed edge evidence and source/target basal summaries; M1 excludes context features and M2 adds them. The two models therefore answer a matched question with graph, propagation, outputs, and parameterization held constant.
+
+\subsection{Validation and negative controls}
+
+P0 uses nested leave-one-canonical-context-out (LOCO) validation. The outer loop holds out every perturbational outcome in one context. Inner context folds select $K,\beta,\gamma,\rho$, regularization, graph policy, early stopping, family scales, and the FUS-F0 coefficient. No held-out perturbational context may fit normalization, feature selection, context transforms, response-derived graphs, hyperparameters, calibration, source weights, or fusion.
+
+Mechanistic coverage is stratified before outcome inspection:
+\begin{description}[style=nextline,leftmargin=1.3cm]
+\item[MC0] target absent from the signed graph, or no directed path to any scored program gene within $K$.
+\item[MC1] target present with one-step or sparse downstream coverage, but no supported path to most programs.
+\item[MC2] supported multi-step reach to at least one program family.
+\item[MC3] supported reach across all three program families under the frozen mapping.
+\end{description}
+Numerical thresholds for ``sparse,'' ``most,'' and ``supported reach'' must be fixed in the executable protocol.
+
+Biologically randomized controls preserve in/out-degree, sign counts, and expression/measurement eligibility while permuting meaningful endpoints; a second control permutes signs within matched evidence classes. A model that cannot beat these controls has not demonstrated use of curated biology even if it matches an empirical baseline.
+
+Primary uncertainty uses a hierarchical context$\rightarrow$target bootstrap: sample outer contexts with replacement, then targets within each sampled context, retaining the full program-family vector. Promising learned models are refit with three seeds. Seed variation is reported separately from sampling uncertainty.
+
+\begin{figure}[t]
+\centering
+\input{../figures/fig4_validation}
+\caption{\textbf{Nested LOCO and D1--D3 evaluation.} The target context is held out before inner selection. Coverage strata, randomized graph controls, hierarchical bootstrap, and seed confirmation govern interpretation.}
+\label{fig:validation}
+\end{figure}
+
+Advancement requires improvement over EMP-E2-R2 in a majority of outer contexts and either improvement in at least two of three program families or a strong prespecified D3 benefit. The D3 threshold, primary measures, multiplicity handling, and missing-prediction policy are frozen before outer-fold evaluation.

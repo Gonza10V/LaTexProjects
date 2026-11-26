@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0",
+  "sample_id": "low",
+  "environment": {
+    "id": "low_environment",
+    "genomic_network": {
+      "id": "low_community",
+      "components": [
+        {
+          "id": "cell",
+          "genetic_network": {
+            "id": "reporter",
+            "components": [
+              {
+                "id": "D",
+                "name": "D",
+                "kind": "DNA",
+                "count": 1.0,
+                "degradation_rate": 0.0,
+                "compartment": "intracellular",
+                "identity": null,
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": [
+                  {
+                    "id": "expression",
+                    "model": {
+                      "kind": "Constitutive",
+                      "parameters": {
+                        "rate": 5.0
+                      },
+                      "parameter_units": {
+                        "rate": "1/s"
+                      },
+                      "role": "template",
+                      "inputs": [],
+                      "outputs": [
+                        "product"
+                      ],
+                      "input_types": {},
+                      "output_types": {
+                        "product": [
+                          "RNA",
+                          "Pro"
+                        ]
+                      },
+                      "assumptions": [
+                        "Implicit buffered expression precursors; rate per template copy."
+                      ],
+                      "capabilities": [
+                        "ODE",
+                        "SSA",
+                        "SBML"
+                      ],
+                      "observation": false
+                    },
+                    "inputs": {},
+                    "outputs": {
+                      "product": "P"
+                    },
+                    "provenance": {}
+                  }
+                ],
+                "replicon": null
+              },
+              {
+                "id": "P",
+                "name": "P",
+                "kind": "Pro",
+                "count": 0.0,
+                "degradation_rate": 0.1,
+                "compartment": "intracellular",
+                "identity": null,
+                "sbol_reference": null,
+                "provenance": {},
+                "functions": []
+              }
+            ],
+            "provenance": {}
+          },
+          "genome": {},
+          "chassis": {
+            "name": "unspecified",
+            "metabolism": {
+              "growth": {
+                "kind": "NoGrowth"
+              },
+              "expression_capacity": 1.0
+            },
+            "cell_volume": 1e-15,
+            "mass_per_cell": null
+          },
+          "removal_rate": 0.0,
+          "provenance": {},
+          "interfaces": {},
+          "functions": []
+        }
+      ]
+    },
+    "components": [],
+    "volume": 0.001,
+    "flow": 0.0,
+    "medium": {
+      "name": "unspecified",
+      "initial": {}
+    },
+    "interfaces": {},
+    "feeds": {},
+    "sinks": {},
+    "clamps": {}
+  },
+  "conditions": {
+    "populations": {
+      "cell": 1
+    },
+    "biomass": {},
+    "intracellular": {
+      "cell": {
+        "P": 10
+      }
+    },
+    "extracellular": {},
+    "parameters": {}
+  },
+  "interventions": []
+}

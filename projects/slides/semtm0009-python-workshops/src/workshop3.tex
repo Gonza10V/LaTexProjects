@@ -1,0 +1,318 @@
+\ifdefined\HANDOUT
+  \documentclass[aspectratio=169,11pt,handout]{beamer}
+\else
+  \documentclass[aspectratio=169,11pt]{beamer}
+\fi
+\input{common/preamble}
+\renewcommand{\MainSlideTotal}{20}
+\workshoptitle{Workshop 3: Epidemic models in Python}{From SIR equations to simulation and fitting}
+\begin{document}
+\input{common/opening}
+\workshopagenda
+  {From infection processes to SIR equations}
+  {Simulation, conservation checks, and parameter sweeps}
+  {Extending SIR to an exposed compartment}
+  {Estimating parameters from incidence data}
+  {Formulate SIR and SEIR models from biological processes}
+  {Simulate epidemic trajectories and check conservation}
+  {Estimate and interpret model parameters from data}
+
+\begin{frame}{Begin with infection status and allowed transitions}
+  \centering
+  \begin{tikzpicture}[node distance=18mm]
+    \node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!10,minimum width=25mm,minimum height=11mm] (s) {Susceptible $S$};
+    \node[draw=DRAGGONOrange,rounded corners,fill=DRAGGONOrange!12,right=of s,minimum width=25mm,minimum height=11mm] (i) {Infectious $I$};
+    \node[draw=DRAGGONGreen!70!black,rounded corners,fill=DRAGGONGreen!12,right=of i,minimum width=25mm,minimum height=11mm] (r) {Recovered $R$};
+    \draw[-stealth,thick] (s)--node[above]{infection} (i);
+    \draw[-stealth,thick] (i)--node[above]{recovery} (r);
+  \end{tikzpicture}
+  \vspace{1em}
+
+  \begin{block}{Modelling question}
+    Given a small infected fraction, how do transmission and recovery determine
+    epidemic growth, peak burden, and final epidemic size?
+  \end{block}
+  This is an illustrative respiratory-infection model, not a calibrated model of
+  a particular COVID-19 epidemic.
+\end{frame}
+
+\begin{frame}{Every transition is a matched loss and gain}
+  For population fractions $S+I+R=1$,
+  \begin{align*}
+    \dot S&=-\underbrace{\beta SI}_{\text{incidence}},\\
+    \dot I&=\underbrace{\beta SI}_{\text{new infections}}
+             -\underbrace{\gamma I}_{\text{recoveries}},\\
+    \dot R&=\underbrace{\gamma I}_{\text{recoveries}}.
+  \end{align*}
+  \begin{description}
+    \item[$\beta$] effective transmission rate per day;
+    \item[$\gamma$] recovery rate per day, with mean infectious duration $1/\gamma$.
+  \end{description}
+\end{frame}
+
+\begin{frame}[fragile]{Preserve the balance structure in Python}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.45\textwidth}
+    \begin{align*}
+      \text{incidence}&=\beta SI,\\
+      \text{recovery}&=\gamma I.
+    \end{align*}
+    Computing named flows once reduces sign errors and makes the code reflect
+    the compartment diagram.
+    \column{0.51\textwidth}
+\begin{lstlisting}
+def sir(t: float, state: FloatArray,
+        p: SIRParameters) -> FloatArray:
+    S, I, R = state
+    incidence = p["beta"]*S*I
+    recovery = p["gamma"]*I
+    return np.array([
+        -incidence,
+         incidence - recovery,
+         recovery])
+\end{lstlisting}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Specify time, state, parameters, and solver tolerances}
+\begin{lstlisting}
+pars = {"beta": 0.32, "gamma": 0.10}
+initial = [0.999, 0.001, 0.0]
+times = np.linspace(0, 180, 1200)
+
+sol = solve_ivp(
+    lambda t, x: sir(t, x, pars),
+    (times[0], times[-1]), initial,
+    t_eval=times, method="LSODA",
+    rtol=1e-8, atol=1e-10)
+\end{lstlisting}
+  \begin{alertblock}{Check the solver output}
+    Inspect \texttt{sol.success}, the message, and whether the states remain
+    finite and biologically meaningful before plotting conclusions.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The time series separates epidemic stages}
+  \centering
+  \includegraphics[width=0.86\textwidth]{sir-timeseries.pdf}
+
+  \small Parameter values, initial fractions, units, and plotted variables belong
+  in the caption or surrounding text.
+\end{frame}
+
+\begin{frame}[fragile]{Calculate checks and summaries from the solution}
+\begin{lstlisting}
+total = sol.y.sum(axis=0)
+conservation_error = np.max(np.abs(total - total[0]))
+
+incidence = pars["beta"]*sol.y[0]*sol.y[1]
+peak_index = np.argmax(sol.y[1])
+peak_time = sol.t[peak_index]
+peak_prevalence = sol.y[1, peak_index]
+\end{lstlisting}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \textbf{Numerical check:} $S+I+R$ remains constant within tolerance.
+    \column{0.48\textwidth}
+    \textbf{Epidemic summaries:} distinguish prevalence $I(t)$ from incidence
+    $\beta S(t)I(t)$.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The basic reproduction number compares two rates}
+  Early in an outbreak, $S\approx S_0$ and
+  \[
+    \dot I\approx(\beta S_0-\gamma)I.
+  \]
+  For a nearly fully susceptible population,
+  \[
+    R_0=\frac{\beta}{\gamma}.
+  \]
+  \begin{align*}
+    R_0S_0>1&\Rightarrow I \text{ initially grows},\\
+    R_0S_0<1&\Rightarrow I \text{ initially declines}.
+  \end{align*}
+  $R_0$ is dimensionless; the early exponential growth rate
+  $g=\beta S_0-\gamma$ has units of inverse time.
+\end{frame}
+
+\begin{frame}{The Jacobian gives the same local invasion calculation}
+  For the $(S,I)$ subsystem,
+  \[
+    J(S,I)=
+    \begin{bmatrix}
+      -\beta I & -\beta S\\
+       \beta I & \beta S-\gamma
+    \end{bmatrix}.
+  \]
+  At the disease-free state $(S_0,0)$, the infection-direction eigenvalue is
+  \[
+    \lambda_I=\beta S_0-\gamma.
+  \]
+  \begin{block}{One biological question, matched evidence}
+    Direct linearisation and the early-time slope both ask whether a small
+    infected population grows in the same model at the same state.
+  \end{block}
+\end{frame}
+
+\begin{frame}{A parameter sweep holds everything else fixed}
+  \centering
+  \includegraphics[width=0.84\textwidth]{sir-parameter-sweep.pdf}
+
+  \small Comparison axis: only $\beta$ changes. The model, $\gamma=0.10$ day$^{-1}$,
+  initial state, solver, time interval, and plotted prevalence are identical.
+\end{frame}
+
+\begin{frame}{SEIR represents a latent period explicitly}
+  \centering
+  \begin{tikzpicture}[node distance=13mm]
+    \node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!10] (s) {$S$};
+    \node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!10,right=of s] (e) {$E$};
+    \node[draw=DRAGGONOrange,rounded corners,fill=DRAGGONOrange!12,right=of e] (i) {$I$};
+    \node[draw=DRAGGONGreen!70!black,rounded corners,fill=DRAGGONGreen!12,right=of i] (r) {$R$};
+    \draw[-stealth,thick] (s)--node[above]{$\beta SI$} (e);
+    \draw[-stealth,thick] (e)--node[above]{$\sigma E$} (i);
+    \draw[-stealth,thick] (i)--node[above]{$\gamma I$} (r);
+  \end{tikzpicture}
+  \vspace{1em}
+
+  Exposed individuals are infected but not yet infectious. The mean latent
+  duration is $1/\sigma$.
+  \begin{alertblock}{Mechanistic consequence}
+    Adding $E$ changes timing and early growth even when transmission and recovery
+    parameters are otherwise matched.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{Add one state and two matched flows}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.45\textwidth}
+    \begin{align*}
+      \dot S&=-\beta SI,\\
+      \dot E&=\beta SI-\sigma E,\\
+      \dot I&=\sigma E-\gamma I,\\
+      \dot R&=\gamma I.
+    \end{align*}
+    \column{0.51\textwidth}
+\begin{lstlisting}
+def seir(t: float, state: FloatArray,
+         p: SEIRParameters) -> FloatArray:
+    S, E, I, R = state
+    incidence = p["beta"]*S*I
+    progression = p["sigma"]*E
+    recovery = p["gamma"]*I
+    return np.array([
+        -incidence,
+         incidence-progression,
+         progression-recovery,
+         recovery])
+\end{lstlisting}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Compare SIR and SEIR under matched conditions}
+  \centering
+  \includegraphics[width=0.89\textwidth]{sir-seir-comparison.pdf}
+
+  \small Both panels use $\beta=0.32$ day$^{-1}$, $\gamma=0.10$ day$^{-1}$,
+  total population 1, initial infected fraction 0.001, and identical solver
+  settings. SEIR additionally uses $1/\sigma=4$ days.
+\end{frame}
+
+\begin{frame}{Fit the quantity that was actually observed}
+  Suppose observations represent noisy incidence rather than prevalence:
+  \[
+    y_k=\rho\,\beta S(t_k)I(t_k)+\epsilon_k.
+  \]
+  For trial parameters $\vect\theta$, simulate the model at observation times and
+  construct residuals
+  \[
+    r_k(\vect\theta)=y_k-\widehat y(t_k;\vect\theta).
+  \]
+  \begin{alertblock}{Observation model first}
+    Do not fit $I(t)$ to incidence data. State what is measured, its units, and
+    any reporting fraction before choosing the objective function.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{Least squares repeatedly simulates the model}
+\begin{lstlisting}
+def residuals(theta: FloatArray) -> FloatArray:
+    beta, gamma = theta
+    trial = {"beta": beta, "gamma": gamma}
+    sol = simulate(sir, initial, (t[0], t[-1]),
+                   trial, t_eval=t)
+    prediction = beta*sol.y[0]*sol.y[1]
+    return prediction - observed
+
+fit = least_squares(residuals, x0=[0.25, 0.12],
+                    bounds=([0, 0], [2, 2]))
+\end{lstlisting}
+  Bounds prevent negative rates; multiple starting values and profile or bootstrap
+  calculations are needed to assess parameter uncertainty.
+\end{frame}
+
+\begin{frame}{Inspect the fit and its residuals separately}
+  \centering
+  \includegraphics[width=0.90\textwidth]{sir-synthetic-fit.pdf}
+
+  \small The example uses synthetic incidence generated for teaching. Structured
+  residuals indicate that changing parameters alone may not repair a deficient
+  model or observation process.
+\end{frame}
+
+\begin{frame}{Workshop exercise: build an auditable epidemic analysis}
+  \studenttask{Implement SIR, verify conservation, plot prevalence and incidence,
+  calculate $R_0$, early growth, and peak burden, then add an exposed compartment.
+  Compare SIR and SEIR under matched conditions and fit one synthetic incidence
+  series using several initial parameter guesses.}
+  \begin{alertblock}{Assessment boundary}
+    The workflow is transferable to Coursework 1, but the supplied assessed
+    dataset and requested parameter estimates are intentionally not solved here.
+  \end{alertblock}
+\end{frame}
+
+\input{common/closing}
+
+\DRAGGONBeginExtras{Epidemic-model derivations and fitting checks}
+
+\begin{frame}{Demography permits an endemic equilibrium}
+  With births and deaths at per-capita rate $d$,
+  \begin{align*}
+    \dot S&=d-\beta SI-dS,\\
+    \dot I&=\beta SI-(\gamma+d)I,\\
+    \dot R&=\gamma I-dR.
+  \end{align*}
+  The invasion threshold becomes $R_0=\beta/(\gamma+d)$. An endemic equilibrium
+  can exist when $R_0>1$; verify it by substituting the candidate state into all
+  three balance equations.
+\end{frame}
+
+\begin{frame}{SIR and SEIR comparisons need a declared axis}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Comparison axis & SIR & SEIR \\
+    \midrule
+    Population scale & total fraction 1 & total fraction 1 \\
+    Fixed rates & same $\beta,\gamma$ & same $\beta,\gamma$ \\
+    Added mechanism & none & latent stage, rate $\sigma$ \\
+    Plotted output & infectious prevalence $I(t)$ & infectious prevalence $I(t)$ \\
+    Interpretation & immediate infectiousness & delayed infectiousness \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Parameter identifiability is not the same as optimiser convergence}
+  A successful optimiser only states that it found a local numerical minimum.
+  It does not show that each parameter is uniquely determined by the observed
+  output.
+  \begin{itemize}
+    \item repeat from several starting points;
+    \item examine parameter profiles or bootstrap intervals;
+    \item inspect parameter correlations;
+    \item test predictions on held-out observations when available.
+  \end{itemize}
+\end{frame}
+
+\end{document}

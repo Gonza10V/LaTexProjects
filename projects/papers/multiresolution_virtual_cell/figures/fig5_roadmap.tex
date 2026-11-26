@@ -1,0 +1,21 @@
+\begin{tikzpicture}[node distance=4mm and 4mm,scale=.58,transform shape]
+\node[drmech,text width=18mm] (p0) {P0\\signed scalar\\$\to$ programs};
+\node[drfuture,text width=18mm,right=of p0] (p1) {P1\\latent\\programs};
+\node[drfuture,text width=18mm,right=of p1] (p2) {P2\\module\\feedback};
+\node[drfuture,text width=18mm,right=of p2] (p3) {P3\\vector\\states};
+\node[drfuture,text width=18mm,right=of p3] (p4) {P4\\chromatin /\\regulation};
+\node[drfuture,text width=18mm,right=of p4] (p5) {P5\\protein /\\complex};
+\node[drfuture,text width=18mm,right=of p5] (p6) {P6\\signaling\\+ time};
+\node[drfuture,text width=18mm,right=of p6] (p7) {P7\\metabolism\\+ phenotype};
+\node[drfuture,text width=18mm,right=of p7] (p8) {P8\\genotype\\compiler};
+\foreach \a/\b in {p0/p1,p1/p2,p2/p3,p3/p4,p4/p5,p5/p6,p6/p7,p7/p8}{\draw[drdash] (\a) -- (\b);}
+\node[drnode,text width=19mm,below=14mm of p3] (dna) {DNA variant};
+\node[drnode,text width=25mm,right=of dna] (reg) {regulation / splicing\\AlphaGenome role};
+\node[drnode,text width=15mm,right=of reg] (rna) {RNA};
+\node[drnode,text width=26mm,right=of rna] (prot) {altered protein\\language / structure role};
+\node[drnode,text width=23mm,right=of prot] (net) {molecular network};
+\node[drprog,text width=22mm,right=of net] (prog) {functional programs};
+\node[drfuture,text width=18mm,right=of prog] (phen) {phenotype};
+\foreach \a/\b in {dna/reg,reg/rna,rna/prot,prot/net,net/prog,prog/phen}{\draw[drarrow] (\a) -- (\b);}
+\draw[drdash] (p8.south) -- ++(0,-7mm) -| (dna.north);
+\end{tikzpicture}

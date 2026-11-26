@@ -1,0 +1,41 @@
+\appendix
+\section{Backup}
+
+\begin{frame}{Official evaluation has six equally weighted components}
+  \small
+  \begin{tabular}{@{}L{0.36\textwidth}L{0.56\textwidth}@{}}
+    \toprule
+    \textbf{Component} & \textbf{Scientific question} \\
+    \midrule
+    Perturbation discrimination & Is the predicted response specific to the correct target? \\
+    Expression accuracy & Are expression values close to the held-out population? \\
+    Differential-expression log-fold-change accuracy & Are effect magnitudes recovered? \\
+    Differential-expression direction fidelity & Are up/down directions correct? \\
+    Differential-expression direction reach & How much true directional signal is recovered? \\
+    Differential-expression significance overlap & Do significant gene sets overlap? \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  Overall is the unweighted mean after each metric is anchored so 0 denotes the
+  context-mean baseline and 1 denotes split-half experimental reproducibility.
+  Scores are not percentages\textsuperscript{[2]}.
+\end{frame}
+
+\begin{frame}{References}
+  \scriptsize
+  \begin{enumerate}
+    \item Arc Institute. ``The 2026 Virtual Cell Challenge: predicting perturbation responses in cell contexts a model has never seen.'' 20 Aug 2026.\\
+      \url{https://arcinstitute.org/news/virtual-cell-challenge-2026}
+    \item Arc Institute. ``Submitting with the VCC CLI.'' Accessed 11 Sep 2026.\\
+      \url{https://vcc-cli-wiki.virtualcellchallenge.org/}
+    \item Peidli et al. ``scPerturb: harmonized single-cell perturbation data.''
+      \textit{Nature Methods} 21, 531--540 (2024). doi:10.1038/s41592-023-02144-y.
+    \item Replogle et al. ``Mapping information-rich genotype--phenotype landscapes with genome-scale Perturb-seq.''
+      \textit{Cell} 185, 2559--2575.e28 (2022). doi:10.1016/j.cell.2022.05.013.
+    \item Qu et al. ``Predicting cellular responses to perturbation across diverse contexts with State.'' bioRxiv (2025). doi:10.1101/2025.06.26.661135.
+    \item Yan et al. ``PRiMeFlow: Capturing Complex Expression Heterogeneity in Perturbation Response Modelling.'' arXiv:2604.13986 (2026).
+    \item Behrouz, Zhong, and Mirrokni. ``Titans: Learning to Memorize at Test Time.''
+      \textit{NeurIPS} (2025). arXiv:2501.00663.
+  \end{enumerate}
+\end{frame}

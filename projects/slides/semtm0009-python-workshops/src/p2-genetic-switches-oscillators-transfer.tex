@@ -1,0 +1,316 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{common/preamble}
+\AtBeginSection[]{} % Keep shared section IDs without adding ten divider pages.
+\renewcommand{\MainSlideTotal}{\inserttotalframenumber}
+\workshoptitle{P2: Genetic switches and oscillators}{Toggle, repression ring, and Brusselator transfer}
+\begin{document}
+\input{common/opening}
+\workshopagenda
+  {Translate mutual repression into a vector field}
+  {Build a toggle portrait and count attracting states}
+  {Rewire the circuit as a three-gene repression ring}
+  {Transfer the workflow to the Brusselator}
+  {Keep model, units, and protocol explicit}
+  {Separate equilibrium evidence from retained dynamics}
+  {Use peak timing and spectrum on the same signal}
+
+\section{P2.1 From neurons to genetic networks}
+\begin{frame}{One workflow, three questions}
+\begin{enumerate}
+\item Where can the system rest? Solve $\vect f(\vect x^*)=0$ and report a residual.
+\item Is that rest locally attracting? Inspect eigenvalues of $J(\vect x^*)$.
+\item What does a stated initial state do? Integrate, discard transients, inspect the retained series.
+\end{enumerate}
+\begin{alertblock}{Prediction stop}Can an equilibrium exist yet fail to attract the observed trajectory?\end{alertblock}
+\end{frame}
+
+\begin{frame}{From Lecture 4's inducer toggle to this practical}
+\[\begin{aligned}
+\dot p_1&=\frac{\alpha_1}{1+\left(p_2/(1+i_2)\right)^\beta}-p_1,\\
+\dot p_2&=\frac{\alpha_2}{1+\left(p_1/(1+i_1)\right)^\gamma}-p_2.
+\end{aligned}\]
+\begin{block}{Reduction used here}
+The lecture's $p_1,p_2$ are scaled repressor protein levels. Its inducers
+$i_1,i_2$ weaken effective repression. Set $i_1=i_2=0$, then write
+$u=p_1$ and $v=p_2$ for the practical model.
+\end{block}
+{\scriptsize\color{black!58}Source: SEMTM0009 Lecture 4 PDF, pp. 30--41; Hill repression, steady-mRNA toggle model.}
+\end{frame}
+
+\section{P2.2 Toggle-switch model}
+\begin{frame}{Two genes: mutual repression makes a toggle}
+\begin{columns}[T,onlytextwidth]
+\column{.43\textwidth}
+\begin{tikzpicture}[node distance=22mm]
+\node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!10] (u) {gene $u$};
+\node[draw=DRAGGONGreen,rounded corners,fill=DRAGGONGreen!12,right=of u] (v) {gene $v$};
+\draw[-|,thick,DRAGGONViolet,bend left=28] (u) to node[above,font=\scriptsize]{$u$} (v);
+\draw[-|,thick,DRAGGONGreen,bend left=28] (v) to node[below,font=\scriptsize]{$v$} (u);
+\end{tikzpicture}
+\column{.52\textwidth}
+\[\begin{aligned}
+\dot u&=\frac{\alpha_1}{1+v^\beta}-u,\\
+\dot v&=\frac{\alpha_2}{1+u^\gamma}-v.
+\end{aligned}\]
+\small State $(u,v)$, scaled concentrations; all quantities and time dimensionless.
+\end{columns}
+\begin{alertblock}{Worked condition} $\alpha_1=\alpha_2=5$, $\beta=\gamma=4$. Predict one or two possible expression states.\end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{One state gives one arrow; integration gives a path}
+\begin{columns}[T,onlytextwidth]
+\column{.43\textwidth}
+\begin{lstlisting}
+toggle_pars = dict(alpha_1=5., alpha_2=5., beta=4., gamma=4.)
+state = np.array([1., 2.])
+rate = toggle_switch(0., state, toggle_pars)
+print("state", state, "rate", rate)
+assert np.allclose(rate, [5/17-1, 5/2-2])
+\end{lstlisting}
+The first component decreases; the second increases at this state.
+\column{.52\textwidth}
+\includegraphics[width=\textwidth]{p2-toggle-timeseries.pdf}
+\end{columns}
+\small Matched model, parameters, LSODA, and $t\in[0,30]$; only initial state changes.
+\end{frame}
+
+\section{P2.3 Toggle phase portrait and bistability}
+\begin{frame}{Build a phase portrait one layer at a time}
+\centering
+\includegraphics[width=\textwidth,height=.68\textheight,keepaspectratio]{p2-toggle-arrows.pdf}
+\begin{block}{Read the arrows}Their lengths are normalised to reveal direction; do not read length as biological speed.\end{block}
+\end{frame}
+
+\begin{frame}{Nullclines make three stationary candidates visible}
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}\includegraphics[width=\textwidth]{p2-toggle-nullclines.pdf}
+\column{.40\textwidth}
+\[\begin{aligned}
+\dot u=0&\iff u=\frac{5}{1+v^4},\\
+\dot v=0&\iff v=\frac{5}{1+u^4}.
+\end{aligned}\]
+\begin{alertblock}{Predict}Which intersection might separate the two basins?\end{alertblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Validate roots, then follow trajectories}
+\begin{columns}[T,onlytextwidth]
+\column{.53\textwidth}\includegraphics[width=\textwidth]{p2-toggle-trajectories.pdf}
+\column{.43\textwidth}
+\begin{itemize}
+\item Two stable roots and one saddle at the worked condition.
+\item Every accepted root has residual below $10^{-8}$.
+\item Numerical and analytic Jacobians agree.
+\item Matched trajectories enter two attraction basins.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{A production-rate sweep reveals branches}
+\centering\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{p2-toggle-branches.pdf}\par\vspace{-0.2em}
+\small Fixed $\alpha_2=5$, $\beta=\gamma=4$. Solid: stable; dashed: unstable. Failed corrections remain gaps. Lower panel: residual of the same corrected roots.
+\end{frame}
+
+\begin{frame}{Two parameters map the bistable region}
+\centering\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{p2-toggle-parameter-map.pdf}\par\vspace{-0.2em}
+\small The color boundary is a \textbf{sampled numerical estimate}, not an analytic bifurcation curve. Axes and model are matched; panels report root count and stable-root count.
+\end{frame}
+
+\section{P2.4 From two nodes to three}
+\begin{frame}{A third gene also rewires the circuit}
+\begin{columns}[T,onlytextwidth]
+\column{.39\textwidth}
+\begin{tikzpicture}[node distance=17mm and 13mm]
+\node[draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!10] (p1) {$p_1$};
+\node[draw=DRAGGONGreen,rounded corners,fill=DRAGGONGreen!12,right=of p1] (p2) {$p_2$};
+\node[draw=DRAGGONOrange,rounded corners,fill=DRAGGONOrange!12,below right=of p1] (p3) {$p_3$};
+\draw[-|,thick] (p1)--(p2);\draw[-|,thick] (p2)--(p3);\draw[-|,thick] (p3)--(p1);
+\end{tikzpicture}
+\column{.57\textwidth}
+\[\begin{aligned}
+\dot p_1&=\frac{\alpha}{1+p_3^3}-p_1,\\
+\dot p_2&=\frac{\alpha}{1+p_1^3}-p_2,\\
+\dot p_3&=\frac{\alpha}{1+p_2^3}-p_3.
+\end{aligned}\]
+\end{columns}
+\begin{block}{Circuit change}Two-gene mutual repression becomes a three-gene cyclic repression ring. This is a simplified protein-only teaching model.\end{block}
+{\scriptsize\color{black!58}The Hill repression law follows Lecture 4; the three-gene ring is a teaching adaptation of Elowitz--Leibler.}
+\end{frame}
+
+\section{P2.5 Repressilator simulation}
+\begin{frame}{Weak production rests; strong production cycles}
+\centering\includegraphics[width=\textwidth,height=.73\textheight,keepaspectratio]{p2-repressilator-timeseries.pdf}\par\vspace{-0.2em}
+\small Same initial state, solver, duration, and axes; only $\alpha$ changes. The displayed window is $0\le t\le40$; both simulations continue to $t=240$.
+\end{frame}
+
+\section{P2.6 Oscillation analysis}
+\begin{frame}{Production rate changes the retained three-state trace}
+\centering\includegraphics[width=.94\textwidth,height=.73\textheight,keepaspectratio]{p2-repressilator-alpha-traces.pdf}\par\vspace{-0.2em}
+\small The same initial state and LSODA protocol is used at $\alpha=1,5,10$; the panels show the common retained $120\le t\le160$ window.
+\end{frame}
+
+\begin{frame}{Amplitude, period, and frequency across production rate}
+\centering\includegraphics[width=.90\textwidth,height=.74\textheight,keepaspectratio]{p2-repressilator-amplitude-sweep.pdf}\par\vspace{-0.2em}
+\small $A=(p_{1,\max}-p_{1,\min})/2$ (dimensionless); $T$ uses dimensionless time and $f=1/T$. Blank samples lack settled late peaks; the dashed line is a local candidate threshold.
+\end{frame}
+
+\begin{frame}{Use the same retained signal for peaks and FFT}
+\centering\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{p2-repressilator-signal.pdf}\par\vspace{-0.2em}
+\small The left plot displays $60\le t\le100$. Peak timing and the one-sided FFT use the full retained $p_1$ signal ($t\ge60$); compare frequencies within the FFT bin width.
+\end{frame}
+
+\begin{frame}{What a Fourier peak says about a time trace}
+\[\begin{aligned}
+p_1(t)-\overline{p_1}&\longrightarrow\text{positive-frequency components},\\
+P(f)&=\left|\mathcal F[p_1-\overline{p_1}](f)\right|^2,\\
+f_{\rm dominant}&\approx 1/T_{\rm peaks},\qquad
+\Delta f\approx 1/(t_{\rm end}-t_{\rm start}).
+\end{aligned}\]
+\begin{block}{Mental model}
+A periodic trace is assembled from sinusoidal components. Subtracting its mean
+removes the zero-frequency offset; a broad peak can reflect the finite window.
+Peak timing and the spectrum are independent checks on the same retained data.
+\end{block}
+\end{frame}
+
+\section{P2.7 Higher-dimensional state space}
+\begin{frame}{Three states need three-dimensional geometry}
+\centering\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{p2-repressilator-state-space.pdf}\par\vspace{-0.2em}
+\small The right panel is only a projection. Two nullcline curves cannot describe the full three-state stationary geometry.
+\end{frame}
+
+\section{P2.8 Hopf bifurcation and continuation}
+\begin{frame}{The symmetric equilibrium changes local stability}
+\begin{columns}[T,onlytextwidth]
+\column{.57\textwidth}\includegraphics[width=\textwidth]{p2-repressilator-equilibrium-sweep.pdf}
+\column{.38\textwidth}
+\[\begin{aligned}p^*&=\frac{\alpha}{1+(p^*)^3}.\end{aligned}\]
+The maximum real Jacobian eigenvalue crosses zero as $\alpha$ rises. This is local stability evidence.
+\end{columns}
+\end{frame}
+
+\begin{frame}{A complex pair marks a candidate Hopf threshold}
+\[\begin{aligned}
+k&=\frac{3(p^*)^3}{1+(p^*)^3},\qquad
+\lambda_{\rm pair}=-1+\frac{k}{2}\ \pm i\frac{\sqrt3\,k}{2},\\
+\operatorname{Re}\lambda_{\rm pair}=0
+&\iff k=2\iff(p^*)^3=2,\\
+\alpha_{\rm candidate}&=3\sqrt[3]{2}\approx3.78.
+\end{aligned}\]
+\begin{block}{Interpretation}
+The equilibrium changes local stability. Corrected orbit evidence is a separate
+step; the crossing alone does not determine orbit criticality.
+\end{block}
+\end{frame}
+
+\begin{frame}{A corrected orbit has a min/max envelope}
+\centering\includegraphics[width=.83\textwidth,height=.66\textheight,keepaspectratio]{p2-repressilator-orbit-envelope.pdf}\par\vspace{-0.2em}
+\small Two stable corrected samples at $\alpha=10,10.5$ show the envelope method.
+They do not trace the periodic branch to the candidate onset; failed corrections
+would appear as gaps.
+\end{frame}
+
+\section{P2.9 Brusselator transfer}
+\begin{frame}{Transfer: map effective flows to the Brusselator equations}
+\[\begin{aligned}
+\dot x&=a-x-bx+x^2y,&\dot y&=bx-x^2y,\\
+\dot x+\dot y&=a-x.
+\end{aligned}\]
+\centering\includegraphics[width=.62\textwidth]{p2-brusselator-interactions.pdf}
+\par\small $X,Y$ are abstract dimensionless species; arrows show effective ODE flows.
+\begin{alertblock}{Check before coding}
+Match each arrow to a signed term. Why do internal flows cancel in $\dot x+\dot y$?
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Transfer task: Brusselator, before the debrief}
+\begin{alertblock}{Work in the notebook first}
+Set $a=1$. Implement the rates and evaluate one state. For $b=1.5$ and $2.5$, use initial $[1.2,2.0]$, LSODA, $t\in[0,80]$, and common axes. Plot time series and phase portraits with nullclines. Find $(x^*,y^*)$, check residual and Jacobian, then sweep $b$. Retain $t\ge30$ in both runs.
+\end{alertblock}
+\begin{block}{Prediction}
+Does the equilibrium disappear at $b=2$? Use the flow diagram to predict
+which terms change when $b$ changes.
+\end{block}
+\end{frame}
+
+\begin{frame}{Debrief: equilibrium exists on both sides}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}\includegraphics[width=\textwidth]{p2-brusselator-phase.pdf}
+\column{.40\textwidth}
+\[\begin{aligned}
+(x^*,y^*)&=(1,b),\\
+\dot x=0&\iff y=\frac{(b+1)x-1}{x^2},\\
+\dot y=0&\iff y=\frac{b}{x}.
+\end{aligned}\]
+These forms use $x>0$; at $x=0$, $\dot x=1$.
+Analytic curves and numerical zero contours agree in each panel.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Debrief: matched retained dynamics differ}
+\centering\includegraphics[width=\textwidth,height=.73\textheight,keepaspectratio]{p2-brusselator-timeseries.pdf}\par\vspace{-0.2em}
+\small Both $x$ and $y$ are shown. The upper row is full $t\in[0,80]$; the lower row retains the same $t\in[30,80]$ interval for both values of $b$.
+\end{frame}
+
+\begin{frame}{Debrief: $b=2$ is a local stability boundary}
+\begin{columns}[T,onlytextwidth]
+\column{.57\textwidth}\includegraphics[width=\textwidth]{p2-brusselator-sweep.pdf}
+\column{.38\textwidth}
+\[\begin{aligned}
+J^*&=\begin{bmatrix}b-1&1\\-b&-1\end{bmatrix},\\
+\operatorname{tr}J^*&=b-2,\quad\det J^*=1.
+\end{aligned}\]
+The equilibrium branch persists. The eigenvalue crossing locates a local boundary; the retained series supplies separate oscillation evidence.
+\end{columns}
+\end{frame}
+
+\section{P2.10 Coursework connection}
+\begin{frame}{What each diagnostic establishes}
+\begin{tabular}{@{}p{.25\textwidth}p{.32\textwidth}p{.34\textwidth}@{}}
+\toprule
+Question & Toggle, worked condition & Brusselator, matched $b$ cases\\\midrule
+Equilibrium existence & three residuals $<10^{-8}$ & $(1,b)$, zero analytic residual\\
+Local stability & two stable, one saddle & stable at $1.5$, unstable at $2.5$\\
+Retained dynamics & two attraction basins & rest at $1.5$, oscillation at $2.5$\\\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{P1 and P2 supply the Coursework 2 toolkit}
+\begin{block}{Transfer the method}
+Use equations, simulation, geometry, equilibria, Jacobians, parameter variation,
+continuation, and oscillation diagnostics to study an unfamiliar model.
+\end{block}
+\begin{alertblock}{Your responsibility}
+SEMTM0009 functions may be reused. Implement your assigned model, select
+parameters and appropriate analyses, produce your own figures, and interpret
+the results. No assessed paper model is implemented in these practicals.
+\end{alertblock}
+\end{frame}
+
+\DRAGGONBeginExtras{Advanced / optional}
+\begin{frame}{Advanced / optional: switching needs a stated protocol}
+\centering\includegraphics[width=.72\textwidth,height=.47\textheight,keepaspectratio]{p2-optional-hysteresis.pdf}
+\par\small Plot: step $\alpha_1$ up/down, integrating $30$ time units from each
+prior endpoint.
+\begin{block}{Separate idealised pulse test}
+Starting high-$v$, set $\alpha_2=0$ for $1$ or $2$ time units, then restore
+$\alpha_2=5$. Only the longer pulse switches high-$u$. The lecture uses inducers.
+\end{block}
+\end{frame}
+
+\begin{frame}{Advanced / optional: cooperativity changes the sampled map}
+\centering\includegraphics[width=.90\textwidth,height=.69\textheight,keepaspectratio]{p2-optional-cooperativity.pdf}
+\par\small Matched $(\alpha_1,\alpha_2)$ grid and root-stability rule;
+only $\beta=\gamma$ changes from $2$ to $4$. Colored cells have two stable
+equilibria. Boundaries are sampled numerical estimates.
+\end{frame}
+
+\begin{frame}{Advanced / optional: correct an orbit and check its stability}
+\centering\includegraphics[width=.85\textwidth,height=.62\textheight,keepaspectratio]{p2-optional-periodic-orbit.pdf}
+\par\small Seed shooting from consecutive retained peaks at $\alpha=10$.
+At $\alpha=10,10.5$, periods are $4.95826,5.05845$; closure is checked,
+with nontrivial Floquet magnitudes below $1$. The neutral multiplier is near
+$1$; failed corrections remain gaps.
+\end{frame}
+\input{common/closing}
+\end{document}

@@ -1,0 +1,78 @@
+% Canonical DRAGGON paper entry point.
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[english]{babel}
+\usepackage{draggonlab}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usetikzlibrary{positioning}
+\graphicspath{{../figures/generated/}}
+\usepackage[
+  colorlinks=true,
+  linkcolor=DRAGGONDeepViolet,
+  citecolor=DRAGGONViolet,
+  urlcolor=DRAGGONDeepViolet
+]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage[
+  backend=biber,
+  style=numeric-comp,
+  sorting=none,
+  giveninits=true,
+  maxbibnames=99
+]{biblatex}
+\addbibresource{bib/references.bib}
+\AtBeginBibliography{\small\sloppy}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\had}{\odot}
+\setlength{\emergencystretch}{2em}
+
+\input{metadata}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  \input{sections/abstract}
+\end{abstract}
+
+\noindent\textbf{Keywords:} Titans; genomic language modeling; associative
+memory; sequence modeling; reproducibility
+
+\input{sections/introduction}
+\input{sections/dataset}
+\input{sections/mathematical-concepts}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusions}
+
+\section*{Data and code availability}
+
+The run manifests, status snapshots, diagnostics, and evaluation registry used
+for this report are available in the internal
+\href{\DRAGGONDataURL}{SeqTrainer Stage C Drive folder}. The implementation is
+maintained in the \href{\DRAGGONCodeURL}{SeqTrainer repository}. Exact artifact
+URLs and access dates are recorded in the project provenance file.
+
+\section*{Author contributions}
+
+DRAGGON Lab designed the study, implemented SeqTrainer, executed the runs,
+curated the artifacts, and interpreted the engineering evidence.
+
+\section*{Competing interests}
+
+The authors declare no competing interests.
+
+\section*{Acknowledgments}
+
+Compute was executed on NVIDIA Tesla T4 and A100-SXM4-40GB accelerators.
+
+\printbibliography
+
+\end{document}

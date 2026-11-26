@@ -1,0 +1,4 @@
+# Source images
+
+- `innovationproject.svg` — supplied directly by the presenter as a local file on 2026-10-18. Creator and license were not specified. It sketches a synthetic target RNA, a toehold switch and GFP output. A faithful PNG rendering is embedded on frame 5; explanatory cards alongside it describe the planned extension to three recognition regions and two possible reporters. The SVG remains the source of record.
+- `toehold-switch-nature-2014-fig1.webp` — supplied by the presenter on 2026-10-20 from Figure 1 of [Ausländer and Fussenegger, *Nature* 516, 333–334 (2014)](https://doi.org/10.1038/516333a). The article page identifies the figure but does not state an open reuse licence; rights remain with the publisher or original rights holder. The image is cropped only to remove blank margins and converted to PNG for frame 4.

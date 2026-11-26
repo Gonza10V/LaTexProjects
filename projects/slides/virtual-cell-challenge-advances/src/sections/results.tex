@@ -1,0 +1,232 @@
+\section{Implementation advances}
+
+\begin{frame}{The framework separates effect prediction from cell emission}
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.48cm,
+    box/.style={draw=DRAGGONViolet,rounded corners,fill=DRAGGONViolet!8,
+      minimum width=9.2cm,minimum height=0.66cm,align=center,font=\small},
+    output/.style={box,draw=DRAGGONGreen!70!black,fill=DRAGGONGreen!15},
+    flow/.style={->,thick,draw=DRAGGONDeepViolet}
+  ]
+    \node[box] (data) {Versioned AnnData + context episodes + signature / feature stores};
+    \node[box,below=of data] (effect) {Model family predicts $\hat\Delta_{p,c}$ on an explicit gene axis};
+    \node[box,below=of effect] (emit) {Emitter converts control cells + effect + residuals into raw count populations};
+    \node[box,below=of emit] (eval) {Official \texttt{cell-eval2} adapter + biological / distribution diagnostics};
+    \node[output,below=of eval] (submit) {Schema validation $\rightarrow$ AnnData $\rightarrow$ challenge-ready \texttt{.vcc}};
+    \draw[flow] (data) -- (effect);
+    \draw[flow] (effect) -- (emit);
+    \draw[flow] (emit) -- (eval);
+    \draw[flow] (eval) -- (submit);
+  \end{tikzpicture}
+
+  \vspace{0.4em}
+  Shared interfaces make model comparisons use the same construct, gene axis,
+  held-out split, emission protocol, and evidence type.
+\end{frame}
+
+\begin{frame}{Implementation 1: statistical transfer}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.57\textwidth}
+      \begin{block}{Core idea}
+        Transfer a reliability-weighted perturbation signature from observed
+        contexts, then learn a global per-gene bias and uncertainty.
+      \end{block}
+      \[
+        \hat\Delta_{p,c}=\Delta^{\mathrm{emp}}_{p}+\hat b,
+        \qquad \hat\sigma=\operatorname{sd}(\Delta-\Delta^{\mathrm{emp}}).
+      \]
+      \begin{itemize}
+        \item Transparent statistical baseline
+        \item JSON checkpoint; no accelerator required
+        \item Mandatory anchor for every learned residual
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.39\textwidth}
+      \begin{exampleblock}{Architecture}
+        Non-neural, gene-wise statistical vector estimator. No CNN, U-Net,
+        attention, or Transformer.
+      \end{exampleblock}
+      \begin{alertblock}{Evidence status}
+        Implemented and synthetic-tested. Real leave-one-context-out performance:
+        \textbf{not yet evaluated}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Implementation 2: residual MLP}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.60\textwidth}
+      \begin{block}{Core idea}
+        A bounded multilayer perceptron learns only the correction to the
+        empirical effect from context, target, and prior features.
+      \end{block}
+      \[
+        \hat\Delta_{p,c}=\Delta^{\mathrm{emp}}_{p}
+          +s\,f_\theta(\Delta^{\mathrm{emp}}_{p},z_c,e_p,r_p).
+      \]
+      Huber loss, correction penalty, context-held-out early stopping, cosine
+      scheduling, and resumable best/latest/epoch checkpoints are implemented.
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{exampleblock}{Architecture}
+        Three-layer residual MLP: Linear--GELU--Dropout--Linear--GELU--Linear;
+        default hidden width 64 and scale $s=0.25$. No convolution or attention.
+      \end{exampleblock}
+      \begin{alertblock}{Decision gate}
+        Must beat empirical transfer across several real outer contexts.
+        Scientific result: \textbf{pending}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Implementation 3: graph-adapted MLP}
+  \small
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.60\textwidth}
+      \begin{block}{Core idea}
+        Propagate the learned residual through a typed gene graph, with the
+        propagation strength gated by the target context.
+      \end{block}
+      \[
+        \delta_{\mathrm{corr}}=s\left(r_\theta
+        +g(z_c)\,\widetilde A r_\theta\right).
+      \]
+      \textbf{Architecture:} the same three-layer GELU MLP, followed by one
+      normalized adjacency propagation and a scalar sigmoid context gate. It is
+      not a graph Transformer or a multi-layer message-passing GNN.
+      \begin{itemize}
+        \item Split-aware filtering of perturbation-derived edges
+        \item Edge source, version, type, and confidence retained
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{alertblock}{Decision gate}
+        Must add held-out value beyond a capacity-matched residual model.
+        Result: \textbf{not yet evaluated}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Implementation 4: flow-matching MLP}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.60\textwidth}
+      \begin{block}{Core idea}
+        Learn a conditional vector field for residual variation around the
+        transferred mean effect, then integrate it to generate cells.
+      \end{block}
+      \[
+        \frac{\diff r_t}{\diff t}=v_\theta(r_t,t\mid
+        \Delta^{\mathrm{emp}}_p,z_c,e_p,r_p).
+      \]
+      \textbf{Architecture:} conditional vector-field MLP with two SiLU hidden
+      layers (default width 64); flow matching uses linear noise--data paths.
+      This prototype is \textbf{not} a U-Net, CNN, or Transformer. Euler
+      integration uses 8 steps for the mean correction and 16 for cell emission.
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{alertblock}{Decision gate}
+        Compare with the same mean effect plus empirical residual resampling on
+        distribution metrics. Result: \textbf{pending}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Implementation 5: latent encoder--decoder MLP}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.60\textwidth}
+      \begin{block}{Core idea}
+        Encode the empirical RNA effect into a compact regulatory latent, add a
+        context-and-target state shift, and decode a bounded correction.
+      \end{block}
+      \[
+        h=E_{\mathrm{RNA}}(\Delta^{\mathrm{emp}}_p)
+        +S(z_c,e_p,r_p),\qquad
+        \delta_{\mathrm{corr}}=sD(h).
+      \]
+      \textbf{Architecture:} three MLP modules---a Linear--GELU RNA encoder, a
+      two-layer GELU state-shift network, and a two-layer GELU decoder. The
+      default latent width is 16; no convolution or self-attention is present.
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{alertblock}{Decision gate}
+        Must beat a capacity-matched RNA-only model under identical folds.
+        Result: \textbf{not yet evaluated}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Implementation 6: control-set MLP}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.60\textwidth}
+      \begin{block}{Core idea}
+        Condition prediction on a population summary of the actual target-context
+        controls rather than only on a fixed context identifier.
+      \end{block}
+      Context preparation computes per-gene log mean, log variance, zero fraction,
+      library-size statistics, and non-targeting-guide group summaries.
+
+      \vspace{0.35em}
+      \textbf{Current architecture:} the forward path inherits the three-layer
+      residual MLP and consumes request context features. At prediction, the raw
+      control-set mean/variance summary is hashed for provenance. A learned Deep
+      Sets or Set Transformer encoder is \textbf{not yet implemented}.
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{alertblock}{Evidence status}
+        Chunked 6.8 MB context cache and provenance are implemented. Learned set
+        encoding and real held-out benefit are \textbf{pending}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Implementation 7: weighted expert mixture}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.60\textwidth}
+      \begin{block}{Core idea}
+        Combine effect-level predictions before cell emission; estimate weights
+        only from predictions made while each training context was held out.
+      \end{block}
+      \[
+        \hat\Delta=\sum_k w_k\hat\Delta_k,\qquad
+        \hat\sigma^2=\sum_k w_k(\hat\Delta_k-\hat\Delta)^2.
+      \]
+      \textbf{Architecture:} non-neural effect-level mixture. Context-out-of-fold
+      mean-squared errors are inverted and normalized into scalar expert weights;
+      this is not a learned gating MLP or stacking Transformer. Experts and
+      weights serialize together.
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{alertblock}{Decision gate}
+        Must robustly beat its best expert on the same held-out contexts and
+        official components. Result: \textbf{pending}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Engineering evidence is strong; scientific ranking is still pending}
+  \small
+  \begin{tabular}{@{}L{0.28\textwidth}L{0.43\textwidth}L{0.20\textwidth}@{}}
+    \toprule
+    \textbf{Axis} & \textbf{Evidence} & \textbf{Status} \\
+    \midrule
+    Data integrity & Backed control validation; fixed labels; hashes; explicit gene axis & Implemented \\
+    Leakage control & Outer context episodes; sentinel leakage tests; split-aware caches & Implemented \\
+    Model portability & CPU, CUDA, and Apple Metal selection; CPU checkpoint loading & Implemented \\
+    Reproducibility & Immutable config, data/split/feature manifests, environment, logs & Implemented \\
+    Submission safety & Raw-count, sign, gene-order, target, and cell-count validation & Implemented \\
+    Scientific accuracy & Real multi-context leave-one-context-out and leaderboard scores & Not yet evaluated \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  Synthetic smoke tests establish software correctness only; they are not evidence
+  of performance on the 2026 challenge.
+\end{frame}

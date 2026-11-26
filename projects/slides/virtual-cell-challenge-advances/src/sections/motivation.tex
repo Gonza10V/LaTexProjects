@@ -1,0 +1,78 @@
+\section{The challenge}
+
+\begin{frame}{The scientific question is zero-shot transfer across cell contexts}
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.55cm and 0.75cm,
+    box/.style={draw=DRAGGONViolet,rounded corners=2pt,fill=DRAGGONViolet!8,
+      minimum height=1.05cm,text width=3.25cm,align=center},
+    target/.style={box,draw=DRAGGONGreen!70!black,fill=DRAGGONGreen!15},
+    flow/.style={->,very thick,draw=DRAGGONDeepViolet}
+  ]
+    \node[box] (control) {Unperturbed cells\\in a new context};
+    \node[box,right=of control] (gene) {Target gene\\for CRISPRi knockdown};
+    \node[target,right=of gene] (prediction) {Predicted population\\of raw RNA counts};
+    \draw[flow] (control) -- (gene);
+    \draw[flow] (gene) -- (prediction);
+    \node[below=0.7cm of gene,align=center,text width=9.6cm] {
+      \textbf{Question:} Can effects learned elsewhere be transferred and adapted
+      without observing any perturbation response in this cell line?};
+  \end{tikzpicture}
+
+  \vspace{0.7em}
+  \begin{alertblock}{2026 shift}
+    No challenge-specific training set; six unseen cell lines are split into
+    three validation contexts and three final-test contexts\textsuperscript{[1]}.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{What is observed---and what remains hidden}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Available to the model}
+        \begin{itemize}
+          \item Non-targeting control cells for each opaque context
+          \item Gene symbols to knock down
+          \item Public or team-owned training data
+          \item Biological priors and pretrained models
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Withheld by the challenge}
+        \begin{itemize}
+          \item Perturbed cells in every evaluation context
+          \item Biological identities behind context labels
+          \item Validation truth used by the live scorer
+          \item Final-test truth used to select winners
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  The output must reproduce both the perturbation-specific mean shift and the
+  distribution of heterogeneous single-cell responses.
+\end{frame}
+
+\begin{frame}{Submission rules constrain the scientific object}
+  \small
+  \begin{tabular}{@{}L{0.25\textwidth}L{0.69\textwidth}@{}}
+    \toprule
+    \textbf{Axis} & \textbf{2026 requirement} \\
+    \midrule
+    Coverage & One file containing all three contexts and exactly the official target set \\
+    Population size & Exactly 400 predicted cells per target per context \\
+    Gene axis & Exactly 18,533 genes, in the official set \\
+    Measurement & Raw, finite, non-negative integer counts; no non-targeting cells \\
+    Scale & At most 400,000 cells, 1,000,000 counts per cell, and 4.75 billion stored entries \\
+    Context identity & Preserve validation labels A/B/C; final labels D/E/F are a separate bundle \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \begin{alertblock}{Operational implication}
+    Prediction, count emission, sparsification, schema validation, and packaging
+    are all part of the modeling pipeline\textsuperscript{[2]}.
+  \end{alertblock}
+\end{frame}

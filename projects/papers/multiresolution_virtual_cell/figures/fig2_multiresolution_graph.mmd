@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph Nodes["Typed node scales"]
+    DNA["DNA"] --> RNA["RNA"] --> PROT["Protein / complex"] --> MOD["Functional module"] --> PHEN["Phenotype"]
+  end
+  MECH["Mechanistic relations\ncurated sign + evidence"] --> Nodes
+  EMP["Empirical total-effect relations\nobserved perturbation deltas"] --> Nodes
+  MEM["Membership / projection relations\nfixed program maps"] --> Nodes
+  CTX["Cellular context c\nconditions relation strength"] --> MECH
+  PI["Projection map Π\nacross scales"] --> Nodes
+  NOTE["Long-term abstraction\nnot implemented by P0"] -.-> Nodes
+

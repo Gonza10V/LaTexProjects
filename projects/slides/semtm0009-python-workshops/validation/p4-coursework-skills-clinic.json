@@ -1,0 +1,240 @@
+{
+  "bootstrap": {
+    "local_installer_calls": 0,
+    "mock_colab_installer_calls": 1,
+    "installed": false
+  },
+  "remote_colab": "not_run",
+  "runtime": {
+    "Python": "3.12.13",
+    "NumPy": "2.0.2",
+    "SciPy": "1.18.1",
+    "Matplotlib": "3.11.2"
+  },
+  "reviewed_package_ref": "4e8ae8d47ad1e2b2b578b4ce6617ea5e604a4aee",
+  "student": {
+    "sha256": "a3cc3afe67665057f7929d045e4e6611a92c25edee62aa9a72f31ebe833c9606",
+    "cells": 82,
+    "inline_images": 32,
+    "restart_run_all": true
+  },
+  "instructor": {
+    "sha256": "b6ecf0f41e9b78a1a0c5f3efdebbbb32dafbbeadb5f99c23d893522c42b50a4c",
+    "cells": 82,
+    "inline_images": 32,
+    "restart_run_all": true
+  },
+  "isolated": {
+    "sha256": "a3cc3afe67665057f7929d045e4e6611a92c25edee62aa9a72f31ebe833c9606",
+    "cells": 82,
+    "inline_images": 32,
+    "restart_run_all": true,
+    "package_source": "explicit repository package copy",
+    "package_sha256": {
+      "__init__.py": "a7b3c1f7fc695412866483f8f08f36376296d1ce3c966c813d3d451904cfe02b",
+      "analysis.py": "8252110f9bfcd8bb826167cb6e5d99211cfc34905490093bf9cfd552e4ab8ce6",
+      "continuation.py": "52924195a887f65db69d5dc8e1246245920edc1da05a9e9aad5cac58d1fe1c42",
+      "continuation_api.py": "b758f1a3a109fc7061122d95d2690d579d8d2386527e027f05975effce931fed",
+      "models.py": "0775c726c128f2feb00284fbfbdf00d6d3e00955c04107c774276a3bc842f80c",
+      "plotting.py": "3473d35f46909d467692b86c6e7296f201e1d63b0f2b6ce1c14d7d4c206f8f91",
+      "reduced_neuron.py": "e7109613e3a46e298e3aa8f60679c148a29b74faedc8045bc66fe4d20fcfe05d",
+      "types.py": "b94270d69faf837e1dffbccd44d443e6598c9aa123de28529af0f62637f6b4f7"
+    }
+  },
+  "package_sha256": {
+    "__init__.py": "a7b3c1f7fc695412866483f8f08f36376296d1ce3c966c813d3d451904cfe02b",
+    "analysis.py": "8252110f9bfcd8bb826167cb6e5d99211cfc34905490093bf9cfd552e4ab8ce6",
+    "continuation.py": "52924195a887f65db69d5dc8e1246245920edc1da05a9e9aad5cac58d1fe1c42",
+    "continuation_api.py": "b758f1a3a109fc7061122d95d2690d579d8d2386527e027f05975effce931fed",
+    "models.py": "0775c726c128f2feb00284fbfbdf00d6d3e00955c04107c774276a3bc842f80c",
+    "plotting.py": "3473d35f46909d467692b86c6e7296f201e1d63b0f2b6ce1c14d7d4c206f8f91",
+    "reduced_neuron.py": "e7109613e3a46e298e3aa8f60679c148a29b74faedc8045bc66fe4d20fcfe05d",
+    "types.py": "b94270d69faf837e1dffbccd44d443e6598c9aa123de28529af0f62637f6b4f7"
+  },
+  "crossings": [
+    0.41999190736253933,
+    0.7896877849821277
+  ],
+  "worked_metrics": {
+    "0.3": {
+      "equilibrium": [
+        0.3,
+        1.5789473684210527
+      ],
+      "residual": 0.0,
+      "jacobian_max_error": 2.687988720495582e-12,
+      "leading_real_eigenvalue": -0.12131578947368427,
+      "retained_ranges": [
+        7.781553179597722e-13,
+        1.3293810496861624e-12
+      ],
+      "longer_tighter_ranges": [
+        0.0,
+        0.0
+      ]
+    },
+    "0.6": {
+      "equilibrium": [
+        0.6,
+        1.3043478260869565
+      ],
+      "residual": 0.0,
+      "jacobian_max_error": 1.2674750138330637e-11,
+      "leading_real_eigenvalue": 0.05260869565217398,
+      "retained_ranges": [
+        0.8260214399869323,
+        1.35349593763101
+      ],
+      "longer_tighter_ranges": [
+        0.8260214731295843,
+        1.3534958989476602
+      ]
+    },
+    "0.9": {
+      "equilibrium": [
+        0.9,
+        0.989010989010989
+      ],
+      "residual": 0.0,
+      "jacobian_max_error": 7.858158568296858e-12,
+      "leading_real_eigenvalue": -0.06489010989010988,
+      "retained_ranges": [
+        8.693468167564333e-11,
+        2.1147250617303825e-10
+      ],
+      "longer_tighter_ranges": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "slow_transient": {
+    "b": 0.4,
+    "ranges_300_600": [
+      0.0028081965929243613,
+      0.005916071036138337
+    ],
+    "ranges_1500_1800": [
+      1.497017509954901e-10,
+      2.9464986006644267e-10
+    ]
+  },
+  "periodic_checks": [
+    {
+      "b": 0.5,
+      "corrected_period": 10.648653183924376,
+      "independent_period": 10.648653090264787,
+      "time_domain_period": 10.648653090044288,
+      "closure_inf": 6.997291635002512e-12,
+      "ranges": [
+        0.6078921163392248,
+        1.1223318969260494
+      ],
+      "transverse_multiplier": 0.432570619068145,
+      "package_transverse_multiplier": 0.43257055994360327
+    },
+    {
+      "b": 0.55,
+      "corrected_period": 9.923399924145558,
+      "independent_period": 9.923399909297864,
+      "time_domain_period": 9.923399910197329,
+      "closure_inf": 3.940814341518717e-11,
+      "ranges": [
+        0.7520858127928391,
+        1.2955536563467223
+      ],
+      "transverse_multiplier": 0.3686481391270505,
+      "package_transverse_multiplier": 0.3686480634644943
+    },
+    {
+      "b": 0.6,
+      "corrected_period": 9.29590351111991,
+      "independent_period": 9.295903430782433,
+      "time_domain_period": 9.29590343115822,
+      "closure_inf": 1.287016049289491e-10,
+      "ranges": [
+        0.8260219304051902,
+        1.353495966239635
+      ],
+      "transverse_multiplier": 0.37361512347379944,
+      "package_transverse_multiplier": 0.37361501110065687
+    },
+    {
+      "b": 0.65,
+      "corrected_period": 8.742722120324204,
+      "independent_period": 8.742721956364841,
+      "time_domain_period": 8.742721956653744,
+      "closure_inf": 3.779687673954868e-11,
+      "ranges": [
+        0.8285930175577453,
+        1.3126446962138152
+      ],
+      "transverse_multiplier": 0.43062000509964427,
+      "package_transverse_multiplier": 0.4306198722648034
+    },
+    {
+      "b": 0.7,
+      "corrected_period": 8.23703488486938,
+      "independent_period": 8.237034722220365,
+      "time_domain_period": 8.237034723095398,
+      "closure_inf": 1.4004908344134037e-11,
+      "ranges": [
+        0.7463351280788121,
+        1.1591067584169503
+      ],
+      "transverse_multiplier": 0.5494701084024738,
+      "package_transverse_multiplier": 0.5494695720956484
+    }
+  ],
+  "worked_models": {
+    "toggle": {
+      "hill_exponents": [
+        2,
+        2
+      ],
+      "alpha2": 3,
+      "fold_alpha1": [
+        2.70079363832299,
+        3.5424074398289225
+      ]
+    },
+    "repressilator": {
+      "hill": 3,
+      "basal": 0,
+      "linear_crossing": 3.7797631496846193,
+      "periodic_samples": [
+        10,
+        8,
+        6,
+        5,
+        4.2
+      ]
+    },
+    "FitzHugh_Nagumo": {
+      "epsilon": 0.08,
+      "currents": [
+        0,
+        0.5,
+        1.6
+      ],
+      "longer_tighter": "executed notebook assertions"
+    }
+  },
+  "source_modules_sha256": {
+    "generate_p4_clinic.py": "f23b9ca3f868cfee93b35c30f72d0307e77762710719611bd0d3b0a6e7b62856",
+    "p4_worked_models.py": "4fc8c1a0c96aabb0bb67a14b79cb6138d0efa9b6f99b78cda617b1d1e8e10fa5",
+    "p4_concepts.py": "c81567971c170a1f360d05504ea1385778993e95d3b174f242280e30f7ce4c42",
+    "assemble_p4.py": "beaa99584b8832325b139181d39d4024d3ac8f5f7e601ab2b903304a16ec2cce",
+    "validate_p4_clinic.py": "6a63327936443b5059bc38f868d2ba665df6170ed63626c047b7f0d57cdb2400"
+  },
+  "checks": {
+    "nullclines_roots_jacobians": "pass",
+    "stable_oscillatory_stable": "pass",
+    "longer_tighter": "pass",
+    "all_periodic_samples": "pass",
+    "inline_export_parity": "pass",
+    "isolated_inline_parity": "pass",
+    "slide_listing_cell_parity": "pass",
+    "private_answer_exclusion": "pass"
+  }
+}

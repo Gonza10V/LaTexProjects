@@ -37,3 +37,10 @@ type = "pdf"
 inputs = "p2-genetic-switches-oscillators-transfer.tex"
 shell_escape = false
 synctex = true
+
+[[output]]
+name = "p4-coursework-skills-clinic"
+type = "pdf"
+inputs = "p4-coursework-skills-clinic.tex"
+shell_escape = false
+synctex = true

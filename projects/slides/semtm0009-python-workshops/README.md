@@ -9,7 +9,7 @@ Each has a Beamer deck, a private instructor notebook, a completed reference
 notebook, and a runnable student notebook. The worked core is executable and
 visible in the student version; the transfer RHS remains a minimal runnable
 placeholder with hints. P3 remains a legacy optional bursting practical, and
-the P4 diagnostic/clinic is a later stage.
+P4 continues P1/P2 with a worked investigation of cellular oscillations and an independent transfer exercise.
 
 ## Reproducible Python environment
 
@@ -146,3 +146,24 @@ implementations, including the transfer models; the student notebooks do not
 import those transfer solutions. The instructor and reference notebooks are
 excluded from the student bundle and are scheduled for release after the third
 session. The old practical sources remain as legacy material.
+
+## P4 dynamics and biological interpretation
+
+The final practical is four hours (220 teaching minutes and two 10-minute breaks).
+Fully worked toggle, repressilator, FitzHugh–Nagumo and Selkov examples connect
+biological questions to traces, equilibria, stability, portraits and parameter diagrams.
+There is no unfinished transfer task. All scientific examples are in the student copy.
+Existing P4 notebook and PDF filenames are retained.
+
+Reproduce using the existing locked environment:
+
+```sh
+./scripts/python.sh scripts/assemble_p4.py
+./scripts/python.sh scripts/generate_p4_clinic.py
+./scripts/python.sh scripts/validate_p4_clinic.py
+```
+
+Build from the repository root with
+`./scripts/build-project.sh slides semtm0009-python-workshops`, then inspect logs
+and every PDF page. See `validation/p4-teaching-notes.md`. Remote Colab execution
+is separate from local execution and remains untested unless explicitly recorded.

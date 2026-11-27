@@ -1,0 +1,148 @@
+\section{P4.1 Connecting biology and dynamical analysis}
+
+\begin{frame}{Three views answer different questions}
+\begin{itemize}\item Time trace: what happens after a specified initial state?\item Phase portrait: how do states move at fixed parameters?\item Bifurcation diagram: how do balances and cycles change with a parameter?\end{itemize}\medskip Mark a parameter value on the branch diagram, inspect its portrait, then explain the matching trace. Parameter axes are not time axes.
+\end{frame}
+
+\begin{frame}{An equilibrium is a balance of rates}
+\[\dot{\vect z}=\vect f(\vect z;\mu),\qquad \vect f(\vect z^*;\mu)=0.\]\begin{itemize}\item The states may be steady while production and removal continue.\item Existence: is there a physical solution with a small residual?\item Stability: do small state disturbances recover?\item Basins: which starting states approach which attractor?\end{itemize}These are different questions requiring different evidence.
+\end{frame}
+
+\begin{frame}{Linearisation explains early recovery or growth}
+\[\vect z=\vect z^*+\vect\eta,\qquad \dot{\vect\eta}\simeq J\vect\eta,\qquad \eta_{\lambda}(t)\propto e^{\lambda t}.\]\begin{itemize}\item $\operatorname{Re}\lambda<0$: decay; $>0$: growth.\item $\operatorname{Im}\lambda\ne0$: rotation with local angular frequency.\item Opposite real signs: saddle, with attracting and repelling directions.\end{itemize}The linear approximation predicts the initial response, not the final nonlinear amplitude. Zero real parts require further analysis.
+\end{frame}
+
+\begin{frame}{A two-dimensional stability test}
+\[\lambda^2-\tau\lambda+\Delta=0,\quad \tau=\operatorname{tr}J,\quad\Delta=\det J.\]\begin{itemize}\item $\Delta<0$: saddle.\item $\Delta>0,\tau<0$: attracting; $\Delta>0,\tau>0$: repelling.\item $\tau^2-4\Delta<0$: focus; $>0$: real eigenvalues.\end{itemize}Use the full spectrum for three states. A stable focus has damped oscillations; it is not a sustained oscillator.
+\end{frame}
+
+\begin{frame}{State disturbances and parameter changes}
+\begin{columns}[T]\column{.48\textwidth}\textbf{State perturbation}\par Move the point while holding the vector field fixed. Test local recovery with small perturbations. Larger perturbations may select another basin.\column{.48\textwidth}\textbf{Parameter change}\par Change the vector field, nullclines and equilibria. Carry the current state into the new field; the state is continuous but its derivative may jump.\end{columns}\medskip Frozen sweeps, slowly stepped sweeps and sudden jumps are different experiments.
+\end{frame}
+
+\begin{frame}{Recognising a Hopf investigation}
+\[\lambda_{1,2}(\mu_H)=\pm i\omega_H,\qquad\omega_H\ne0,\qquad \frac{d\operatorname{Re}\lambda}{d\mu}\bigg|_{\mu_H}\ne0.\]\begin{itemize}\item A complex pair changes stability; other eigenvalues stay off the axis.\item Nonlinear nondegeneracy is needed for the generic Hopf theorem.\item Compute orbits separately: existence, amplitude, period and stability.\end{itemize}Complex eigenvalues alone do not imply a limit cycle. Distinguish a local crossing from a fully classified bifurcation.
+\end{frame}
+
+\section{P4.2 Toggle switch: memory and switching}
+
+\begin{frame}{Toggle: mutual repression can preserve expression memory}
+\[\dot u=\frac{\alpha_1}{1+v^2}-u,\qquad\dot v=\frac{3}{1+u^2}-v.\]
+The proteins repress each other's production. More $u$ lowers $v$, releasing $u$ from repression: effective positive feedback.\par\medskip
+All states and time are dimensionless. P4 uses Hill exponents two and $\alpha_2=3$, an explicitly different parameter set from P2. This is a teaching reduction of a genetic toggle.\par\medskip
+\textbf{Question:} can the same environment maintain two different expression states?
+\end{frame}
+
+\begin{frame}{A nullcline balances one protein; an equilibrium balances both}
+\[\dot u=0:\quad u=\frac{\alpha_1}{1+v^2},\qquad \dot v=0:\quad v=\frac3{1+u^2}.\]
+An intersection must satisfy both equations. Validate the root residual before interpreting it.\par\medskip
+At $\alpha_1=3$, the roots are approximately $(0.382,2.618)$, $(1.213,1.213)$ and $(2.618,0.382)$. Which attract? Location alone does not tell us.\par\medskip
+A trajectory can cross a nullcline while the other protein continues changing.
+\end{frame}
+
+\begin{frame}{Different starts reveal two attracting expression states}
+\centering\includegraphics[width=.95\textwidth,height=.63\textheight,keepaspectratio]{p4-toggle-memory.pdf}\par\smallskip{\small Same parameters and solver. Solid/dashed time traces distinguish u/v. The middle cross is a saddle; black dots are attracting equilibria.}
+\end{frame}
+
+\begin{frame}{The Jacobian explains local recovery and saddle instability}
+\[J=\begin{pmatrix}-1&-2\alpha_1v/(1+v^2)^2\\-6u/(1+u^2)^2&-1\end{pmatrix}.\]
+Negative eigenvalue real parts mean small disturbances recover. One positive and one negative eigenvalue identifies a saddle.\par\medskip
+At symmetric parameters, $u=v$ is invariant and separates the two basins. It is not one of the nullclines. Away from symmetry the basin boundary must be recalculated.\par\medskip
+Biologically, the saddle separates persistent expression choices; it is not a third stable fate.
+\end{frame}
+
+\begin{frame}{Follow equilibria through both switching thresholds}
+\centering\includegraphics[width=.95\textwidth,height=.63\textheight,keepaspectratio]{p4-toggle-hysteresis.pdf}\par\smallskip{\small Black curves are equilibrium branches, not trajectories. Coloured curves are finite-duration warm-start sweeps. Independent folds: alpha1 approximately 2.70079 and 3.54241.}
+\end{frame}
+
+\begin{frame}{Hysteresis links parameter history to biological memory}
+Inside the bistable interval, both expression states can attract. A fold removes one stable state together with the saddle.\par\medskip
+An increasing production sweep follows one branch until that state is lost; the reverse sweep follows the other branch to a different threshold.\par\medskip
+Finite sweeps can lag near a fold. Validate folds independently; a failed root correction is not evidence of a bifurcation. The notebook parameterizes the exact equilibrium curve and checks its turning points.
+\end{frame}
+
+\begin{frame}{A parameter pulse changes the landscape, not the instantaneous state}
+\centering\includegraphics[width=.95\textwidth,height=.63\textheight,keepaspectratio]{p4-toggle-pulses.pdf}\par\smallskip{\small Each segment starts at the previous final protein state. Returning production to 3 restores the old landscape, but the expression state can remain switched.}
+\end{frame}
+
+\section{P4.3 Repressilator: rhythms and Hopf}
+
+\begin{frame}{From positive feedback memory to a negative feedback rhythm}
+The repressilator rewires repression into a ring:\[p_1\dashv p_2\dashv p_3\dashv p_1.\]
+\[\dot p_1=\frac\alpha{1+p_3^3}-p_1,\quad\dot p_2=\frac\alpha{1+p_1^3}-p_2,\quad\dot p_3=\frac\alpha{1+p_2^3}-p_3.\]
+Production competes with loss; cyclic repression delays the response.\par\medskip
+This dimensionless three-protein reduction omits explicit mRNA. It is not a fit to the original experimental repressilator.
+\end{frame}
+
+\begin{frame}{Below onset: all three proteins settle}
+\centering\includegraphics[width=.98\textwidth,height=.68\textheight,keepaspectratio]{p4-rep-traces-row1.pdf}\par\smallskip{\small At $\alpha=1$ and $3.5$, all three protein traces overlap after settling.}
+\end{frame}
+
+\begin{frame}{Above onset: recurring release and repression}
+\centering\includegraphics[width=.98\textwidth,height=.68\textheight,keepaspectratio]{p4-rep-traces-row2.pdf}\par\smallskip{\small At $\alpha=4.2$ and $10$, recurring protein peaks occur in sequence; axes and simulation protocol are matched.}
+\end{frame}
+
+\begin{frame}{Three-state dynamics require three-dimensional phase space}
+\centering\includegraphics[width=.95\textwidth,height=.63\textheight,keepaspectratio]{p4-rep-space.pdf}\par\smallskip{\small Crosses locate symmetric equilibria. The right panel is a projection: separated p3 values can project onto the same p1,p2 coordinates.}
+\end{frame}
+
+\begin{frame}{Derive the balance before interpreting a Hopf candidate}
+At the symmetric equilibrium, $p_1=p_2=p_3=s$ and\[\alpha=s(1+s^3),\qquad k=\frac{3s^3}{1+s^3}.\]
+The Jacobian eigenvalues are\[\lambda_0=-1-k,\qquad\lambda_\pm=-1+\frac k2\pm i\frac{\sqrt3k}{2}.\]
+The real eigenvalue remains negative. The complex pair crosses at $k=2$, giving $\alpha=3\sqrt[3]2\approx3.77976$.\par\smallskip
+The equilibrium still exists after losing attraction.\par\medskip\small An exactly equal-protein start stays on the symmetric line, even when the oscillatory modes are unstable. Use an asymmetric start to test the instability.
+\end{frame}
+
+\begin{frame}{Hopf connects oscillatory instability to nonlinear rhythms}
+A complex eigenvalue $\sigma+i\omega$ describes local growth/decay at rate $\sigma$ and rotation at frequency $\omega$.\par\medskip
+A Hopf investigation checks a pair crossing $\sigma=0$, $\omega\ne0$, transversality and nonlinear nondegeneracy. Complex eigenvalues alone can simply describe damped oscillations.\par\medskip
+Here the linear crossing has $\omega=\sqrt3$ and local period $2\pi/\sqrt3$. Nonlinear cycles need separate evidence; the crossing does not determine their amplitude or criticality.
+\end{frame}
+
+\begin{frame}{Balance and periodic extrema answer different questions}
+\centering\includegraphics[width=.95\textwidth,height=.63\textheight,keepaspectratio]{p4-rep-branches.pdf}\par\smallskip{\small Orange points are corrected periodic extrema, with closure and Floquet checks in the notebook. Samples do not establish the complete branch or its connection to onset.}
+\end{frame}
+
+\begin{frame}{Interpret the biological rhythm with the right evidence}
+Sequential peaks describe repeated release and repression, not steady co-expression.\par\medskip
+An equilibrium branch locates balanced production and removal. Periodic extrema locate recurring high and low expression. Both use protein units; neither horizontal axis is time.\par\medskip
+Peak spacing measures period only after settling. Near onset, slow growth or decay can fool short integrations. An uncalibrated dimensionless period is not an experimental time in seconds.
+\end{frame}
+
+\section{P4.4 FitzHugh–Nagumo: excitability}
+
+\begin{frame}{A different neuron model prepares the same analysis techniques}
+\[\dot v=v-v^3/3-w+I,\qquad \dot w=0.08(v+0.7-0.8w).\]
+$v$: fast voltage-like excitation; $w$: slow recovery; $I$: applied drive. All are dimensionless.\par\medskip
+Fast excitation and delayed recovery compete. FitzHugh--Nagumo is a phenomenological example, distinct from the assessed Morris--Lecar and Prescott/Sejnowski models. It does not resolve specific ionic conductances.\par\medskip
+Question: does one large excursion mean a neuron will keep firing?
+\end{frame}
+
+\begin{frame}{Neuronal time traces: rest, firing and elevated balance}
+\centering\includegraphics[width=.98\textwidth,height=.68\textheight,keepaspectratio]{p4-neuron-panels-row1.pdf}\par\smallskip{\small Left to right: $I=0,0.5,1.6$. Same initial states, solver and state axes; all quantities are dimensionless.}
+\end{frame}
+
+\begin{frame}{Neuronal portraits: geometry explains the same traces}
+\centering\includegraphics[width=.98\textwidth,height=.68\textheight,keepaspectratio]{p4-neuron-panels-row2.pdf}\par\smallskip{\small Left to right: $I=0,0.5,1.6$. Same initial states, solver and state axes; all quantities are dimensionless.}
+\end{frame}
+
+\begin{frame}{Unique equilibria can still lose stability}
+\[w=v-v^3/3+I,\quad w=(v+0.7)/0.8.\]
+The intersection satisfies $I=(v+0.7)/0.8-v+v^3/3$, with $dI/dv=0.25+v^2>0$: one equilibrium at each current.\par\medskip
+\[J=\begin{pmatrix}1-v^{*2}&-1\\0.08&-0.064\end{pmatrix}.\]
+Trace zero and positive determinant identify linear crossings near $I=0.33128,1.41872$. Nonlinear bifurcation type needs further analysis.
+\end{frame}
+
+\begin{frame}{Excitability differs from repetitive firing}
+\centering\includegraphics[width=.95\textwidth,height=.63\textheight,keepaspectratio]{p4-neuron-excitability.pdf}\par\smallskip{\small Left: equilibrium branches and orange finite-window v extrema at I=0,0.5,1.6; these are not continued cycles. Right: fixed I=0, small and larger state kicks. A large excursion returns to rest.}
+\end{frame}
+
+\begin{frame}{A current step shifts the excitation nullcline}
+Changing $I$ shifts $w=v-v^3/3+I$ while the recovery nullcline stays fixed. The state remains continuous at the change and then follows the new vector field.\par\medskip
+Changing the state at fixed $I$ asks a different question: can this resting system respond strongly and recover?\par\medskip
+These thresholds belong to this model and parameter set. Transfer the reasoning to another neuron model; do not transfer thresholds, ionic interpretations or excitability-class labels.
+\end{frame}
+
+\begin{frame}{A sustained current step recruits repetitive firing}
+\centering\includegraphics[width=.95\textwidth,height=.63\textheight,keepaspectratio]{p4-neuron-current-step.pdf}\par\smallskip{\small States remain continuous at t=60 and t=260. Current changes the vector field; return to zero drive restores recovery towards rest.}
+\end{frame}

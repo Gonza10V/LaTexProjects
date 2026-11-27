@@ -1,0 +1,288 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{common/preamble}
+\AtBeginSection[]{}
+\renewcommand{\MainSlideTotal}{60}
+\workshoptitle{P4: Dynamics and biology}{Equilibria, switching, rhythms and excitability}
+\newcommand{\pfigure}[2]{\centering\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{#1}\par\smallskip{\small #2}}
+\begin{document}
+\input{common/opening}
+\workshopagenda
+ {Reasoning toolkit and toggle switching (75 min)}
+ {Repressilator rhythms and Hopf (60 min)}
+ {Neuronal excitability and metabolic oscillations (70 min)}
+ {Coursework synthesis (15 min); two 10-minute breaks}
+ {Connect time traces, phase space and parameter diagrams}
+ {Explain equilibrium existence, stability and biological response}
+ {Justify methods and conclusions on a different model}
+\input{p4-expanded}
+
+\section{P4.5 Metabolic example: connect feedback to flows}
+\begin{frame}{A balance can exist without attracting a trajectory}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}\includegraphics[width=\textwidth,height=.44\textheight,keepaspectratio]{p2-toggle-branches.pdf}
+\column{.49\textwidth}\includegraphics[width=\textwidth,height=.44\textheight,keepaspectratio]{p2-repressilator-orbit-envelope.pdf}
+\end{columns}
+\small Recall P2: equilibrium branches describe balances; periodic extrema describe recurring states. These are different models, not a matched performance comparison.
+\begin{alertblock}{Prediction stop}Can increasing substrate supply start \emph{and then stop} oscillations while a steady state still exists?\end{alertblock}
+\end{frame}
+
+\begin{frame}{Reuse P2's flow-to-equation reasoning}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}\includegraphics[width=\textwidth]{p2-brusselator-interactions.pdf}
+\column{.42\textwidth}P2's Brusselator connected shared reaction flows to signed terms.\par\medskip Today, a product-activated conversion consumes substrate and produces product. The same conversion enters the two rates with opposite signs.
+\begin{alertblock}{Bridge question}Which flow changes the total pool, and which only redistributes it?\end{alertblock}
+\end{columns}
+\end{frame}
+
+\section{P4.6 Biological flows → equations → code}
+\begin{frame}{Product activation competes with substrate depletion}
+\centering\includegraphics[width=.90\textwidth]{p4-flows.pdf}
+\[\dot x=-x+(a+x^2)y,\qquad \dot y=b-(a+x^2)y.\]
+\small $x$: effective product/activator pool; $y$: effective substrate pool. All quantities and time are dimensionless.\par\smallskip
+Basal and feedback conversion transfer pool from $y$ to $x$. This Selkov-type teaching reduction omits detailed glycolytic chemistry.\par\smallskip
+{\scriptsize Che Fru et al. (2015), Eq. 3, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4833657/}{doi:10.1088/0031-9155/60/24/9215}.}
+\end{frame}
+
+\begin{frame}[fragile]{One local rate connects flows, signs and code}
+\begin{columns}[T,onlytextwidth]
+\column{.54\textwidth}
+\lstinputlisting{listings/p4-model-rhs.py}
+\lstinputlisting{listings/p4-one-state.py}
+\column{.43\textwidth}
+\[\begin{aligned}(a+x^2)y&=0.35,\\\dot x&=-0.15,\\\dot y&=+0.25.\end{aligned}\]
+\small Product falls; substrate rises at this state. One rate evaluation gives a local arrow, not a full trajectory.
+\[\dot x+\dot y=b-x.\]
+Conversion redistributes pool; supply and removal change its total.
+\end{columns}
+\end{frame}
+
+\section{P4.7 Compare matched temporal dynamics}
+\begin{frame}[fragile]{Predict before simulating three supply conditions}
+\begin{columns}[T,onlytextwidth]
+\column{.62\textwidth}
+\lstinputlisting[firstline=1,lastline=13]{listings/p4-simulation.py}
+\column{.35\textwidth}
+\begin{alertblock}{Prediction stop}$a=0.1$; $b=0.3,0.6,0.9$. Will more supply always mean stronger recurring activity?\end{alertblock}
+\small Same initial state $[0.5,1.0]$, solver, duration, sampling and tolerances. Output spacing is not the adaptive solver's internal step.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Early oscillations are a question, not a conclusion}
+\pfigure{p4-early.pdf}{Both pools, common axes; display $0\le t\le60$. Every run continues to $t=600$. Predict which oscillations will persist.}
+\end{frame}
+
+\begin{frame}{Intermediate supply retains recurring metabolic activity}
+\pfigure{p4-retained.pdf}{Display $300\le t\le360$; range and peak checks use \emph{all} $300\le t\le600$. Low and high supply settle; intermediate supply retains activation and depletion cycles.}
+\end{frame}
+
+\section{P4.8 Construct the geometry progressively}
+\begin{frame}{Start with sampled states}
+\begin{columns}[T,onlytextwidth]
+\column{.57\textwidth}\includegraphics[width=\textwidth]{p4-sampled.pdf}
+\column{.39\textwidth}Each point is a possible pair of effective pools, not an observation through time.\par\medskip At $a=0.1,b=0.6$, evaluate $\vect f(x,y)$ at each point.\begin{alertblock}{Predict}Where should product increase? Where should substrate decrease?\end{alertblock}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Add local directions}
+\begin{columns}[T,onlytextwidth]
+\column{.57\textwidth}\includegraphics[width=\textwidth]{p4-arrows.pdf}
+\column{.39\textwidth}
+\[\vect d=\frac{(\dot x,\dot y)}{\sqrt{\dot x^2+\dot y^2}}.\]
+Normalised arrows show direction, not speed.\par\medskip A trajectory follows the vector field; its future depends on both pools.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Add both nullclines: two different balances}
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}\includegraphics[width=\textwidth]{p4-nullclines.pdf}
+\column{.41\textwidth}
+\[\begin{aligned}\dot x=0&:\ y=\frac{x}{a+x^2},\\\dot y=0&:\ y=\frac{b}{a+x^2}.\end{aligned}\]
+\small Purple: conversion balances product removal. Green: supply balances substrate consumption.\par\medskip On one nullcline, the other pool can still change.
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Validate the intersection before interpreting it}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+\lstinputlisting{listings/p4-equilibrium.py}
+\column{.42\textwidth}\includegraphics[width=\textwidth]{p4-root.pdf}
+\end{columns}
+\small At $a=0.1,b=0.6$: $[x^*,y^*]=[0.6,1.304347826\ldots]$; accept only a successful solve with residual $<10^{-9}$. A hollow circle marks location, not stability.
+\end{frame}
+
+\begin{frame}{Add trajectories: the balance need not attract}
+\pfigure{p4-trajectories.pdf}{Three initial states, fixed $a=0.1,b=0.6$. The orange retained path circles the equilibrium. A few trajectories provide evidence, not a proof of global attraction.}
+\end{frame}
+
+\begin{frame}{Match the portraits to the same three supply conditions}
+\pfigure{p4-portraits.pdf}{Same state axes, initial states and integration protocol. Low/high supply contract towards a balance; intermediate supply retains a surrounding cycle. Explain both pool coordinates.}
+\end{frame}
+
+\begin{frame}{A unique equilibrium exists at every positive supply}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\[0=\dot x+\dot y=b-x^*\]
+\[x^*=b,\qquad y^*=\frac{b}{a+b^2}.\]
+\small The denominator is positive for $a,b>0$. Supply fixes the product balance; substrate adjusts to deliver the same conversion flux.
+\column{.47\textwidth}\includegraphics[width=\textwidth]{p4-root.pdf}
+\end{columns}
+\begin{alertblock}{Prediction stop}The balance remains positive as supply rises. What additional calculation decides whether a small disturbance recovers?\end{alertblock}
+\end{frame}
+
+\section{P4.9 Explain recovery and instability}
+\begin{frame}[fragile]{Differentiate the feedback, then check the derivatives}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\[J=\begin{pmatrix}-1+2xy&a+x^2\\-2xy&-(a+x^2)\end{pmatrix}.\]
+\[x^*=b,\quad y^*=\frac{b}{a+b^2}.\]
+\small $2xy$ measures local activation gain. At equilibrium, $\det J=a+b^2>0$.\par\medskip Compare the analytical Jacobian with finite differences before interpreting eigenvalues.
+\column{.49\textwidth}
+\lstinputlisting{listings/p4-jacobian.py}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The equilibrium loses, then regains, local attraction}
+\pfigure{p4-stability.pdf}{At $b=0.3,0.6,0.9$, leading real parts are $-0.12132,+0.05261,-0.06489$. Crossings near $0.4200,0.7897$ are local Hopf candidates, not a global classification.}
+\end{frame}
+
+\begin{frame}{Test recovery with the same small state disturbance}
+\pfigure{p4-perturbations.pdf}{$\vect x(0)=\vect x^*+(0.001,0)$; parameters stay fixed. Intermediate supply amplifies activation before depletion turns it back. Growth eventually leaves the linear neighbourhood; tiny stable distances hit numerical error.}
+\end{frame}
+
+\section{P4.10 Connect parameter changes to branches}
+\begin{frame}[fragile]{Continuation follows balances that simulation can miss}
+\begin{columns}[T,onlytextwidth]
+\column{.44\textwidth}
+\lstinputlisting[firstline=1,lastline=6]{listings/p4-equilibrium-branch.py}
+\small Check convergence \emph{and} residuals; preserve failed points as gaps.\par\medskip Why does a final-state sweep miss the repelling segment?
+\column{.53\textwidth}\includegraphics[width=\textwidth]{p4-equilibrium-branch.pdf}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Measure a period from retained product maxima}
+\begin{columns}[T,onlytextwidth]
+\column{.60\textwidth}\includegraphics[width=\textwidth]{p4-peaks.pdf}
+\column{.37\textwidth}
+\[T_k=t_{k+1}^{\rm peak}-t_k^{\rm peak}.\]
+\small Find peaks of retained $x$ with prominence $0.05$; require several intervals.\par\medskip Display 300--340; analyse 300--600. Compare mean and variability; units are dimensionless time.
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Correct a return orbit, then continue it}
+\begin{columns}[T,onlytextwidth]
+\column{.59\textwidth}
+\lstinputlisting[firstline=2,lastline=13]{listings/p4-periodic.py}
+\column{.38\textwidth}
+\small Interpolated maxima seed one full late cycle at $b=0.6$. Continue outward to five samples in $0.50\le b\le0.70$.\par\medskip Check closure, nonzero amplitude, period agreement and transverse Floquet multiplier magnitude $<1$. One multiplier is near 1 because phase is free.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Supply changes both balances and recurring excursions}
+\pfigure{p4-branches.pdf}{Same $y$ units: equilibrium balance versus corrected cycle minima/maxima. Stable cycles surround a repelling balance at sampled intermediate supplies. The five periodic samples do not reach onset; do not extend the orange envelope.}
+\end{frame}
+
+\section{P4.11 Worked basal-conversion comparison}
+\begin{frame}{Worked example: basal conversion relative to feedback}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\[b=0.6,\qquad a=0.08,\ 0.16.\]
+\begin{alertblock}{Predict before running}Could stronger basal conversion suppress recurring product activation? Explain why.\end{alertblock}
+\column{.47\textwidth}
+Adapt the completed workflow:\begin{enumerate}\item matched traces of both states;\item full phase portraits;\item residual and Jacobian checks;\item supported biological interpretation.\end{enumerate}
+\small Keep initial state, solver, windows and axes fixed. The complete student notebook compares both settings and explains every check.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Worked comparison: explain the effect of basal conversion}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}\textbf{Before interpreting}\begin{itemize}\item Did every helper receive the new $a$?\item Are both pools and axes matched?\item Are roots validated at both settings?\item Do eigenvalues agree with perturbations?\end{itemize}
+\column{.47\textwidth}\textbf{Explain in your own words}\par How did basal conversion change relative to feedback?\par\medskip Which figure and numerical check support your answer?\par\medskip What biological claim would require evidence beyond these equations?
+\end{columns}
+\end{frame}
+
+\begin{frame}{Basal conversion changes the retained time dynamics}
+\centering\includegraphics[width=.98\textwidth,height=.65\textheight,keepaspectratio]{p4-basal-comparison-row1.pdf}
+\par\medskip\small Fixed supply $b=0.6$: compare $a=0.08$ and $0.16$ with the same initial state, solver, time window and state axes. Stronger basal conversion suppresses recurring activation in this example.
+\end{frame}
+\begin{frame}{The same basal-conversion change alters local recovery}
+\centering\includegraphics[width=.98\textwidth,height=.65\textheight,keepaspectratio]{p4-basal-comparison-row2.pdf}
+\par\medskip\small The leading real eigenvalue changes from $+0.09818$ to $-0.06769$. Trajectories circle the unstable balance at $a=0.08$ and approach the stable balance at $a=0.16$. Parameter changes affect both geometry and stability.
+\end{frame}
+\section{P4.12 Build a biological argument}
+\begin{frame}{Make a claim that each piece of evidence can support}
+\begin{block}{Worked biological argument}At $a=0.1$, increasing supply gives steady--recurring--steady activity. Matched retained traces, local stability and corrected cycles support a role for product activation and substrate depletion within this model.\end{block}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}\textbf{Evidence chain}\par Observation $\rightarrow$ numerical check $\rightarrow$ biological meaning $\rightarrow$ limitation.
+\column{.48\textwidth}\textbf{Limits}\par Effective pools and uncalibrated time do not establish a measured cellular period or a particular chemical mechanism.
+\end{columns}
+\smallskip\small Complete the notebook worksheet: question, exact model, assigned parameter, matched figures, checks, sources, limitation, next independent action.
+\end{frame}
+\begin{frame}{Choose parameter values that answer a question}
+\begin{itemize}
+\item Toggle: below a fold, inside bistability, above the other fold.
+\item Repression ring: below and above the local stability crossing.
+\item Neuron: rest, sustained firing and elevated steady state.
+\item Metabolism: low, intermediate and high supply; near-transition slow damping.
+\end{itemize}
+\medskip Select values from the dynamics of your own equations. Explain the parameter's biological role and why each panel adds evidence.
+\end{frame}
+\begin{frame}{Build the report around evidence and biological meaning}
+\small\begin{tabularx}{\textwidth}{lX}
+\toprule Requirement & Evidence and explanation \\
+\midrule Biology and assumptions (10\%) & State variables, units, interactions and simplifications.\\
+Literature (15\%) & Compare the same mechanism or construct; explain differences.\\
+Time dynamics (20\%) & Justified parameters, all states, transients and sustained response.\\
+Phase planes (20\%) & Nullclines, equilibria, trajectories and interpretation.\\
+Bifurcations (25\%) & Branches, stability, transitions and biological consequences.\\
+Presentation (10\%) & Legible figures and a connected storyline.\\
+\bottomrule\end{tabularx}
+\medskip The examples teach techniques; your assigned model requires its own equations, analysis and interpretation. Consult the current brief and its AI-use policy.
+\end{frame}
+\input{common/closing}
+
+\DRAGGONBeginExtras{Optional diagnostic tools}
+\begin{frame}{Optional: nonlinear terms decide Hopf criticality}
+An illustrative radial normal form is
+\[\dot r=\mu r+c r^3+\cdots,\qquad\dot\theta=\omega+\cdots.\]
+For $c<0$, a small attracting cycle exists for $\mu>0$, with $r\sim\sqrt{-\mu/c}$ (supercritical). For $c>0$, the small cycle on $\mu<0$ repels (subcritical); larger attractors require additional nonlinear terms.
+\par\medskip This is a schematic explanation, not a fitted radial equation for our models. A linear eigenvalue crossing does not determine $c$.
+\end{frame}
+\begin{frame}{Primary sources and the teaching reductions}
+\small\begin{itemize}
+\item Gardner, Cantor and Collins (2000), genetic toggle. \href{https://doi.org/10.1038/35002131}{doi:10.1038/35002131}.
+\item Elowitz and Leibler (2000), repressilator. \href{https://doi.org/10.1038/35002125}{doi:10.1038/35002125}. Our reduction has three protein states; the original model also resolves mRNA.
+\item FitzHugh (1961), excitation and recovery. \href{https://doi.org/10.1016/S0006-3495(61)86902-6}{doi:10.1016/S0006-3495(61)86902-6}. Dimensionless phenomenological dynamics.
+\item Che Fru et al. (2015), Eq. 3, Selkov-type reduction. \href{https://doi.org/10.1088/0031-9155/60/24/9215}{doi:10.1088/0031-9155/60/24/9215}.
+\end{itemize}
+All numerical examples are synthetic teaching calculations. They are not experimental validation or measured biological periods.
+\end{frame}
+
+\begin{frame}{Optional: slow damping can resemble sustained activity}
+\pfigure{p4-slow-transient.pdf}{$a=0.1,b=0.4$: compare early peaks with much later recovery. Extend to 1800 and compare retained windows. A peak count alone does not establish a settled cycle.}
+\end{frame}
+\begin{frame}{Optional: locate the two local stability crossings}
+Let $q=a+b^2$. Then $\operatorname{tr}J=1-q-2a/q$. Thus
+\[q^2-q+2a=0,\qquad q=\frac{1\pm\sqrt{1-8a}}{2},\qquad b=\sqrt{q-a}.\]
+At $a=0.1$, both positive roots give $b\approx0.4200,0.7897$. The determinant stays positive.
+\begin{block}{Scope}A crossing with an imaginary pair motivates a Hopf investigation. Establishing type and the complete periodic branch needs additional analysis.\end{block}
+\end{frame}
+\begin{frame}{Optional: diagnose a failed numerical calculation}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}\textbf{Integration}\begin{itemize}\item success and finite states;\item physical admissibility;\item longer windows;\item tighter tolerances.\end{itemize}
+\column{.48\textwidth}\textbf{Continuation}\begin{itemize}\item root residual and convergence;\item smaller corrector steps;\item orbit closure and amplitude;\item gaps at failed samples.\end{itemize}
+\end{columns}
+\begin{alertblock}{Do not substitute evidence}A failed correction is not a bifurcation; a zero-amplitude return is not a nontrivial cycle.\end{alertblock}
+\end{frame}
+\begin{frame}{Optional: compare evidence on an explicit axis}
+\small
+\begin{tabularx}{\textwidth}{lXX}
+\toprule Axis & This teaching calculation & A primary biological study \\
+\midrule Feedback mechanism & Effective product activation $x^2y$ & Identify its measured or proposed biochemical mechanism \\
+State units & Dimensionless effective pools & Record species and units; conversion pending unless calibrated \\
+Period evidence & Corrected model orbit, dimensionless time & Record measured signal, time units and protocol \\
+Empirical validation & Not yet evaluated & State the study's actual validation evidence \\
+\bottomrule
+\end{tabularx}
+\medskip\small This is a descriptive evidence checklist, not a performance comparison. Read the original source and match constructs before claiming agreement.
+\end{frame}
+\end{document}

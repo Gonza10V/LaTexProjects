@@ -20,3 +20,5 @@ notebooks/student/practical3-neuronal-bursting.ipynb
 build/p1-reduced-neuron-foundation/p1-reduced-neuron-foundation.pdf
 build/p2-genetic-switches-oscillators-transfer/p2-genetic-switches-oscillators-transfer.pdf
 build/practical3-neuronal-bursting/practical3-neuronal-bursting.pdf
+notebooks/student/p4-coursework-skills-clinic.ipynb
+build/p4-coursework-skills-clinic/p4-coursework-skills-clinic.pdf
